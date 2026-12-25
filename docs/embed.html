@@ -78,7 +78,7 @@
       <h2>Pemecahan masalah</h2>
       <ul><li>Jika iframe kosong, pastikan URL game publik benar dan dapat dibuka langsung.</li><li>Server game harus mengizinkan halamanmu melalui kebijakan <code>Content-Security-Policy: frame-ancestors</code>. Header <code>X-Frame-Options: DENY</code> akan mencegah embed.</li><li>Untuk hasil terbaik, pasang halamanmu dan game melalui HTTPS.</li></ul>
       <p class="small">Kredit DIAWW.DEV tertaut di dalam game. Silakan sesuaikan ukuran iframe; jangan mengubah alamat game ke salinan yang tidak resmi.</p>
-    <h2>Kirim masukan ke Discord</h2><p>Buat webhook di pengaturan channel Discord, lalu deploy folder ini ke Cloudflare Pages. Di Settings, buka Variables and Secrets dan tambahkan <code>DISCORD_WEBHOOK_URL</code> sebagai secret berisi URL webhook. Deploy ulang setelah disimpan. URL webhook hanya dipakai oleh Pages Function di server; jangan masukkan ke HTML atau JavaScript publik.</p></article>
+    <h2>Kirim masukan ke Discord</h2><p>Buat webhook di pengaturan channel Discord, lalu deploy repository ini sebagai Cloudflare Worker dengan <code>npx wrangler deploy</code>. Tambahkan <code>DISCORD_WEBHOOK_URL</code> sebagai secret pada konfigurasi Worker, lalu deploy ulang. URL webhook hanya dipakai oleh Worker di server; jangan masukkan ke HTML atau JavaScript publik.</p></article>
 
     <article data-doc="en" hidden>
       <h2>Free embed documentation</h2>
@@ -95,7 +95,7 @@
       <h2>Troubleshooting</h2>
       <ul><li>If the iframe is blank, check that the public game URL is correct and loads directly.</li><li>The game host must allow your site through its <code>Content-Security-Policy: frame-ancestors</code> policy. An <code>X-Frame-Options: DENY</code> header blocks embedding.</li><li>For best results, serve both your page and the game over HTTPS.</li></ul>
       <p class="small">The game includes a link crediting DIAWW.DEV. You may adjust the iframe size; please keep the game URL pointed to the official version.</p>
-    <h2>Send feedback to Discord</h2><p>Create a webhook in your Discord channel settings, then deploy this folder to Cloudflare Pages. Open Variables and Secrets in Settings and add <code>DISCORD_WEBHOOK_URL</code> as a secret containing the webhook URL. Redeploy after saving. The URL is used only by the server-side Pages Function; never put it in public HTML or JavaScript.</p></article>
+    <h2>Send feedback to Discord</h2><p>Create a webhook in your Discord channel settings, then deploy this repository as a Cloudflare Worker with <code>npx wrangler deploy</code>. Add <code>DISCORD_WEBHOOK_URL</code> as a Worker secret and redeploy. The URL is used only by the server-side Worker; never put it in public HTML or JavaScript.</p></article>
 
     <article data-doc="ja" hidden>
       <h2>無料埋め込みガイド</h2>
@@ -112,7 +112,7 @@
       <h2>表示されない場合</h2>
       <ul><li>公開 URL が正しく、直接開けることを確認してください。</li><li>ゲーム側の <code>Content-Security-Policy: frame-ancestors</code> で埋め込み元を許可してください。<code>X-Frame-Options: DENY</code> があると表示できません。</li><li>ゲームと埋め込み先の両方を HTTPS で公開してください。</li></ul>
       <p class="small">ゲーム内に DIAWW.DEV へのリンクがあります。iframe のサイズは自由に調整できます。ゲーム URL は公式版のままにしてください。</p>
-    <h2>Discord へご意見を送信</h2><p>Discord のチャンネル設定で webhook を作成し、このフォルダーを Cloudflare Pages にデプロイします。Settings の Variables and Secrets に <code>DISCORD_WEBHOOK_URL</code> を secret として登録してから再デプロイしてください。Webhook URL はサーバー側の Pages Function だけが使用します。公開 HTML や JavaScript に書かないでください。</p></article>
+    <h2>Discord へご意見を送信</h2><p>Discord のチャンネル設定で webhook を作成し、<code>npx wrangler deploy</code> でこのリポジトリを Cloudflare Worker にデプロイします。Worker の secret に <code>DISCORD_WEBHOOK_URL</code> を登録してから再デプロイしてください。Webhook URL はサーバー側の Worker だけが使用します。公開 HTML や JavaScript に書かないでください。</p></article>
     <footer class="foot"><span>DEVELOPED BY</span><a href="https://diaww.my.id/" target="_blank" rel="noopener noreferrer">DIAWW.DEV</a><span aria-hidden="true">·</span><a href="../index.html">KOMEDOIN</a></footer>
   </div>
   <script>

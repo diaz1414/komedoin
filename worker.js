@@ -18,7 +18,7 @@ function json(body, status = 200) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+async function postFeedback(request, env) {
   const origin = request.headers.get('Origin');
   const fetchSite = request.headers.get('Sec-Fetch-Site');
   try {
@@ -82,7 +82,13 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export function onRequest(context) {
-  if (context.request.method !== 'POST') return json({ ok: false }, 405);
-  return onRequestPost(context);
-}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/koe/post') {
+      if (request.method !== 'POST') return json({ ok: false }, 405);
+      return postFeedback(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};

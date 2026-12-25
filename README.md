@@ -31,7 +31,7 @@ KOMEDOIN adalah simulasi perawatan komedo 3D berbasis browser. Game ini dibuat u
 - Kartu hasil yang bisa disimpan sebagai gambar PNG bernama `KOMEDOIN.png`.
 - Tata letak responsif untuk layar lebar dan layar kecil.
 - Dokumentasi embed gratis dalam Bahasa Indonesia, English, dan 日本語.
-- Kotak masukan yang dapat mengirim pesan ke Discord lewat Cloudflare Pages Function.
+- Kotak masukan yang dapat mengirim pesan ke Discord lewat Cloudflare Worker.
 - Kebijakan privasi multibahasa di [`privacy.html`](privacy.html).
 
 ## Persyaratan
@@ -39,7 +39,7 @@ KOMEDOIN adalah simulasi perawatan komedo 3D berbasis browser. Game ini dibuat u
 - Browser modern dengan dukungan WebGL dan JavaScript ES Modules.
 - Server HTTP lokal atau hosting web statis. Jangan buka `index.html` lewat alamat `file://`; browser perlu memuat modul dan aset model melalui HTTP atau HTTPS.
 - Koneksi internet untuk membuka versi yang di-host di domain publik.
-- Cloudflare Pages diperlukan jika ingin memakai endpoint kotak masukan Discord yang disertakan.
+- Cloudflare Workers diperlukan jika ingin memakai endpoint kotak masukan Discord yang disertakan.
 
 Proyek ini belum memakai bundler atau package manager. Berkas JavaScript, model, ikon, dan data 3D yang ada di folder proyek merupakan bagian dari aplikasi dan perlu ikut diunggah.
 
@@ -61,7 +61,7 @@ py -m http.server 8000
 
 Buka `http://localhost:8000/` di browser. Jika perintah `py` tidak tersedia, gunakan instalasi Python lokal atau server HTTP statis lain.
 
-Server statis sederhana hanya menjalankan game. Endpoint feedback Discord adalah Cloudflare Pages Function, jadi pengiriman feedback tidak aktif melalui `python -m http.server` atau Live Server.
+Server statis sederhana hanya menjalankan game. Endpoint feedback Discord adalah Cloudflare Worker, jadi pengiriman feedback tidak aktif melalui `python -m http.server` atau Live Server.
 
 ## Kontrol permainan
 
@@ -92,49 +92,49 @@ Contoh: `https://komedoin.zapplink.cv/?lang=en` membuka game dengan English seba
 
 ```text
 .
-├── index.html                  # Halaman utama, layout, dan footer
-├── komedoin-icon.svg           # Ikon branding
-├── favicon.png                 # Ikon tab browser
-├── thumb.webp                  # Gambar thumbnail
-├── common/
-│   ├── three.module.min.js     # Renderer 3D yang digunakan aplikasi
-│   └── head/                   # Geometri wajah dan data model
-├── hanakakusen/
-│   ├── main.js                 # Alur permainan dan kartu hasil
-│   ├── i18n.js                 # Teks bahasa dan terjemahan
-│   └── *.js                    # Alat, interaksi, dan tahap perawatan
-├── facemake/                   # Data dan bagian model wajah
-├── docs/
-│   └── embed.html              # Panduan embed dengan URL host otomatis
-├── koe/
-│   └── koe.js                  # UI kotak masukan di dalam game
-├── functions/
-│   └── api/koe/post.js         # Proxy aman untuk Discord webhook
-├── privacy.html                # Kebijakan privasi ID, EN, dan JA
-├── popular.json                # Data konten tambahan
-├── ads/                        # Modul iklan yang dapat dipakai host
-└── shirase/                    # Modul pengumuman
+|-- index.html                  # Halaman utama, layout, dan footer
+|-- worker.js                   # Endpoint Discord dan penerus aset statis
+|-- wrangler.jsonc              # Konfigurasi Worker dan static assets
+|-- .assetsignore               # File deployment yang tidak dipublikasikan
+|-- komedoin-icon.svg           # Ikon branding
+|-- favicon.png                 # Ikon tab browser
+|-- thumb.webp                  # Gambar thumbnail
+|-- common/
+|   |-- three.module.min.js     # Renderer 3D yang digunakan aplikasi
+|   `-- head/                   # Geometri wajah dan data model
+|-- hanakakusen/
+|   |-- main.js                 # Alur permainan dan kartu hasil
+|   |-- i18n.js                 # Teks bahasa dan terjemahan
+|   `-- *.js                    # Alat, interaksi, dan tahap perawatan
+|-- facemake/                   # Data dan bagian model wajah
+|-- docs/embed.html             # Panduan embed dengan URL host otomatis
+|-- koe/koe.js                  # UI kotak masukan di dalam game
+|-- privacy.html                # Kebijakan privasi ID, EN, dan JA
+|-- popular.json                # Data konten tambahan
+|-- ads/                        # Modul iklan yang dapat dipakai host
+`-- shirase/                    # Modul pengumuman
 ```
 
 Model `.bin`, gambar, dan berkas aset lainnya merupakan bagian dari game. Jangan menghapus atau mengabaikannya saat menyiapkan commit.
 
 ## Deploy ke hosting
 
-### Cloudflare Pages
+### Cloudflare Workers Static Assets
 
-Cloudflare Pages cocok untuk halaman statis dan endpoint feedback dalam satu proyek.
+Repository ini dikonfigurasi sebagai Cloudflare Worker dengan static assets. File `wrangler.jsonc` menunjuk ke `worker.js`, sedangkan aset di root dilayani melalui binding `ASSETS`. Endpoint feedback dijalankan lebih dulu untuk path `/api/*`.
 
-1. Push repository ke GitHub.
-2. Buat proyek Pages yang terhubung ke repository tersebut.
-3. Gunakan folder repository sebagai direktori aset. Proyek ini tidak memerlukan langkah build.
-4. Tambahkan custom domain yang kamu gunakan, misalnya `komedoin.zapplink.cv`, pada pengaturan domain Pages.
-5. Tambahkan secret `DISCORD_WEBHOOK_URL` untuk mengaktifkan feedback. Lihat [Kotak masukan Discord](#kotak-masukan-discord).
+Untuk Cloudflare Workers Builds yang tersambung ke GitHub:
 
-Pastikan folder `functions/` ikut di-push bersama file statis. Cloudflare Pages akan mengenali `functions/api/koe/post.js` sebagai endpoint `/api/koe/post`.
+1. Pastikan build command kosong karena proyek ini tidak perlu proses build.
+2. Gunakan deploy command `npx wrangler deploy`.
+3. Atur secret `DISCORD_WEBHOOK_URL` pada konfigurasi Worker setelah proyek dibuat.
+4. Tambahkan custom domain yang kamu gunakan, misalnya `komedoin.zapplink.cv`, di pengaturan domain Worker.
+
+Wrangler memakai `wrangler.jsonc` secara otomatis saat deploy. Aset game tetap berada di root sehingga URL dan struktur relatif yang sudah digunakan aplikasi tidak perlu dipindah.
 
 ### Hosting statis lain
 
-File game dan dokumentasi dapat disajikan dari hosting statis lain. Namun, endpoint `/api/koe/post` membutuhkan runtime serverless yang menjalankan Cloudflare Pages Functions atau adaptasi endpoint untuk penyedia hosting yang dipilih. Jangan mengganti endpoint dengan URL Discord webhook di JavaScript frontend.
+File game dan dokumentasi dapat disajikan dari hosting statis lain. Endpoint `/api/koe/post` memerlukan runtime serverless yang menjalankan kode `worker.js` atau adaptasi endpoint untuk penyedia tersebut. Jangan mengganti endpoint dengan URL Discord webhook di JavaScript frontend.
 
 ## Kotak masukan Discord
 
@@ -144,7 +144,7 @@ Kotak masukan mengirim kategori, teks pesan, kode game, serta penanda halaman se
 
 1. Di Discord, buka pengaturan channel tujuan dan buat webhook baru.
 2. Salin URL webhook.
-3. Di Cloudflare Pages, tambahkan variable rahasia bernama `DISCORD_WEBHOOK_URL` melalui **Settings / Variables and Secrets**.
+3. Tambahkan variable rahasia bernama `DISCORD_WEBHOOK_URL` pada konfigurasi Worker di Cloudflare.
 4. Tempel URL webhook sebagai secret, simpan, lalu deploy ulang.
 5. Kirim masukan dari game dan pastikan pesan masuk ke channel yang dipilih.
 
@@ -156,10 +156,10 @@ Untuk pengembangan lokal dengan Wrangler, gunakan file `.dev.vars` di root proye
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/ID/TOKEN
 ```
 
-File `.dev.vars` diabaikan oleh Git. Jalankan Pages Functions lokal dengan Wrangler dari root proyek:
+File `.dev.vars` diabaikan oleh Git. Jalankan Worker lokal dengan Wrangler dari root proyek:
 
 ```powershell
-npx wrangler pages dev .
+npx wrangler dev
 ```
 
 Ganti `ID/TOKEN` dengan URL webhook milikmu dan jangan commit file tersebut.

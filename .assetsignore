@@ -1,0 +1,9 @@
+# Worker source and local/deployment metadata are not public site assets.
+worker.js
+wrangler.jsonc
+.assetsignore
+.gitignore
+.dev.vars
+README.md
+functions/**
+.git/**
