@@ -198,7 +198,7 @@ Ubah `lang=id` menjadi `lang=en` untuk membuka game dalam English. Tinggi iframe
 - Commit semua file aplikasi, termasuk aset model di `common/head/data/`, gambar, ikon, dan file `.bin` yang dibutuhkan renderer.
 - `.gitignore` hanya mengabaikan rahasia lokal, cache, log, hasil build, dan file editor/OS. Aset game tidak dikecualikan.
 - Jangan commit `.dev.vars` atau file `.env` yang berisi credential.
-- Membuat repository GitHub tidak otomatis menjalankan endpoint feedback. Pilih Cloudflare Pages atau siapkan backend serverless yang sesuai.
+- Membuat repository GitHub tidak otomatis menjalankan endpoint feedback. Pilih Cloudflare Workers atau siapkan backend serverless yang sesuai.
 - Pastikan remote repository yang aktif adalah repository KOMEDOIN sebelum menjalankan push.
 
 ## Kredit

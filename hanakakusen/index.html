@@ -1339,7 +1339,7 @@ body[data-ph=title] #title .lead{font-size:14px}
   tr('inapp_open',{shown:stay?0:1});
   if(a==='x')document.getElementById('inappK').textContent='Xのアプリの中で開いています';
   if(!stay)box.hidden=false;
-  var cp=document.getElementById('inappCopy'),msg=document.getElementById('inappCp'),url='https://oichikonnyaku.com/hanakakusen/';
+  var cp=document.getElementById('inappCopy'),msg=document.getElementById('inappCp'),url=new URL('./',location.href).href;
   var fb=function(ok,ng){try{var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-99px;top:0;opacity:0';document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():ng();}catch(e){ng();}};
   cp.addEventListener('click',function(){var ok=function(){cp.textContent='コピーしました';msg.hidden=false;tr('inapp_copy',{ok:1});},ng=function(){cp.textContent='コピーできませんでした';tr('inapp_copy',{ok:0});};
     try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){fb(ok,ng);});else fb(ok,ng);}catch(e){ng();}});
@@ -1374,40 +1374,7 @@ body[data-ph=title] #title .lead{font-size:14px}
   b.addEventListener('click',function(e){e.stopPropagation();var s=vv.scale||1;meta.setAttribute('content',base+',minimum-scale=1,maximum-scale=1');try{window.scrollTo(0,0);}catch(x){}setTimeout(function(){meta.setAttribute('content',base);pos();},600);tr('zoom_fix',s);});
 }catch(e){}})();
 </script>
-<!-- COPY-GUARD:START 本家以外のドメインで開かれたときだけ、画面の下に小さく本家への案内を出す。ゲームは止めない（CLAUDE.md「コピー対策」）。python3 tools/copy_guard.py で入れる -->
-<script>
-(function () {
-  try {
-    var h = String(location.hostname || '').toLowerCase();
-    if (!h) return; // ファイルを直接開いたとき
-    var ok =
-      /(^|\.)oichikonnyaku\.com$/.test(h) ||                      // 本家（www も）
-      /(^|\.)oichikonnyaku(-site)?\.pages\.dev$/.test(h) ||        // Cloudflare の確認用URL（試作の枝）
-      /oichikonnyaku/.test(h) && /\.translate\.goog$/.test(h) ||   // Google 翻訳を通して開いたとき
-      h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' ||
-      /\.(localhost|test)$/.test(h) ||                                // 手元のサーバー
-      /^(10|127)\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(h) || // 同じWi-Fiのスマホで手元を見るとき
-      /claude|anthropic/.test(h);                                     // チャットの確認用の画面
-    if (ok) return;
-    var show = function () {
-      try {
-        if (document.getElementById('oc-honke') || !document.body) return;
-        var a = document.createElement('a');
-        a.id = 'oc-honke';
-        a.href = 'https://oichikonnyaku.com/';
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = 'このゲームの本家は oichikonnyaku.com です';
-        a.style.cssText = 'position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 12px;border-radius:999px;background:#3A332F;color:#E6E4E0;font:700 12px/1.4 sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;';
-        document.body.appendChild(a);
-      } catch (e) {}
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
-    else show();
-  } catch (e) {}
-})();
-</script>
-<!-- COPY-GUARD:END -->
+
 
 </body>
 </html>
