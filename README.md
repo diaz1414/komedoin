@@ -1,20 +1,174 @@
 # KOMEDOIN
 
-Simulasi perawatan komedo 3D dengan Bahasa Indonesia sebagai bahasa awal dan English melalui tombol bahasa.
+KOMEDOIN adalah simulasi perawatan komedo 3D berbasis browser. Game ini dibuat untuk desktop dan ponsel dengan tampilan brutalist, identitas visual KOMEDOIN, pilihan Bahasa Indonesia dan English, serta beberapa alat dan tahap perawatan interaktif.
 
-## Menjalankan
+**Mainkan:** [komedoin.zapplink.cv](https://komedoin.zapplink.cv/)  
+**Panduan embed:** [Dokumentasi Embed](docs/embed.html)  
+**Privasi:** [Kebijakan Privasi](privacy.html)
 
-Jalankan folder ini lewat VS Code Live Server atau server HTTP statis, lalu buka `index.html`. Jangan buka lewat `file://`: modul JavaScript dan berkas model 3D perlu dimuat melalui HTTP.
+> Antarmuka game dan branding KOMEDOIN dibuat untuk proyek ini. Simulasi 3D dan mekanik perawatannya mengambil inspirasi dari [game Nose Blackhead Removal](https://oichikonnyaku.com/hanakakusen/).
 
-## Kontrol
+## Isi
 
-- Desktop: klik dan geser untuk berinteraksi; gunakan roda mouse untuk zoom.
-- Ponsel: sentuh dan geser; cubit layar untuk zoom.
-- Pilih alat dari panel alat, atau buka pengaturan untuk mengatur kepadatan dan tampilan.
+- [Fitur](#fitur)
+- [Persyaratan](#persyaratan)
+- [Menjalankan secara lokal](#menjalankan-secara-lokal)
+- [Kontrol permainan](#kontrol-permainan)
+- [Bahasa](#bahasa)
+- [Struktur proyek](#struktur-proyek)
+- [Deploy ke hosting](#deploy-ke-hosting)
+- [Kotak masukan Discord](#kotak-masukan-discord)
+- [Embed game](#embed-game)
+- [Privasi dan data](#privasi-dan-data)
+- [Catatan untuk GitHub](#catatan-untuk-github)
 
-## Embed gratis
+## Fitur
 
-KOMEDOIN dapat disematkan di situs, blog, atau halaman kelas memakai iframe. Tidak perlu API key atau SDK. Panduan lengkap Bahasa Indonesia, English, dan 日本語 ada di [Dokumentasi Embed](docs/embed.html).
+- Simulasi wajah dan pori 3D yang dimainkan langsung di browser.
+- Pilihan antarmuka Bahasa Indonesia dan English.
+- Kontrol pointer, sentuhan, geser, dan zoom untuk desktop serta ponsel.
+- Beberapa alat untuk melakukan tahap perawatan dan melihat hasilnya.
+- Kartu hasil yang bisa disimpan sebagai gambar PNG bernama `KOMEDOIN.png`.
+- Tata letak responsif untuk layar lebar dan layar kecil.
+- Dokumentasi embed gratis dalam Bahasa Indonesia, English, dan 日本語.
+- Kotak masukan yang dapat mengirim pesan ke Discord lewat Cloudflare Pages Function.
+- Kebijakan privasi multibahasa di [`privacy.html`](privacy.html).
+
+## Persyaratan
+
+- Browser modern dengan dukungan WebGL dan JavaScript ES Modules.
+- Server HTTP lokal atau hosting web statis. Jangan buka `index.html` lewat alamat `file://`; browser perlu memuat modul dan aset model melalui HTTP atau HTTPS.
+- Koneksi internet untuk membuka versi yang di-host di domain publik.
+- Cloudflare Pages diperlukan jika ingin memakai endpoint kotak masukan Discord yang disertakan.
+
+Proyek ini belum memakai bundler atau package manager. Berkas JavaScript, model, ikon, dan data 3D yang ada di folder proyek merupakan bagian dari aplikasi dan perlu ikut diunggah.
+
+## Menjalankan secara lokal
+
+### Dengan VS Code Live Server
+
+1. Buka folder proyek ini di VS Code.
+2. Jalankan **Open with Live Server** dari `index.html`.
+3. Pastikan alamat dimulai dengan `http://`, bukan `file://`.
+
+### Dengan Python
+
+Jalankan perintah berikut dari folder proyek:
+
+```powershell
+py -m http.server 8000
+```
+
+Buka `http://localhost:8000/` di browser. Jika perintah `py` tidak tersedia, gunakan instalasi Python lokal atau server HTTP statis lain.
+
+Server statis sederhana hanya menjalankan game. Endpoint feedback Discord adalah Cloudflare Pages Function, jadi pengiriman feedback tidak aktif melalui `python -m http.server` atau Live Server.
+
+## Kontrol permainan
+
+### Desktop
+
+- Klik dan geser pada area wajah untuk berinteraksi atau mengubah sudut pandang.
+- Gunakan roda mouse untuk memperbesar dan memperkecil tampilan.
+- Gunakan panel alat serta pengaturan untuk memilih tindakan dan mengatur tampilan.
+
+### Ponsel dan tablet
+
+- Sentuh dan geser untuk menggerakkan alat atau mengubah sudut pandang.
+- Cubit layar dengan dua jari untuk zoom jika area tersebut mendukungnya.
+- Tombol memiliki area sentuh yang disesuaikan untuk layar kecil.
+
+## Bahasa
+
+Bahasa Indonesia menjadi bahasa awal. Gunakan tombol bahasa di dalam game untuk beralih ke English. URL juga dapat menentukan bahasa awal:
+
+| Bahasa | URL |
+| --- | --- |
+| Bahasa Indonesia | `?lang=id` |
+| English | `?lang=en` |
+
+Contoh: `https://komedoin.zapplink.cv/?lang=en` membuka game dengan English sebagai bahasa awal.
+
+## Struktur proyek
+
+```text
+.
+├── index.html                  # Halaman utama, layout, dan footer
+├── komedoin-icon.svg           # Ikon branding
+├── favicon.png                 # Ikon tab browser
+├── thumb.webp                  # Gambar thumbnail
+├── common/
+│   ├── three.module.min.js     # Renderer 3D yang digunakan aplikasi
+│   └── head/                   # Geometri wajah dan data model
+├── hanakakusen/
+│   ├── main.js                 # Alur permainan dan kartu hasil
+│   ├── i18n.js                 # Teks bahasa dan terjemahan
+│   └── *.js                    # Alat, interaksi, dan tahap perawatan
+├── facemake/                   # Data dan bagian model wajah
+├── docs/
+│   └── embed.html              # Panduan embed dengan URL host otomatis
+├── koe/
+│   └── koe.js                  # UI kotak masukan di dalam game
+├── functions/
+│   └── api/koe/post.js         # Proxy aman untuk Discord webhook
+├── privacy.html                # Kebijakan privasi ID, EN, dan JA
+├── popular.json                # Data konten tambahan
+├── ads/                        # Modul iklan yang dapat dipakai host
+└── shirase/                    # Modul pengumuman
+```
+
+Model `.bin`, gambar, dan berkas aset lainnya merupakan bagian dari game. Jangan menghapus atau mengabaikannya saat menyiapkan commit.
+
+## Deploy ke hosting
+
+### Cloudflare Pages
+
+Cloudflare Pages cocok untuk halaman statis dan endpoint feedback dalam satu proyek.
+
+1. Push repository ke GitHub.
+2. Buat proyek Pages yang terhubung ke repository tersebut.
+3. Gunakan folder repository sebagai direktori aset. Proyek ini tidak memerlukan langkah build.
+4. Tambahkan custom domain yang kamu gunakan, misalnya `komedoin.zapplink.cv`, pada pengaturan domain Pages.
+5. Tambahkan secret `DISCORD_WEBHOOK_URL` untuk mengaktifkan feedback. Lihat [Kotak masukan Discord](#kotak-masukan-discord).
+
+Pastikan folder `functions/` ikut di-push bersama file statis. Cloudflare Pages akan mengenali `functions/api/koe/post.js` sebagai endpoint `/api/koe/post`.
+
+### Hosting statis lain
+
+File game dan dokumentasi dapat disajikan dari hosting statis lain. Namun, endpoint `/api/koe/post` membutuhkan runtime serverless yang menjalankan Cloudflare Pages Functions atau adaptasi endpoint untuk penyedia hosting yang dipilih. Jangan mengganti endpoint dengan URL Discord webhook di JavaScript frontend.
+
+## Kotak masukan Discord
+
+Kotak masukan mengirim kategori, teks pesan, kode game, serta penanda halaman seperti `title` atau `result`. Formulir tidak meminta nama atau alamat email. Endpoint menyimpan URL webhook di environment server dan meneruskan pesan ke channel Discord.
+
+### Menyiapkan webhook
+
+1. Di Discord, buka pengaturan channel tujuan dan buat webhook baru.
+2. Salin URL webhook.
+3. Di Cloudflare Pages, tambahkan variable rahasia bernama `DISCORD_WEBHOOK_URL` melalui **Settings / Variables and Secrets**.
+4. Tempel URL webhook sebagai secret, simpan, lalu deploy ulang.
+5. Kirim masukan dari game dan pastikan pesan masuk ke channel yang dipilih.
+
+Jangan menaruh URL webhook di `index.html`, `koe.js`, README, issue GitHub, atau file konfigurasi publik. Jika secret belum diatur, endpoint akan mengembalikan kegagalan dan kotak masukan akan meminta pengguna mencoba lagi.
+
+Untuk pengembangan lokal dengan Wrangler, gunakan file `.dev.vars` di root proyek:
+
+```dotenv
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/ID/TOKEN
+```
+
+File `.dev.vars` diabaikan oleh Git. Jalankan Pages Functions lokal dengan Wrangler dari root proyek:
+
+```powershell
+npx wrangler pages dev .
+```
+
+Ganti `ID/TOKEN` dengan URL webhook milikmu dan jangan commit file tersebut.
+
+## Embed game
+
+KOMEDOIN bisa disematkan memakai iframe tanpa API key atau SDK. Panduan lengkap ada di [`docs/embed.html`](docs/embed.html). Kode yang disalin dari halaman dokumentasi akan membuat URL berdasarkan domain tempat dokumentasi dibuka.
+
+Contoh embed Bahasa Indonesia:
 
 ```html
 <div style="width:100%;height:min(82vh,860px);min-height:540px">
@@ -24,18 +178,32 @@ KOMEDOIN dapat disematkan di situs, blog, atau halaman kelas memakai iframe. Tid
     loading="lazy"
     allow="fullscreen"
     allowfullscreen
-    style="display:block;width:100%;height:100%;border:0">
+    referrerpolicy="strict-origin-when-cross-origin"
+    style="display:block;width:100%;height:100%;border:0;background:#f4f0df">
   </iframe>
 </div>
 ```
 
-Panduan embed membuat URL dari domain tempat dokumentasi dibuka. Pilih `?lang=id`, `?lang=en`, atau `?lang=ja` untuk bahasa awal. Alamat publik KOMEDOIN: `https://komedoin.zapplink.cv/`. Kebijakan privasi ada di [privacy.html](privacy.html).
+Ubah `lang=id` menjadi `lang=en` untuk membuka game dalam English. Tinggi iframe dapat disesuaikan dengan layout situs yang memuatnya.
 
-Tampilan dan identitas KOMEDOIN dibuat khusus untuk proyek ini. Renderer, model 3D, dan mekanik perawatan mengacu pada game publik [鼻の角栓除去](https://oichikonnyaku.com/hanakakusen/).
+## Privasi dan data
 
+- Game menyimpan sebagian pilihan tampilan dan kontrol di penyimpanan lokal browser pada perangkat yang sedang digunakan.
+- Kotak masukan meneruskan kategori dan pesan yang ditulis ke channel Discord yang dipilih pengelola. Jangan mengirim data pribadi atau rahasia lewat formulir.
+- Server hosting dapat memproses metadata koneksi standar saat menyajikan halaman.
+- Detail selengkapnya tersedia dalam [Kebijakan Privasi](privacy.html).
 
-## Kotak masukan Discord
+## Catatan untuk GitHub
 
-Endpoint feedback tersedia sebagai Cloudflare Pages Function di `functions/api/koe/post.js`. Buat webhook pada pengaturan channel Discord. Di Cloudflare Pages, buka Settings / Variables and Secrets, tambahkan `DISCORD_WEBHOOK_URL` sebagai secret berisi URL webhook, lalu deploy ulang. Jangan taruh URL webhook di file frontend. Tanpa secret itu, pengiriman feedback akan menampilkan kegagalan dan tidak mengirim apa pun.
+- Commit semua file aplikasi, termasuk aset model di `common/head/data/`, gambar, ikon, dan file `.bin` yang dibutuhkan renderer.
+- `.gitignore` hanya mengabaikan rahasia lokal, cache, log, hasil build, dan file editor/OS. Aset game tidak dikecualikan.
+- Jangan commit `.dev.vars` atau file `.env` yang berisi credential.
+- Membuat repository GitHub tidak otomatis menjalankan endpoint feedback. Pilih Cloudflare Pages atau siapkan backend serverless yang sesuai.
+- Pastikan remote repository yang aktif adalah repository KOMEDOIN sebelum menjalankan push.
 
-Kebijakan privasi: [privacy.html](privacy.html).
+## Kredit
+
+**KOMEDOIN** — simulasi perawatan komedo 3D.  
+Dikembangkan oleh [DIAWW.DEV](https://diaww.my.id/).
+
+Proyek ini mengambil inspirasi simulasi dari [Nose Blackhead Removal oleh oichikonnyaku](https://oichikonnyaku.com/hanakakusen/). Identitas visual, nama KOMEDOIN, halaman dokumentasi, dan materi branding pada proyek ini menggunakan branding KOMEDOIN.

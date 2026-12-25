@@ -1,0 +1,30 @@
+# Local dependencies and generated build output
+node_modules/
+dist/
+build/
+coverage/
+.wrangler/
+.vercel/
+.netlify/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Logs and temporary editor files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
