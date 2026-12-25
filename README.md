@@ -2,8 +2,8 @@
 
 KOMEDOIN adalah simulasi perawatan komedo 3D berbasis browser. Game ini dibuat untuk desktop dan ponsel dengan tampilan brutalist, identitas visual KOMEDOIN, pilihan Bahasa Indonesia dan English, serta beberapa alat dan tahap perawatan interaktif.
 
-**Mainkan:** [komedoin.zapplink.cv](https://komedoin.zapplink.cv/)  
-**Panduan embed:** [Dokumentasi Embed](docs/embed.html)  
+**Mainkan:** [komedoin.zapplink.cv](https://komedoin.zapplink.cv/)
+**Panduan embed:** [Dokumentasi Embed](docs/embed.html)
 **Privasi:** [Kebijakan Privasi](privacy.html)
 
 > Antarmuka game dan branding KOMEDOIN dibuat untuk proyek ini. Simulasi 3D dan mekanik perawatannya mengambil inspirasi dari [game Nose Blackhead Removal](https://oichikonnyaku.com/hanakakusen/).
@@ -144,8 +144,8 @@ Kotak masukan mengirim kategori, teks pesan, kode game, serta penanda halaman se
 
 1. Di Discord, buka pengaturan channel tujuan dan buat webhook baru.
 2. Salin URL webhook.
-3. Tambahkan variable rahasia bernama `DISCORD_WEBHOOK_URL` pada konfigurasi Worker di Cloudflare.
-4. Tempel URL webhook sebagai secret, simpan, lalu deploy ulang.
+3. Tambahkan variable rahasia bernama `DISCORD_WEBHOOK_URL` pada konfigurasi Worker di Cloudflare, atau jalankan `npx wrangler secret put DISCORD_WEBHOOK_URL` dari terminal yang sudah terhubung ke akun Cloudflare.
+4. Masukkan URL webhook saat diminta, simpan sebagai secret, lalu deploy ulang.
 5. Kirim masukan dari game dan pastikan pesan masuk ke channel yang dipilih.
 
 Jangan menaruh URL webhook di `index.html`, `koe.js`, README, issue GitHub, atau file konfigurasi publik. Jika secret belum diatur, endpoint akan mengembalikan kegagalan dan kotak masukan akan meminta pengguna mencoba lagi.
@@ -203,7 +203,7 @@ Ubah `lang=id` menjadi `lang=en` untuk membuka game dalam English. Tinggi iframe
 
 ## Kredit
 
-**KOMEDOIN** — simulasi perawatan komedo 3D.  
+**KOMEDOIN** — simulasi perawatan komedo 3D.
 Dikembangkan oleh [DIAWW.DEV](https://diaww.my.id/).
 
 Proyek ini mengambil inspirasi simulasi dari [Nose Blackhead Removal oleh oichikonnyaku](https://oichikonnyaku.com/hanakakusen/). Identitas visual, nama KOMEDOIN, halaman dokumentasi, dan materi branding pada proyek ini menggunakan branding KOMEDOIN.

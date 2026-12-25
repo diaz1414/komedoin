@@ -1,12 +1,12 @@
 /* ご意見箱（2026-11-24〜。サイト共通。作者の希望：Xのリプはためらう人が多いので、ゲームの中から気軽に送れるように）
-   - 作者だけが読む（ほかの人には見えない）。名前は聞かない。受け口は /api/koe/post（functions/api/koe/）、作者が読む画面は /koe/
+   - Endpoint: /api/koe/post (worker.js); feedback is forwarded to the configured Discord webhook.
    - 使い方：ページに <script src="/koe/koe.js?v=1" defer></script> を入れて、
        ボタンに data-koe="作品の id"（例 eyemake）と data-koe-ctx="title"（どこから開いたか）を付けると、押したときに開く。
        スクリプトからは window.Koe.open({game:'eyemake', ctx:'result'})
    - 見た目はゲームの色（CSS の --ki 紙・--sumi 墨）を使う。なければ白い紙とこげ茶
    - 送れなかったときは「いまは送れませんでした」と出すだけで、ゲームは止まらない。全体を try で囲んでいる
    - ボタンに記号・絵文字は付けない。収益化に見える言葉（ご依頼など）は入れない
-   - 送るもの c：どこで開いたか＋画面の大きさ（t＝指、m＝マウス）＋アプリ内ブラウザの印（2026-11-25〜、あれば。x・ig・line・app など） */
+   - Feedback payload contains category, message, game id, and title/result context only. */
 (function(){try{
   if(window.Koe)return;
   /* Feedback sends only the selected category, text, game id, and title/result context. */
