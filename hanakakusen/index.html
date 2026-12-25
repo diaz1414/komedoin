@@ -1,0 +1,1413 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>/* 眉間・あごの角栓と白ニキビ（2026-12-11）：告知までは、ふつうの人には出さない。FACE_PUB を true にすると、みんなに出る。作者は URL の最後に #face1 を付けて一度開くと、このスマホでは出る（#face0 で戻す） */
+window.FACE_PUB=true;try{var h=location.hash;if(/(^#|&)face1(&|$)/.test(h))localStorage.setItem('kakusen_face_pre','1');if(/(^#|&)face0(&|$)/.test(h))localStorage.removeItem('kakusen_face_pre');window.FACE_OK=window.FACE_PUB||localStorage.getItem('kakusen_face_pre')==='1';}catch(e){window.FACE_OK=window.FACE_PUB;}if(!window.FACE_OK)document.documentElement.classList.add('nface');</script>
+<script>/* ほお・おでこ・フェイスラインの角栓と白ニキビ・顔ぜんぶの蒸しタオル・広げた散らし方（2026-12-14、枝 hanakakusen-face2）：告知までは、ふつうの人には出さない（前の版とまったく同じ）。FACE2_PUB を true にすると、みんなに出る。
+   作者は URL の最後に #face2 を付けて一度開くと、このスマホでは出る（#face2off で戻す）。眉間・あご（FACE_OK）も出ているときだけ効く */
+window.FACE2_PUB=true;try{var h2=location.hash;if(/(^#|&)face2(&|$)/.test(h2))localStorage.setItem('kakusen_face2_pre','1');if(/(^#|&)face2off(&|$)/.test(h2))localStorage.removeItem('kakusen_face2_pre');window.FACE2_OK=!!window.FACE_OK&&(window.FACE2_PUB||localStorage.getItem('kakusen_face2_pre')==='1');}catch(e){window.FACE2_OK=!!window.FACE_OK&&window.FACE2_PUB;}if(!window.FACE2_OK)document.documentElement.classList.add('nface2');</script>
+<script>/* 毛を抜く（2026-12-14、枝 hanakakusen-hair）：作者の判断で、本番には入れるがサイトには出さない。HAIR_PUB を true にすると、みんなに出る。作者は URL の最後に #hair1 を付けて一度開くと、このスマホでは出る（#hair0 で戻す） */
+window.HAIR_PUB=true;try{var hh=location.hash;if(/(^#|&)hair1(&|$)/.test(hh))localStorage.setItem('kakusen_hair_pre','1');if(/(^#|&)hair0(&|$)/.test(hh))localStorage.removeItem('kakusen_hair_pre');window.HAIR_OK=window.HAIR_PUB||localStorage.getItem('kakusen_hair_pre')==='1';}catch(e){window.HAIR_OK=window.HAIR_PUB;}if(!window.HAIR_OK)document.documentElement.classList.add('nhair');</script>
+<script>/* 粉瘤（2026-12-19〜20）：2026-12-20 夜、作者の「サイト出していいよ」でみんなに出した（CYST_PUB=true）。false にもどすと隠れる（出るのは部長のときだけ）。作者は URL の最後に #cyst1 を付けて一度開くと、このスマホでは出る（#cyst0 で戻す） */
+window.CYST_PUB=true;try{var cyh=location.hash;if(/(^#|&)cyst1(&|$)/.test(cyh))localStorage.setItem('kakusen_cyst_pre','1');if(/(^#|&)cyst0(&|$)/.test(cyh))localStorage.removeItem('kakusen_cyst_pre');window.CYST_OK=window.CYST_PUB||localStorage.getItem('kakusen_cyst_pre')==='1';}catch(e){window.CYST_OK=window.CYST_PUB;}if(!window.CYST_OK)document.documentElement.classList.add('ncyst');</script>
+<script>/* 粉瘤を吸引器で吸う・指でしぼる待ちを短く（2026-12-22、枝 hanakakusen-cyst-suck）：2026-12-23 に、作者の判断でみんなに出した（CYSUCK_PUB=true）。false にもどすと隠れる。
+   作者は URL の最後に #cysuck1 を付けて一度開くと、このスマホでは出る（#cysuck0 で戻す） */
+window.CYSUCK_PUB=true;try{var csh=location.hash;if(/(^#|&)cysuck1(&|$)/.test(csh))localStorage.setItem('kakusen_cysuck_pre','1');if(/(^#|&)cysuck0(&|$)/.test(csh))localStorage.removeItem('kakusen_cysuck_pre');window.CYSUCK_OK=!!window.CYST_OK&&(window.CYSUCK_PUB||localStorage.getItem('kakusen_cysuck_pre')==='1');}catch(e){window.CYSUCK_OK=!!window.CYST_OK&&window.CYSUCK_PUB;}</script>
+<script>/* えらぶ画面の「大きさ」「長さ」・白ニキビだけ・顔を回す／拡大縮小（2026-12-14、枝 hanakakusen-pick2）：告知までは、ふつうの人には出さない（前の版とまったく同じ）。PICK2_PUB を true にすると、みんなに出る。
+   作者は URL の最後に #pick2 を付けて一度開くと、このスマホでは出る（#pick2off で戻す） */
+window.PICK2_PUB=true;try{var h3=location.hash;if(/(^#|&)pick2(&|$)/.test(h3))localStorage.setItem('kakusen_pick2_pre','1');if(/(^#|&)pick2off(&|$)/.test(h3))localStorage.removeItem('kakusen_pick2_pre');window.PICK2_OK=!!window.FACE_OK&&(window.PICK2_PUB||localStorage.getItem('kakusen_pick2_pre')==='1');}catch(e){window.PICK2_OK=!!window.FACE_OK&&window.PICK2_PUB;}if(!window.PICK2_OK)document.documentElement.classList.add('npick2');</script>
+<script>/* サンタ（2026-12-18、枝 hanakakusen-santa）：作者の判断で、本番には入れるがサイトには出さない。SANTA_PUB を true にすると、みんなに出る（お客さまをえらんだことのない人は、はじめからサンタ）。
+   作者は URL の最後に #santa を付けて一度開くと、このスマホでは出る（#santaoff で戻す） */
+window.SANTA_PUB=true;try{var hs=location.hash;if(/(^#|&)santa(&|$)/.test(hs))localStorage.setItem('kakusen_santa_pre','1');if(/(^#|&)santaoff(&|$)/.test(hs))localStorage.removeItem('kakusen_santa_pre');window.SANTA_OK=window.SANTA_PUB||localStorage.getItem('kakusen_santa_pre')==='1';}catch(e){window.SANTA_OK=window.SANTA_PUB;}</script>
+<script>/* ヘラの視点（2026-12-12、枝 hanakakusen-opview2）：告知までは、ふつうの人には出さない。OPVIEW_PUB を true にすると、みんなに出る。
+   それまでは URL に #opview があるときだけ出る（#face1 などとも並べて使える：#face1&opview）。覚えない（その URL で開いたときだけ） */
+window.OPVIEW_PUB=false;try{window.OPVIEW_OK=window.OPVIEW_PUB||/(^#|&)opview(=|&|$)/.test(location.hash);}catch(e){window.OPVIEW_OK=window.OPVIEW_PUB;}if(window.OPVIEW_OK)document.documentElement.classList.add('opv-ok');</script>
+<script>/* 極みのパック（2026-12-22、枝 hanakakusen-kiwami2）：作者の判断で、本番には入れるがサイトには出さない。**2026-12-24 夜、作者の OK でみんなに出した（true）**。KIWAMI_PUB を true にすると、みんなに出る（告知のとき。news.js の極みの1件と、下の #newsLatest の日付も直す）。
+   それまでは URL の最後に #kiwami1 を付けて一度開いたスマホだけ出る（#kiwami0 で戻す。ほかの # とも並べられる：#santa&kiwami1） */
+window.KIWAMI_PUB=true;try{var hk=location.hash;if(/(^#|&)kiwami1(&|$)/.test(hk))localStorage.setItem('kakusen_kiwami_pre','1');if(/(^#|&)kiwami0(&|$)/.test(hk))localStorage.removeItem('kakusen_kiwami_pre');window.KIWAMI_OK=window.KIWAMI_PUB||localStorage.getItem('kakusen_kiwami_pre')==='1';}catch(e){window.KIWAMI_OK=window.KIWAMI_PUB;}if(!window.KIWAMI_OK)document.documentElement.classList.add('nkiwami');</script>
+<script>/* 極みのパックのクリスマスツリー（2026-12-24、枝 hanakakusen-kwtree）：スマホの日付で 12/25 が終わるまで、極みがツリーの形・柄になる。12/26 からは、ひとりでにふつうの極み（KWTREE_TO）。
+   確かめ：URL の最後に #kwtree1 でいつでもツリー、#kwtree0 でふつうの極み（その URL で開いたときだけ） */
+window.KWTREE_TO=new Date(2026,11,26);window.KWTREE_OK=/(^#|&)kwtree1(&|$)/.test(location.hash)||(Date.now()<+window.KWTREE_TO&&!/(^#|&)kwtree0(&|$)/.test(location.hash));</script>
+<script>/* プレイ中の広告の帯（The Moneytizer、2026-12-24〜）：ADBAR_PUB＝出す人の割合（0＝だれにも出さない、20＝100人のうち20人くらい、100＝みんな）。上げるのは作者の OK のあとだけ。止めるときは 0 に（または /ads/moneytizer.js の STOP）。
+   くじは1台に1回だけ引いて覚える（kakusen_adbar_n、0〜99）ので、同じ人には出たり消えたりしない。割合を上げても、前から出ている人はそのまま。覚えられないスマホは 100 のときだけ出す。
+   #adbar1 を付けて一度開いたスマホは、いつも出る。#adbar0 は、いつも出ない（作者が自分の広告を見つづけないため）。タグは /ads/moneytizer.js の TAG。/ads/ads.js・AdSense にはさわらない
+   ADRAIL_PUB＝パソコンの左右（160×600、adrail.js）を出す人の割合。数え方・#adbar1・#adbar0 は同じ */
+window.ADBAR_PUB=100;window.ADRAIL_PUB=100;window.ADBAR_OK=window.ADRAIL_OK=false;try{var ha=location.hash,LS=localStorage;if(/(^#|&)adbar1(&|$)/.test(ha))LS.setItem('kakusen_adbar_pre','1');if(/(^#|&)adbar0(&|$)/.test(ha))LS.setItem('kakusen_adbar_pre','0');
+var hp=LS.getItem('kakusen_adbar_pre'),hn=LS.getItem('kakusen_adbar_n');if((ADBAR_PUB>0||ADRAIL_PUB>0)&&!/^\d{1,2}$/.test(hn||'')){hn=String(Math.floor(Math.random()*100));LS.setItem('kakusen_adbar_n',hn);if(LS.getItem('kakusen_adbar_n')!==hn)hn='100';}
+window.ADBAR_OK=hp==='1'||hp!=='0'&&ADBAR_PUB>0&&+hn<ADBAR_PUB;window.ADRAIL_OK=hp==='1'||hp!=='0'&&ADRAIL_PUB>0&&+hn<ADRAIL_PUB;}catch(e){window.ADBAR_OK=ADBAR_PUB>=100;window.ADRAIL_OK=ADRAIL_PUB>=100;}</script>
+<script>/* 部長に缶コーヒー（2026-12-23、枝 hanakakusen-kohi。支払いはまだつながっていない試作）：KOHI_PUB を true にすると、結果画面の「画像を保存・シェアする」のすぐ下に入口が出る（日本語だけ）。
+   それまでは URL の最後に #kohi1 を付けて一度開いたスマホだけ出る（#kohi0 で戻す）。広告（.oc-ad・ads.js）にはさわらない */
+window.KOHI_PUB=false;try{var hq=location.hash;if(/(^#|&)kohi1(&|$)/.test(hq))localStorage.setItem('kakusen_kohi_pre','1');if(/(^#|&)kohi0(&|$)/.test(hq))localStorage.removeItem('kakusen_kohi_pre');window.KOHI_OK=window.KOHI_PUB||localStorage.getItem('kakusen_kohi_pre')==='1';}catch(e){window.KOHI_OK=window.KOHI_PUB;}if(window.KOHI_OK)document.documentElement.classList.add('kohi-ok');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>KOMEDOIN | 3D Pore Care</title>
+<meta name="description" content="KOMEDOIN is a 3D pore care game. Clean pores with a range of tools, then save or share your result.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KOMEDOIN">
+<meta property="og:title" content="KOMEDOIN | 3D Pore Care">
+<meta property="og:description" content="KOMEDOIN is a 3D pore care game. Clean pores with a range of tools, then save or share your result.">
+
+<meta property="og:image" content="/komedoin-icon.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@oichi_konnyaku">
+<link rel="icon" type="image/svg+xml" href="/komedoin-icon.svg">
+<script>window.track=function(){};</script>
+<script>/* アプリの中のブラウザ（X・Instagram など）かを先に決める。メイクシミュレーターを写した（#inapp の案内）。遊ぶのは止めない */
+window.INAPP=(function(){try{var u=navigator.userAgent||'',r=document.referrer||'',x=/^https?:\/\/(t\.co|x\.com|twitter\.com)\//.test(r),home=!!(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  if(/TwitterAndroid|Twitter for/i.test(u))return 'x';if(/Instagram/.test(u))return 'ig';if(/FBAN|FBAV|FB_IAB/.test(u))return 'fb';if(/ Line\//.test(u))return 'line';
+  if(/KAKAOTALK/i.test(u))return 'kakao';if(/NAVER\(inapp/.test(u))return 'naver';if(/TikTok|musical_ly|Bytedance/i.test(u))return 'tiktok';if(/Barcelona|Threads/.test(u))return 'threads';
+  if(home)return '';
+  if(/iPhone|iPad|iPod/.test(u)&&!/Safari\//.test(u))return x?'x':'app';
+  if(/Android/.test(u)&&/; wv\)/.test(u))return x?'x':'app';
+  return '';}catch(e){return '';}})();
+</script>
+<script>/* 起動の見張り（2026-12-04、ご意見箱の「顔が出ない・白いまま」（Android）から。アイメイクの EM_BOOT を写した）
+   main.js がさいごまで読めたら window.HK_BOOT=1。その前に、このゲームのファイルでエラーが出た・main.js が読めなかったら、#fail に案内を出す（WebGL が作れないときは「ブラウザを閉じて開き直す」）。
+   20秒たっても読みこみが終わらないときは、読みこみの画面に「軽くして読みこみ直す」を出す。ゲームのしくみにはさわらない。GA4：js_error・boot_fail・boot_slow */
+(function(){var shown=0,n=0;window.HK_BOOT=0;
+  function T(e,p){try{window.track&&window.track(e,p)}catch(x){}}
+  function hasGL(){try{return !!document.createElement('canvas').getContext('webgl2');}catch(e){return false;}}
+  function onReady(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();}
+  function fail(why,msg){if(window.HK_BOOT||shown)return;shown=1;var k=(why!=='load'&&!hasGL())?'gl':'js';T('boot_fail',{game_id:'hanakakusen',why:k==='gl'?'nogl':why,msg:String(msg||'').slice(0,90)});
+    onReady(function(){var b=document.getElementById('busy');if(b)b.classList.remove('on');var d=document.getElementById('fail');if(!d)return;d.setAttribute('data-k',k);d.classList.add('on');var m=document.getElementById('failMsg');if(m&&msg)m.textContent=String(msg).slice(0,120);});}
+  window.HK_FAIL=fail;
+  window.addEventListener('error',function(e){var f=(e&&e.filename)||'',m=(e&&e.message)||'';if(!/\/(hanakakusen|common|facemake)\//.test(f))return;
+    if(n<3&&m){n++;T('js_error',{game_id:'hanakakusen',msg:m.slice(0,90),src:f.replace(/^.*\//,'').slice(0,40),line:e.lineno||0,boot:window.HK_BOOT?1:0});}
+    if(!window.HK_BOOT)fail('js',m);});
+  window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason,m=String(r&&r.message||r||'');if(n<3){n++;T('js_error',{game_id:'hanakakusen',msg:m.slice(0,90),src:'promise',line:0,boot:window.HK_BOOT?1:0});}});
+  setTimeout(function(){var b=document.getElementById('busy');if(!b||!b.classList.contains('on'))return;b.classList.add('slow');T('boot_slow',{game_id:'hanakakusen',boot:window.HK_BOOT?1:0});},20000);
+})();
+</script>
+<script src="./i18n.js?v=114"></script>
+
+<style>
+:root{--ki:#ECE8E1;--sumi:#2A2521;--line:rgba(42,37,33,.22);--cha:#8A6A52}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}   /* 12-04 夜：ダブルタップでページが拡大されないように（顔の #c は none のまま） */
+html,body{margin:0;height:100%;overflow:hidden;background:#D6D0C6;color:var(--sumi);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:400;overscroll-behavior:none}
+body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;pointer-events:none;display:flex;flex-direction:column;gap:2px}
+#top h1{margin:0;font-size:12px;font-weight:500;letter-spacing:.14em}
+#top h1 small{font-weight:300;letter-spacing:.08em;opacity:.7;margin-left:.5em}
+#stat{font-size:9.5px;line-height:1.35;opacity:.55;letter-spacing:.02em;max-width:calc(100% - 82px - env(safe-area-inset-right));visibility:hidden;display:none}html.dev #stat{display:block}html.dev body.fine:not(.fold) #stat{visibility:visible}   /* 12-07：開発用の数字は確認用の画面で #dev を付けたとき（html.dev）、「調整」をひらいて帯もひらいているときだけ */
+/* のこりの本数（12-07）：左上の「カメラ」の札の右に小さく2行。右上の札（#swap 78px・#careTools 76px）とは、左はしから決めた幅で離す */
+#cnt{position:absolute;left:calc(74px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 30px);z-index:3;pointer-events:none;display:none;flex-direction:column;gap:1px;font-size:10.5px;line-height:1.3;letter-spacing:.06em;color:var(--sumi);white-space:nowrap;max-width:calc(100% - 74px - 90px - env(safe-area-inset-left) - env(safe-area-inset-right));overflow:hidden;text-shadow:0 0 6px rgba(236,232,225,.95),0 0 2px rgba(236,232,225,.95)}
+#cnt b{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em}#cnt i{font-style:normal;margin-left:1px}#cnt span{opacity:.75}
+#cntO{opacity:.8}#cntO b{font-size:12px}
+#cntH{opacity:.8}#cntH b{font-size:12px}#cntH[hidden]{display:none}   /* 毛ののこり（2026-12-16）：毛が あり のときだけ */
+#cntL{font-size:10px;font-weight:500;color:var(--cha);opacity:0;height:0;transition:opacity .35s}#cnt.lng #cntL{height:auto;animation:cntL 2.6s ease forwards}
+@keyframes cntL{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+body.ready[data-ph=play] #cnt,body.ready[data-ph=care] #cnt{display:flex}body.nocnt #cnt{display:none!important}
+body[data-ph=care] #cnt,body.fine:not(.fold) #cnt{left:calc(12px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 28px)}   /* カメラの札が出ていないときは、題名の下に */
+html.dev body.fine:not(.fold) #cnt{display:none!important}   /* 確認用の画面では、開発用の数字と重ならないように */   /* 2026-12-06：右上の道具の札（#swap 78px、仕上げの #careTools 76px）と重ならないように、右を空ける（ご意見箱「のこり◯本がボタンと重なって読めない」） */
+#panel{position:absolute;left:0;right:0;bottom:0;background:rgba(236,232,225,.94);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:column;gap:2px;opacity:0;transition:opacity .3s}
+body.ready #panel{opacity:1}
+.row{display:flex;align-items:center;gap:8px;min-height:44px}
+.row label{font-size:12px;letter-spacing:.04em;flex:0 0 auto;width:6.4em;white-space:nowrap}
+.row output{font-size:11px;width:2.2em;text-align:right;font-variant-numeric:tabular-nums;opacity:.7}
+.row .ends{font-size:10px;opacity:.6;flex:0 0 auto}
+input[type=range]{flex:1 1 auto;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--sumi);opacity:.45}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--sumi);margin-top:-11px;border:2px solid var(--ki)}
+input[type=range]::-moz-range-track{height:2px;background:var(--sumi)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sumi);border:2px solid var(--ki)}
+#fineBox{border-bottom:1px solid var(--line)}#fineBox[hidden]{display:none}
+.btns{display:flex;gap:0;border-top:1px solid var(--line);margin:0 -10px;padding:0 4px}
+.btns::-webkit-scrollbar{display:none}
+.btns button{flex:1 1 0;min-width:44px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.06em;white-space:nowrap;position:relative}
+.btns button.on::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:1px;background:var(--sumi)}
+.btns i{flex:0 0 1px;background:var(--line);margin:12px 2px}
+#busy,#fail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#D6D0C6;font-size:13px;letter-spacing:.12em;text-align:center;padding:24px;line-height:1.8}
+#busy.on,#fail.on,#ctxdead.on{display:flex}
+#ctxdead{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(214,208,198,.96);font-size:13px;letter-spacing:.12em;text-align:center;padding:24px;line-height:1.8;z-index:40}
+#busy .bslow{display:none}#busy.slow .bslow{display:flex}
+.bslow,.frow{flex-direction:column;align-items:center;gap:6px;margin-top:6px}.frow{display:flex}
+.reload,.reloadLite{min-height:44px;min-width:200px;padding:0 16px;border:0;border-bottom:1px solid var(--sumi);background:none;font:inherit;font-size:13px;letter-spacing:.1em;color:var(--sumi)}
+.reloadLite{border-bottom-color:var(--line);font-size:12px;opacity:.85}
+#fail .k-gl{display:none}#fail[data-k=gl] .k-gl{display:block}#fail[data-k=gl] .k-js{display:none}
+#busy small,#fail small{font-size:11px;opacity:.6;letter-spacing:.04em}
+.layer{position:absolute;inset:0;display:none;z-index:5}
+body[data-ph=title] #title,body[data-ph=end] #result{display:block}
+body:not([data-ph=play]):not([data-ph=steam]):not([data-ph=care]):not(.tset) #panel{display:none}
+body[data-ph=title] #top,body[data-ph=end] #top{visibility:hidden}
+#steamBar{display:none;align-items:center;gap:12px;min-height:52px}
+body[data-ph=steam] #steamBar{display:flex}body[data-ph=steam] #allRow,body[data-ph=steam] #views,body[data-ph=steam] #acts,body[data-ph=steam] #fineBox{display:none}
+.sbar{flex:1;height:2px;background:var(--line);position:relative}.sbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sumi)}
+/* 仕上げの引きしめ（2026-12-04）：進み具合の線と「おわる」だけ */
+#careBar{display:none;align-items:center;gap:8px;min-height:52px}
+body[data-ph=care] #careBar{display:flex}body[data-ph=care] #allRow,body[data-ph=care] #acts,body[data-ph=care] #fineBox,body[data-ph=care] #fold{display:none}
+.sbar i{transition:width .35s ease-out}
+#careEnd{min-height:44px;min-width:64px;padding:0 14px;border:0;border-bottom:1px solid var(--sumi);background:none;font:inherit;font-size:13px;letter-spacing:.12em;color:var(--sumi)}
+#careBack{min-height:44px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:12px;letter-spacing:.08em;color:var(--sumi);opacity:.8}
+#cpct{flex:1;text-align:center;font-size:22px;font-weight:300;letter-spacing:.06em;color:var(--sumi);font-variant-numeric:tabular-nums}
+body.cdone #cpct{color:var(--cha);font-weight:500}body.cdone #careEnd{border-bottom-width:2px;font-weight:700}
+#careCam{min-height:44px;min-width:44px;padding:0 8px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:12px;letter-spacing:.08em;color:var(--sumi);opacity:.8}#careCam.on{opacity:1;border-bottom:2px solid var(--sumi)}
+#careBack,#careCam,#careEnd{white-space:nowrap;flex:none}
+/* 仕上げの道具（2026-12-05）：右上に「化粧水」「シートマスク」。シートマスクを貼っているあいだは「はがす」。コットンがかわいてくると「化粧水」がゆっくり光る（文字は出さない） */
+#careTools{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 8px);z-index:4;display:none;flex-direction:column;gap:6px}
+body.ready[data-ph=care] #careTools{display:flex}
+#careTools button{width:76px;min-height:62px;padding:5px 2px 4px;border:1px solid var(--line);background:rgba(236,232,225,.92);color:var(--sumi);font:inherit;font-size:10.5px;line-height:1.15;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:manipulation;transition:opacity .25s,border-color .25s,box-shadow .25s}
+#careTools svg{width:30px;height:30px;fill:none;stroke:var(--sumi);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#careTools span{display:block;max-width:72px;overflow-wrap:anywhere}
+#careTools button:disabled{opacity:.38}
+#careTools button.on{border-color:var(--sumi);border-width:2px;padding:4px 1px 3px;font-weight:700}
+#lotBtn.low{animation:lotlow 1.6s ease-in-out infinite}
+@keyframes lotlow{0%,100%{box-shadow:0 0 0 0 rgba(138,106,82,0);border-color:var(--line)}50%{box-shadow:0 0 0 4px rgba(138,106,82,.28);border-color:var(--cha)}}
+@media (prefers-reduced-motion:reduce){#lotBtn.low{animation:none;border-color:var(--cha)}}
+#careBar #cpct{flex:1 1 auto;min-width:0;overflow:hidden}
+@media (max-width:380px){#careBar{gap:2px}#careBack,#careCam{padding:0 6px;font-size:11.5px;letter-spacing:.02em}#careEnd{padding:0 8px;min-width:44px;font-size:12px;letter-spacing:.02em}#cpct{font-size:19px}html.xl #careBack,html.xl #careEnd{white-space:normal;line-height:1.15;max-width:92px}}
+#towelOff{min-height:44px;padding:0 14px;border:0;border-bottom:1px solid var(--sumi);background:none;font:inherit;font-size:13px;letter-spacing:.08em;color:var(--sumi);opacity:.35;transition:opacity .3s}#towelOff.on{opacity:1}
+#title .tt{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 18px);margin:0;writing-mode:vertical-rl;font-weight:300;font-size:clamp(30px,9vw,46px);letter-spacing:.24em;color:var(--sumi);text-shadow:0 0 14px rgba(236,232,225,.9),0 0 3px rgba(236,232,225,.9)}
+#title .tt small{font-size:.42em;letter-spacing:.1em}
+.tbot{position:absolute;left:0;right:0;bottom:0;padding:22px 20px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(rgba(236,232,225,0),rgba(236,232,225,.94) 18%,var(--ki));display:flex;flex-direction:column;gap:10px}
+.lead{margin:0;font-size:15px;font-weight:400;letter-spacing:.14em}
+/* お客さまをえらぶ（2026-12-04）。えらぶとスマホに覚えて読みこみ直す（顔ごと作り直すため） */
+#who{display:flex;align-items:center;gap:4px;margin:2px 0 0}
+#who span{flex:none;margin-right:6px;font-size:11.5px;letter-spacing:.12em;opacity:.7}
+#who button{flex:1;min-height:44px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--sumi);font:inherit;font-size:14px;letter-spacing:.12em;opacity:.65}
+#who button.on{opacity:1;border-bottom:2px solid var(--sumi);font-weight:500}
+html.th #who button,html.xl #who button{letter-spacing:.02em;font-size:13px}
+.how{margin:0;padding:0 0 0 1.3em;font-size:12px;line-height:1.9;letter-spacing:.06em;opacity:.8}
+.note{margin:0;font-size:10.5px;opacity:.6;letter-spacing:.04em;line-height:1.6}
+button.main,#result button{min-height:48px;border:1px solid var(--sumi);background:none;color:var(--sumi);font:inherit;font-size:14px;letter-spacing:.16em}
+button.main{background:var(--sumi);color:var(--ki)}
+#result{background:var(--ki);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.rin{--room:322px;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 20px);max-width:520px;margin:0 auto}
+.cert-wrap{width:min(100%,max(180px,100svh - var(--room)));margin:0 auto}
+/* 広告は結果画像の上（2026-12-20、作者）。あいだに結果画像が入るので、ボタンとは150px以上はなれる。画像はなるべく大きく（作者）。低い画面でだけ少し小さくして、下のボタンの頭がのぞくようにする（続きがあると分かるように） */
+#result .oc-ad.on{margin-top:0;margin-bottom:16px}
+.cert-wrap{transition:width .3s ease}
+.oc-ad.on:not(.gone):not(.fold)+.cert-wrap{width:min(100%,max(300px,100svh - 356px))}
+#cert{width:100%;height:auto;display:block;box-shadow:0 1px 6px rgba(42,37,33,.18)}
+/* 部長に缶コーヒー（12-23 に大きく。シェアと X のフォローのあいだ）：絵は tools/kakusen/kohi_btn.py。部長の頭が上へはみ出す。缶がときどき、ちょんと揺れる */
+#result button{background:none}#result button.main{background:var(--sumi);color:var(--ki)}
+/* 取り残しの答え合わせ（12-16）：結果画面を隠して顔を見せる。上に色の見本と数、下に「結果にもどる」。顔の上の指はそのまま canvas へ */
+body.ans #result{display:none!important}body[data-ph=end].ans #ans{display:block}
+#ans{pointer-events:none}
+#ans .ahd{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px;background:rgba(236,232,225,.9);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;font-size:12.5px;letter-spacing:.06em}
+#ans .ahd b{font-weight:500;letter-spacing:.14em}#ans .ahd>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#ans .ahd [hidden]{display:none}
+#ans .ahd em{font-style:normal;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+#ans .ahd i{flex:0 0 auto;width:12px;height:12px;border-radius:50%;border:2.5px solid;box-shadow:0 0 0 1px rgba(42,37,33,.55)}#ans .ahd i.d0{border-color:#FFD147}#ans .ahd i.d1{border-color:#FF6BA3}#ans .ahd i.d2{border-color:#4DCCFF}
+#ans .ahint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 128px);margin:0;padding:3px 10px;max-width:calc(100% - 32px);text-align:center;white-space:nowrap;font-size:11px;letter-spacing:.08em;color:var(--sumi);background:rgba(236,232,225,.86)}
+#ansClose,#ansFit{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);width:min(calc(100% - 32px),360px);min-height:48px;pointer-events:auto;border:1px solid var(--sumi);font:inherit;font-size:14px;letter-spacing:.12em}
+#ansFit{bottom:calc(env(safe-area-inset-bottom) + 72px);min-height:46px;background:rgba(236,232,225,.92);color:var(--sumi)}
+html.th #ans .ahd,html.xl #ans .ahd{letter-spacing:.02em}
+.follow{margin:6px 0 0;text-align:center;font-size:11.5px;line-height:1.9;opacity:.8}.follow a{color:var(--sumi)}
+.xfol{display:flex;align-items:center;justify-content:center;gap:14px;min-height:68px;margin:0;padding:10px 16px;background:#000;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}.xfol:active{opacity:.82}.xfol svg{width:26px;height:26px;flex:none}.xfol span{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.xfol b{font-size:16px;font-weight:700;letter-spacing:.06em;line-height:1.3}.xfol small{font-size:11.5px;letter-spacing:.08em;opacity:.78;line-height:1.3}html.th .xfol b{letter-spacing:0}
+/* 下の帯をたたむ（メイクシミュレーターの #fold と同じ形）。蒸しタオルのあいだは、たたまない */
+#panel{transition:opacity .3s,transform .24s cubic-bezier(.2,.7,.2,1)}
+#fold{position:absolute;right:6px;top:calc(-44px - var(--hrb,0px));width:58px;height:44px;padding:0;border:0;background:none}
+#fold span{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;justify-content:center;background:rgba(236,232,225,.94);border:1px solid var(--line);border-bottom:0}
+#fold i{display:block;width:8px;height:8px;border-right:1.5px solid var(--sumi);border-bottom:1.5px solid var(--sumi);transform:translateY(-2px) rotate(45deg);transition:transform .24s}
+body.fold[data-ph=play] #panel{transform:translateY(calc(100% - env(safe-area-inset-bottom,0px)))}
+body.fold #fold i{transform:translateY(2px) rotate(-135deg)}
+body[data-ph=steam] #fold{display:none}
+/* アプリ内ブラウザの案内（#inapp）。メイクシミュレーターを写した */
+#inapp{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));background:rgba(236,232,225,.97);overflow-y:auto;color:var(--sumi)}
+#inapp[hidden]{display:none}
+#inapp .iabox{width:100%;max-width:360px;text-align:center;margin:auto}
+#inapp .iak{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-indent:.2em;opacity:.6}
+#inapp h2{margin:0 0 16px;font-size:clamp(19px,6vw,23px);font-weight:400;line-height:1.6;letter-spacing:.1em}
+#inapp .iawhy{display:grid;grid-template-columns:1fr 1fr;margin:0 0 16px;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#inapp .iawhy li{display:flex;flex-direction:column;gap:3px;padding:10px 10px 11px;text-align:left}
+#inapp .iawhy li+li{border-left:1px solid var(--line)}
+#inapp .iawhy b{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--cha)}
+#inapp .iawhy span{font-size:11px;line-height:1.65;letter-spacing:.02em}
+#inapp .iastep{margin:0 0 12px;padding:0 4px 0 1.9em;text-align:left;font-size:12.5px;line-height:1.75;letter-spacing:.03em}#inapp .iastep li::marker{font-weight:500;color:var(--cha)}
+#inapp .iap{margin:0 0 10px;font-size:12px;line-height:1.75;letter-spacing:.03em}
+#inapp .iacp{color:var(--cha);font-weight:500}
+#inapp .iasm{font-size:10.5px;opacity:.6}
+#inapp .iamain{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:4px 0 10px;font:inherit;font-size:14px;letter-spacing:.3em;text-indent:.3em;color:var(--ki);background:var(--sumi);border:1px solid var(--sumi)}
+#inapp .iastay{max-width:100%;min-height:44px;margin-top:2px;padding:0 8px;border:0;background:none;font:inherit;font-size:11.5px;line-height:1.6;letter-spacing:.08em;color:var(--sumi);opacity:.65;text-decoration:underline;text-underline-offset:4px}
+@media (max-height:620px){#inapp .iak{margin-bottom:8px}#inapp h2{font-size:clamp(18px,5.6vw,21px);margin-bottom:10px}#inapp .iawhy{margin-bottom:10px}#inapp .iawhy li{padding:7px 8px 8px}#inapp .iap{font-size:11.5px;line-height:1.6;margin-bottom:6px}#inapp .iamain{min-height:46px;margin:2px 0 6px}#inapp .iastep{font-size:12px;line-height:1.6;margin-bottom:8px}}
+@media (max-width:350px){#inapp .iawhy span{font-size:10.5px;letter-spacing:0}#inapp .iawhy b{font-size:12px;letter-spacing:.04em}#inapp .iastep{font-size:12px}}
+/* ことばの切りかえ（i18n.js）。タイトルの左上 */
+#lang{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 8px);z-index:6;min-height:44px;min-width:64px;padding:2px 12px;border:1px solid var(--line);background:rgba(236,232,225,.82);color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.06em;line-height:1.2;text-align:left}
+#lang small{display:block;font-size:9px;letter-spacing:.12em;opacity:.6}
+#langMenu{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 56px);z-index:7;display:flex;flex-direction:column;min-width:150px;background:var(--ki);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.12)}
+#langMenu[hidden]{display:none}
+#langMenu button{min-height:44px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--sumi);font:inherit;font-size:14px;letter-spacing:.06em;text-align:left}
+#langMenu button:last-child{border-bottom:0}#langMenu button.on{background:var(--sumi);color:var(--ki)}
+.koeb{min-height:44px;border:0;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.12em;text-decoration:underline;text-decoration-color:rgba(42,37,33,.35);text-underline-offset:4px;opacity:.8}
+#result .koeb{border:0;min-height:44px;font-size:12px}
+/* 道具の持ちかえ（#swap）：画面の右上。遊んでいるあいだだけ。手前の札（.fr）がいま持っている道具 */
+/* 左上のカメラの札（2026-12-07、作者の希望：帯を出さなくてもカメラを動かせる。オフ＝錠の印、オン＝墨の地と回る矢印。下の帯の「カメラ」と同じ切りかえ） */
+#camBtn{position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 28px);z-index:4;width:58px;min-height:50px;padding:5px 0 3px;border:1px solid var(--line);background:rgba(236,232,225,.86);color:var(--sumi);font:inherit;display:none;flex-direction:column;align-items:center;gap:1px;touch-action:manipulation}
+#camBtn svg{width:30px;height:24px;display:block}#camBtn span{font-size:9.5px;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
+#camBtn .mv,#camBtn .l1{display:none}body.orb #camBtn .mv,body.orb #camBtn .l1{display:inline}body.orb #camBtn .lk,body.orb #camBtn .l0{display:none}body.orb #camBtn .mv{display:inline}
+body.orb #camBtn{background:var(--sumi);color:var(--ki);border-color:var(--sumi)}
+body.ready[data-ph=play] #camBtn{display:flex}body.fine:not(.fold) #camBtn{display:none!important}body.fine.fold #stat{visibility:hidden}   /* 調整をひらいたまま帯をたたんだら、カメラの札は出す（のこりの字は隠す） */
+html:not(:lang(ja)) #camBtn span,html.th #camBtn span{letter-spacing:0}
+/* まわし方の見本（2026-12-10）：「顔をまわす」を押したのに、なぞれば回ると気づかない人へ。一度自分で回したら、もう出ない */
+#orbHint{position:absolute;left:50%;top:56%;width:220px;height:60px;margin:-30px 0 0 -110px;z-index:3;pointer-events:none;color:var(--sumi);display:none;filter:drop-shadow(0 0 5px rgba(236,232,225,.95))}
+#orbHint svg{width:100%;height:100%;display:block}
+#orbHint i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--sumi);border-radius:50%;background:rgba(236,232,225,.7);animation:orbHint 2s ease-in-out infinite alternate}
+#mawT,#mawX,#mawK{position:absolute;z-index:4;display:none;margin:0;color:var(--sumi);background:rgba(236,232,225,.94);border:1px solid var(--line);font:inherit}
+#mawT{left:50%;top:calc(56% - 46px);transform:translate(-50%,-100%);width:max-content;max-width:calc(100% - 40px);padding:10px 16px;font-size:15px;line-height:1.5;text-align:center;pointer-events:none}
+#mawX{left:50%;top:calc(56% + 40px);transform:translateX(-50%);min-width:88px;min-height:44px;padding:0 18px;font-size:12px}
+#mawK{left:calc(8px + env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 86px);padding:7px 12px;font-size:13px;pointer-events:none;max-width:calc(100% - 110px)}
+body.maw[data-ph=play] #mawT,body.maw[data-ph=play] #mawX,body.mawk[data-ph=play] #mawK{display:block}
+body.mawk #camBtn{outline:3px solid var(--cha);outline-offset:2px}
+@keyframes orbHint{from{transform:translateX(-62px)}to{transform:translateX(62px)}}
+body.ready.orb.orbhint:is([data-ph=play],[data-ph=care]) #orbHint{display:block}
+#swap{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 8px);z-index:4;width:78px;height:92px;padding:0;border:0;background:none;color:var(--sumi);font:inherit;display:none;touch-action:manipulation}
+body.ready[data-ph=play] #swap{display:block}
+#swap .tl{position:absolute;width:52px;height:52px;border:1px solid var(--line);background:#D6D0C6;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .3s}
+#swap .tl img{display:block;width:100%;height:100%}
+#swap .tl{left:4px;top:4px;transform:translate(20px,0) scale(.84);transform-origin:100% 0;opacity:.75;z-index:1}
+#swap .tl.fr{transform:none;opacity:1;z-index:2;top:16px;left:6px;box-shadow:0 2px 8px rgba(42,37,33,.22);border-color:rgba(42,37,33,.4)}
+#swap .rot{position:absolute;left:0;top:58px;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--sumi);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+#swap .rot svg{width:15px;height:15px;fill:none;stroke:var(--ki);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#swap.turn .rot{transform:rotate(180deg)}
+#swap .cap{position:absolute;left:0;right:0;top:76px;font-size:10px;letter-spacing:.08em;text-align:center;white-space:nowrap;text-shadow:0 0 6px rgba(236,232,225,.95),0 0 2px rgba(236,232,225,.95)}
+#swap:active .tl.fr{transform:translateY(1px)}
+html.xl #swap .cap{letter-spacing:0;font-size:9.5px}
+html.nj #stat{display:none}
+/* 3つの道具の札（#toolMenu）：#swap の左に横に並ぶ */
+#swap .tl:not(.fr):not(.bk){opacity:0}
+#toolMenu{position:absolute;right:calc(90px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 8px);z-index:5;display:flex;gap:4px;padding:4px;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+#toolMenu[hidden]{display:none}
+#toolMenu button{width:62px;min-height:78px;padding:4px 0 2px;border:1px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:10px;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
+#toolMenu img{display:block;width:50px;height:50px;border:1px solid var(--line);background:#D6D0C6}
+#toolMenu button.on{border-color:var(--sumi)}
+html.xl #toolMenu button{font-size:9.5px;letter-spacing:0}
+/* 道具が5つになった（毛穴パック・ヘラ）。せまい画面では、#swap の下に並べる（横にはみ出さないように。320px で 5×56＋すきま＝306px） */
+/* 2026-12-10：前はこの切りかえが 430px までで、431〜491px（iPhone の Pro Max は 440px）では #swap の左に 402px の列が並び、左はしのプッシャーが画面の外に出ていた */
+@media (max-width:540px){#toolMenu{right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px)}#toolMenu button{width:56px}#toolMenu img{width:46px;height:46px}}
+@media (max-width:381px){#toolMenu{flex-wrap:wrap;width:186px}}   /* 12-07：道具が6つになった。せまい画面は3つずつ2段 */
+/* 2026-12-11 夜：白ニキビがあるとき（html.acne）だけ、針・消毒の2つが増えて8つ。4つずつ2段（320px で 4×56＋すきま＝246px。1つは 56×78px） */
+html:not(.acne) .acne-only{display:none!important}
+html:not(.acne):not(.cycare) .swb-tool{display:none!important}   /* 消毒の綿球：白ニキビか粉瘤があるとき */
+html:not(.cycare) .cycare-tool{display:none!important}   /* 針と糸・軟膏・ガーゼ：粉瘤が出ているあいだ、はじめから（2026-12-20 夜） */
+/* 2026-12-20：粉瘤が出ているあいだ（html.cyst）だけ、パンチの札が1つ増える。せまい画面は、白ニキビがあるときと同じ折り返し */
+html:not(.cyst) .cyst-tool{display:none!important}
+@media (max-width:700px){html.cyst #toolMenu{flex-wrap:wrap;width:270px}}
+@media (max-width:540px){html.cyst #toolMenu{width:246px}}
+@media (max-width:700px){html.acne #toolMenu{flex-wrap:wrap;width:270px}}
+@media (max-width:540px){html.acne #toolMenu{width:246px}}
+/* 2026-12-11：指を足して7つ（白ニキビがあるときは9つ）。並びと名前は前のまま、うしろに「指」。せまい画面は4つずつ（4・3）、白ニキビがあるときは5つずつ（5・4）。
+   541〜580px は1列だと左が切れるので4つずつ（7×66＋余白＋右の 90px＝562px） */
+@media (min-width:541px) and (max-width:580px){html:not(.acne) #toolMenu{flex-wrap:wrap;width:270px}}
+@media (max-width:540px){html:not(.acne) #toolMenu{flex-wrap:wrap;width:246px}}
+@media (max-width:700px){html.acne #toolMenu{width:336px}}
+@media (max-width:540px){html.acne #toolMenu{width:306px}}
+@media (min-width:701px) and (max-width:790px){html.acne.waxok #toolMenu{flex-wrap:wrap;width:336px}}   /* 2026-12-16：ワックスを足して10（白ニキビがあるとき）。701〜790px は1列だと左が切れるので5つずつ */
+/* 2026-12-20 夜：粉瘤の道具をはじめから ぜんぶ出す（12〜14）。せまい画面は5つずつ3段、広い画面は7つずつ2段 */
+@media (max-width:700px){html.cyst #toolMenu{flex-wrap:wrap;width:336px}}
+@media (max-width:540px){html.cyst:root #toolMenu{width:306px}}
+@media (min-width:701px){html.cyst:root #toolMenu{flex-wrap:wrap;width:468px}}
+/* パックが鼻についているあいだは、持ちかえない（札をうすく） */
+/* パックの大きさ（#pkSize）：パックを持っていて、鼻にパックがないときだけ。#swap の下。道具の札を開いているあいだは隠す */
+/* パックのはしの丸（乾くまで。つまむと、そのはしだけ動く） */
+.pkh{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.95);background:rgba(138,106,82,.42);box-shadow:0 1px 5px rgba(42,37,33,.35);pointer-events:none;z-index:3;opacity:0;transition:opacity .15s}
+.pkh::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+/* 極み：点線の枠・指の印・下の一言（2026-12-09 昼） */
+#kwGhost{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;display:none;overflow:visible}
+#kwGhost.on{display:block}
+#kwGhost .sh{fill:rgba(255,255,255,.2);stroke:rgba(42,37,33,.5);stroke-width:3.6;stroke-linejoin:round}
+#kwGhost .fg{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:8 6;stroke-linejoin:round;animation:kwmarch 1.2s linear infinite}
+@keyframes kwmarch{to{stroke-dashoffset:-28}}
+#kwFing{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s}
+#kwFing.on{opacity:1}
+#kwFing i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.92);border:1.5px solid rgba(42,37,33,.55);box-shadow:0 1px 6px rgba(42,37,33,.35)}
+#kwFing b{position:absolute;left:-34px;top:-3px;width:68px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);display:none}
+#kwFing.rub b{display:block}
+#kwFing.rub i{animation:kwrub 1s ease-in-out infinite}
+@keyframes kwrub{0%,100%{transform:translateX(-24px)}50%{transform:translateX(24px)}}
+#kwFing.drag i{animation:kwdrag 2.2s ease-in-out infinite}
+@keyframes kwdrag{0%{transform:translate(0,0) scale(1.25);opacity:0}15%{transform:translate(0,0) scale(1);opacity:1}70%{transform:translate(30px,-18px);opacity:1}100%{transform:translate(30px,-18px);opacity:0}}
+#kwBar{position:fixed;left:50%;bottom:162px;transform:translateX(-50%);z-index:4;display:none;flex-direction:column;align-items:center;gap:7px;width:max-content;max-width:calc(100vw - 24px);pointer-events:none}
+body.ready[data-ph=play] #kwBar.on{display:flex}
+#kwTxt{margin:0;padding:6px 13px;background:rgba(42,37,33,.74);color:#fff;font-size:12.5px;line-height:1.5;letter-spacing:.06em;border-radius:15px;text-align:center}
+#kwBar button{pointer-events:auto;min-height:44px;padding:0 22px;border:1px solid var(--sumi);background:rgba(236,232,225,.96);color:var(--sumi);font:inherit;font-size:13.5px;letter-spacing:.12em;box-shadow:0 1px 6px rgba(42,37,33,.25)}
+#kwBar button[hidden]{display:none}
+#kwPut,#kwDone{background:var(--sumi)!important;color:#fff!important}
+#kwDone{min-width:120px}
+#kwRe{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;min-height:44px;width:76px;padding:0;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.06em}
+#kwRe[hidden]{display:none}
+body:not([data-ph=play]) #kwRe{display:none}
+html.xl #kwRe{letter-spacing:0;font-size:11px;width:84px}
+html.xl #kwTxt,html.xl #kwBar button{letter-spacing:0}
+#pkSize{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:0;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+body.ready[data-ph=play].pkidle #pkSize{display:flex}
+#toolMenu:not([hidden]) ~ #pkSize{display:none!important}
+/* ワックスの「塗る｜貼る」（2026-12-17、眉毛サロンと同じ形）：ワックスを持っているあいだだけ。#pkSize と同じ場所・同じ形 */
+#wxMode{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:0;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+body.ready[data-ph=play].wxsel #wxMode{display:flex}
+#toolMenu:not([hidden]) ~ #wxMode,body.fine:not(.fold) #wxMode{display:none!important}
+#wxMode button{width:62px;min-height:44px;padding:0;border:0;border-left:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.1em;opacity:.55}
+#wxMode button.on{opacity:1;border-left-color:var(--sumi);font-weight:500}
+#wxMode button+button{border-top:1px solid var(--line)}
+#wxMode button.nudge{opacity:1;color:#a8640f;animation:wxNudge 1.6s ease-in-out infinite}
+@keyframes wxNudge{0%,100%{background:rgba(232,180,96,0)}50%{background:rgba(232,180,96,.32)}}
+@media (prefers-reduced-motion:reduce){#wxMode button.nudge{animation:none;background:rgba(232,180,96,.25)}}
+html.xl #wxMode button{letter-spacing:0;font-size:11px}
+/* ワックスの太さ（2026-12-17）：「塗る」のときだけ「太さ」。押すと左に板。画面のほかの所をさわると閉じる */
+#wxMode button#wxWBtn{opacity:1;border-top:1px solid var(--line);font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#wxMode button#wxWBtn small{font-size:10px;letter-spacing:0;opacity:.7}
+#wxWP[data-k=strip] .wd i{border-radius:2px;background:#f7f4ee;box-shadow:inset 0 0 0 1px rgba(170,160,146,.9)}
+body.wxwopen #wxMode button#wxWBtn{background:rgba(42,37,33,.08)}
+#wxWP{position:absolute;right:calc(78px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:5;display:none;width:min(220px,calc(100vw - 96px));box-sizing:border-box;padding:10px 10px 8px;background:rgba(236,232,225,.96);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14);color:var(--sumi)}
+body.ready[data-ph=play].wxsel.wxwopen #wxWP{display:block}
+#toolMenu:not([hidden]) ~ #wxWP,body.fine:not(.fold) #wxWP{display:none!important}
+#wxWP .wh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.06em}
+#wxWP .wh b{font-weight:500}
+#wxWP .wr{display:flex;align-items:center;gap:4px;margin-top:4px}
+#wxWP .wr button{flex:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--sumi);font:inherit;font-size:16px;padding:0}
+#wxWP input{flex:1;min-width:0;height:44px;margin:0;accent-color:#a8640f}
+#wxWP .wd{height:38px;display:flex;align-items:center;justify-content:center}
+#wxWP .wd i{display:block;border-radius:50%;background:rgba(214,150,60,.55);box-shadow:inset 0 0 0 1px rgba(168,100,15,.35)}
+html.xl #wxWP .wh{letter-spacing:0;font-size:11px}
+/* 指のカメラ固定（#fgBox、12-11 夜）：指を持っているあいだ、#swap の下。固定する前はうすい地（はじめての人にはゆっくり光る）、固定中は墨の地。
+   その下に「強さ・範囲」（設定の道具の所をひらく）。固定中に指の端末で、はじめのうちだけ、2本の指がよる絵（#fgHint、文字なし） */
+#fgBox{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:6px;width:84px}
+body.ready[data-ph=play].fgidle #fgBox{display:flex}
+#toolMenu:not([hidden]) ~ #fgBox{display:none!important}
+body.fine:not(.fold) #fgBox{display:none!important}
+#fgLock{min-height:72px;padding:6px 4px 7px;border:1px solid var(--sumi);background:rgba(244,240,234,.94);color:var(--sumi);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;box-shadow:0 1px 6px rgba(42,37,33,.18)}
+#fgLock svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fgLock small{font-size:10px;letter-spacing:.04em;line-height:1.2;opacity:.8}
+#fgLock b{font-size:13px;font-weight:500;letter-spacing:.06em;line-height:1.2}
+#fgLock .off{display:contents}#fgLock .on,body.fglock #fgLock .off{display:none}
+body.fglock #fgLock .on{display:contents}
+body.fglock #fgLock{background:var(--sumi);color:#f4f0ea}
+#fgLock .cl,body.fglock #fgLock .op{display:none}body.fglock #fgLock .cl{display:inline}
+body.fgnudge #fgLock{animation:suNudge 1.1s ease-in-out infinite}
+#fgLock.flash{animation:fgFlash .5s ease-out 2}
+@keyframes fgFlash{0%{box-shadow:0 0 0 0 rgba(176,120,60,.7)}100%{box-shadow:0 0 0 10px rgba(176,120,60,0)}}
+#fgSet{min-height:44px;padding:4px;border:1px solid rgba(42,37,33,.3);background:rgba(244,240,234,.9);color:var(--sumi);font:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.25;touch-action:manipulation}
+html.xl #fgLock b{font-size:12px;letter-spacing:0}html.xl #fgLock small,html.xl #fgSet{font-size:10px;letter-spacing:0}
+#fgHint{position:absolute;left:50%;top:50%;width:160px;height:60px;margin:-30px 0 0 -80px;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 0 5px rgba(236,232,225,.95))}
+#fgHint i{position:absolute;top:10px;width:40px;height:40px;border:2px solid var(--sumi);border-radius:50%;background:rgba(236,232,225,.7)}
+#fgHint i:first-child{left:0;animation:fgPinchL 1.6s ease-in-out infinite}
+#fgHint i:last-child{right:0;animation:fgPinchR 1.6s ease-in-out infinite}
+@keyframes fgPinchL{0%,15%{transform:translateX(0)}60%,80%{transform:translateX(34px)}100%{transform:translateX(0)}}
+@keyframes fgPinchR{0%,15%{transform:translateX(0)}60%,80%{transform:translateX(-34px)}100%{transform:translateX(0)}}
+body.ready[data-ph=play].fgidle.fglock.fghint #fgHint{display:block}
+html.cyst body.fgp #fgHint{display:none!important}   /* 「強さ・範囲」の板と重ならないように（粉瘤が出ているときだけ） */
+body:not(.touch) #fgHint i{display:none}
+#fgHint b{position:absolute;left:50%;top:62px;transform:translateX(-50%);white-space:nowrap;padding:7px 12px;background:rgba(244,240,234,.95);border:1px solid var(--sumi);color:var(--sumi);font-size:13.5px;font-weight:500;letter-spacing:.06em}
+body:not(.touch) #fgHint b{top:10px}
+/* 片手｜両手（2026-12-20、粉瘤が出ているあいだだけ）：右上の札の「強さ・範囲」の下の切りかえ（#fgHands）、片手のときの案内の丸は1つ（body.fgone）、
+   はじめて指を持ったときにえらぶ札（#fgAsk。粉瘤摘出の #handsAsk と同じ形。えらぶまで出す。下の帯のすぐ上） */
+#fgHands{display:flex;flex-direction:column;margin-left:-8px;border:1px solid rgba(42,37,33,.3);background:rgba(244,240,234,.94)}
+#fgHands>small{display:block;padding:4px 2px 0;font-size:10px;letter-spacing:.02em;line-height:1.2;text-align:center;opacity:.8}
+#fgHands>div{display:flex}
+#fgHands button{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.04em;opacity:.55;touch-action:manipulation}
+#fgHands button.on{opacity:1;font-weight:500;border-bottom-color:var(--sumi)}
+html.xl #fgHands button{font-size:11px;letter-spacing:0}
+/* 指の札をしまう（2026-12-20、粉瘤の技術試作3。作者の声：強さ・範囲と「指でしぼるとき」が、じゃまになるときがある）：粉瘤が出ているあいだだけ、「固定する」の下に小さな札（#fgTog、ヘラ・吸引器・ピンセットの .tmini と同じ形）。
+   1回押すと、その下の2つ（#fgMore）を出す・しまう。「固定する／解除する」はいつも出ている。しまっているときは、いまの 片手・両手 だけ見せる。覚える所は kakusen_fg_box（ほかの道具の札とは別。はじめは出す＝片手｜両手に気づけるように）。粉瘤のない人は #fgMore が display:contents＝前と同じ並び */
+#fgMore{display:contents}
+@media (max-height:640px){body.fgask #fgTog{display:none!important}html.cyst #fgHint b{top:98px}}   /* 低い画面で、はじめの「どちらにしますか」の札と重ならないように。えらんだら出る */
+html.cyst #fgBox:not(.open) #fgMore{display:none}
+#fgTog{width:100%;gap:0;padding-top:0}
+#fgTog .st{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:26px}
+#fgTog svg{width:30px;height:16px}#fgTog .lv{font-size:12px}#fgTog.one .c2{opacity:0}#fgTog.one svg{margin-right:-13px}
+#fgBox.open #fgTog .tg{background:var(--sumi);color:#f4f0ea}#fgBox.open #fgTog .tg i{border-color:#f4f0ea;transform:translateY(1.5px) rotate(-135deg)}
+#fgBox.open #fgTog .tg .o{display:inline}#fgBox.open #fgTog .tg .c{display:none}
+html.cyst body.fgp #fgSet{background:var(--sumi);color:#f4f0ea}   /* 下の板を出しているあいだ。もう一度押すと閉じる */
+body:not(.touch) #fgHands{display:none}body:not(.touch) #fgTog .lv{display:none}   /* マウスは1本しかないので、片手｜両手はえらばない（いつも、もう1本の指がひとりでに出る） */
+body.fgone #fgHint i+i{display:none}body.fgone #fgHint i:first-child{left:60px;animation:fgPressOne 1.6s ease-in-out infinite}
+@keyframes fgPressOne{0%,15%{transform:scale(1)}55%,85%{transform:scale(.72)}100%{transform:scale(1)}}
+#fgAsk{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:160px;z-index:5;max-width:340px;margin:0 auto;padding:8px 11px 9px;background:rgba(236,232,225,.97);border:1px solid rgba(185,120,31,.75);border-top:3px solid var(--kohaku,#b9781f);box-shadow:0 3px 14px rgba(42,37,33,.22);color:var(--sumi)}
+#fgAsk[hidden]{display:none}
+#fgAsk>b{display:block;font-size:13.5px;font-weight:500;letter-spacing:.04em;line-height:1.45}
+#fgAsk .ask{display:flex;gap:8px;margin:6px 0 5px}
+#fgAsk .ask button{flex:1 1 0;min-width:0;min-height:52px;padding:5px 4px;border:1px solid var(--sumi);background:rgba(244,240,234,.95);color:var(--sumi);font:inherit;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:.06em;touch-action:manipulation}
+#fgAsk .ask button small{display:block;font-size:10.5px;font-weight:400;opacity:.8;margin-top:2px;letter-spacing:.02em}
+#fgAsk>small{display:block;font-size:10.5px;line-height:1.45;opacity:.75}
+body:not([data-ph=play]) #fgAsk{display:none}
+/* 粉瘤の案内（2026-12-20、cystguide.js が作る。粉瘤が出ているあいだだけ）：下の帯のすぐ上に1行。右の×で消す。次の道具の札（#swap・#toolMenu の札）が光る（.cyglow） */
+#cyGuide{position:fixed;left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:160px;z-index:4;width:max-content;max-width:calc(100vw - 20px);margin:0 auto;display:flex;align-items:center;background:rgba(244,240,234,.96);border:1px solid var(--sumi);color:var(--sumi);box-shadow:0 2px 10px rgba(42,37,33,.16);pointer-events:none}
+#cyGuide[hidden],body:not([data-ph=play]) #cyGuide,body.fine:not(.fold) #cyGuide{display:none}
+#cyGuide p{margin:0;padding:0 2px 0 13px;font-size:13.5px;font-weight:500;line-height:1.4;letter-spacing:.02em;white-space:nowrap}
+#cyGuide button{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--sumi);opacity:.6;pointer-events:auto;touch-action:manipulation}
+#cyGuide svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+@media (max-width:340px){#cyGuide p{font-size:13px;letter-spacing:0;padding-left:10px}}
+#toolMenu button.cyglow,#swap.cyglow .tl.fr{animation:cyGlow 1.5s ease-in-out infinite}
+@keyframes cyGlow{0%,100%{box-shadow:0 0 0 1px rgba(185,120,31,.35)}50%{box-shadow:0 0 0 4px rgba(185,120,31,.85)}}
+@media (prefers-reduced-motion:reduce){#toolMenu button.cyglow,#swap.cyglow .tl.fr{animation:none;box-shadow:0 0 0 3px rgba(185,120,31,.75)}}
+/* 指の案内の吹き出し（#fgGuide、12-11 夜、作者の希望「固定する・解除するの意味が分からない人にも、短い言葉で順に案内」）。右上の札の左に、札を指す三角つき */
+#fgGuide{position:absolute;right:calc(8px + 84px + 12px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 140px);transform:translateY(-50%);z-index:4;display:none;max-width:min(220px,calc(100vw - 124px));padding:8px 11px;background:rgba(244,240,234,.96);border:1px solid var(--sumi);color:var(--sumi);font-size:13px;line-height:1.45;letter-spacing:.04em;pointer-events:none;box-shadow:0 2px 10px rgba(42,37,33,.16)}
+#fgGuide::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:inherit;border-right:1px solid var(--sumi);border-top:1px solid var(--sumi);transform:rotate(45deg)}
+#fgGuide p{margin:0}#fgGuide p+p{margin-top:4px;font-weight:500}
+#fgGuide[data-g="3"]{top:calc(env(safe-area-inset-top) + 165px)}
+body.ready[data-ph=play].fgidle #fgGuide.on{display:block}
+#toolMenu:not([hidden]) ~ #fgGuide,body.fine:not(.fold) #fgGuide,body.fgp #fgGuide{display:none!important}
+html.xl #fgGuide{font-size:12px;letter-spacing:0}
+/* 指の強さ・範囲の板（#fgPanel、12-11 夜）：右上の「強さ・範囲」から。道具の位置の板と同じ形で下に出し、鼻を見たまま、その場ではさんで試せる。設定の中のつまみと同じ値 */
+body.fgp #acts{display:none}body:not([data-ph=play]) #fgPanel{display:none}
+#fgPanel .ph{display:flex;align-items:center;justify-content:space-between;min-height:44px}#fgPanel h2{margin:0;font-size:14.5px;font-weight:500;letter-spacing:.16em}
+#fgPX{width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:none;color:var(--sumi)}#fgPX svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+#fgPanel .lb{display:block;margin-top:2px;font-size:13px;letter-spacing:.1em;font-weight:500}
+#fgPanel .prg{min-height:44px}#fgPanel{padding-bottom:8px}
+
+@media (prefers-reduced-motion:reduce){body.fgnudge #fgLock{animation:none;box-shadow:0 0 0 3px rgba(176,120,60,.45)}#fgHint i{animation:none}#fgHint i:first-child{transform:translateX(20px)}#fgHint i:last-child{transform:translateX(-20px)}}
+/* ヘラの札（#hrBox）：ヘラを持っていて、見せていないあいだ。#swap の下。「見る」は、刃の上に角栓があるときだけ濃くなる */
+#hrBox{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:6px;align-items:stretch}
+body.ready[data-ph=play].hridle #hrBox{display:flex}
+/* ヘラの視点の列（#hrBar、2026-12-12。#opview のときだけ＝html.opv-ok）：正面・施術者・ヘラ目線。ヘラを持っているあいだ（hrheld）だけ、下の帯のすぐ上に横1列。
+   下の帯（設定・ケアへ・道具の位置）の形はそのまま。列のぶん PANEL を足して顔を上へよけ、帯をたたむつまみと音の札は列の上へ（--hrb）。見せ場のあいだは見えなくするだけ（顔が動かないように） */
+#hrBar{position:absolute;left:calc(6px + env(safe-area-inset-left));right:calc(6px + env(safe-area-inset-right));bottom:150px;z-index:4;display:none;justify-content:center;align-items:stretch;gap:6px;pointer-events:none}
+html.opv-ok body.ready[data-ph=play].hrheld #hrBar{display:flex}
+html.opv-ok body.ready[data-ph=play].hrheld:not(.hridle) #hrBar{visibility:hidden}
+#hrBar>*{pointer-events:auto}
+body.fine:not(.fold) #hrBar,body.pos #hrBar{display:none!important}
+#hrBar .hg{display:flex;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+#hrBar button{min-width:56px;min-height:44px;padding:2px 10px;border:0;border-bottom:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:12px;line-height:1.15;letter-spacing:.06em;white-space:normal;opacity:.55}
+#hrBar .hg button+button{border-left:1px solid var(--line)}
+#hrBar button.on{opacity:1;border-bottom-color:var(--sumi);font-weight:500}
+@media (max-width:360px){#hrBar button{padding:2px 6px;font-size:11px;letter-spacing:.02em}}
+html.xl #hrBar button{letter-spacing:0;font-size:11px}
+html.th #hrBar button{font-size:10.5px}
+#rfRow[hidden]{display:none}
+/* 吸引器の札（#suBox、12-07）：吸引器を持っていて、見せていないあいだ。#swap の下。「見る」は、タンクに角栓があるときだけ濃くなる */
+#suBox{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:6px;align-items:stretch}
+body.ready[data-ph=play].suidle #suBox{display:flex}
+#toolMenu:not([hidden]) ~ #suBox{display:none!important}
+body.fine:not(.fold) #suBox{display:none!important}
+/* 2026-12-08（作者の希望：右上の札がじゃまに感じる人もいる）：ヘラ・吸引器の札は、小さな札（.tmini）を1回押すと、まとめて出る・しまう（.tbox.open）。
+   しまっているときは小さな札1つ：吸引器＝いまの吸引力（3本の棒と短い字）とタンクのたまり具合、ヘラ＝振動のあり・なしと刃の上の角栓。出しているかはスマホに kakusen_tbox_open（2つで同じ） */
+.tbox .tmore{display:none;flex-direction:column;gap:6px;align-items:stretch}
+.tbox.open .tmore{display:flex}
+.tmini{width:62px;min-height:44px;padding:4px 0 3px;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:10.5px;letter-spacing:.06em;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 10px rgba(42,37,33,.14);touch-action:manipulation;transition:border-color .2s}
+.tmini svg{width:44px;height:18px;flex:none;overflow:visible}
+.tmini svg *{fill:none;stroke:var(--sumi);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tmini .lv{display:block;max-width:60px;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.tmini .ch{transition:transform .25s;transform-origin:42px 14px}
+.tbox.open .tmini .ch{transform:rotate(180deg)}
+.tbox.open .tmini{border-color:rgba(42,37,33,.45)}
+#suTog rect{stroke-width:1}#suTog .tf{fill:#c9a46e;stroke:none}#suTog rect.f{fill:var(--sumi)}
+/* 2026-12-09 吸引器パワーアップ：小さな札の左の輪＝ノズルの大きさ（細い 2.4・ふつう 4.4・特大 7.6）、棒は4本（4本目＝最強は焙じ茶色） */
+#suTog svg{width:54px}#suTog .nzr{stroke-width:1.2}#suTog.nz2 .nzr{stroke-width:2.1}#suTog.nz0 .nzr{stroke-width:1.5}#suTog rect.b3.f{fill:#8a5a2e;stroke:#8a5a2e}
+#suNz{width:62px;min-height:50px;padding:3px 0 4px;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.06em;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 2px 10px rgba(42,37,33,.14);touch-action:manipulation}
+#suNz .cap{font-size:9.5px;letter-spacing:.1em;color:var(--cha)}#suNz svg{width:44px;height:18px;flex:none;overflow:visible}#suNz .nzr{fill:none;stroke:var(--sumi);stroke-width:1.3}
+#suNz.nz2{border-color:#8a5a2e}#suNz.nz2 .nzr{stroke-width:2.2}#suNz.nz2 .lv{font-weight:500}
+html.xl #suNz{letter-spacing:0;font-size:11px}html.xl #suNz .cap{letter-spacing:0}
+#hrTog .gk{opacity:0}#hrTog.has .gk{opacity:1;fill:#d8c39a;stroke:#a88a5a}#hrTog .vb{opacity:.25}#hrTog.vib .vb{opacity:1}
+html.xl .tmini{letter-spacing:0;font-size:10px}html.th .tmini{font-size:10.5px}
+/* 吸えずに止まったとき（SU.stuck）：出していれば吸引力の札（#suPw）、しまっていれば小さな札が光る */
+#suBox.nudge:not(.open) #suTog{animation:suNudge 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#suBox.nudge:not(.open) #suTog{animation:none;box-shadow:0 0 0 3px rgba(176,120,60,.45)}}
+#suOut{width:62px;min-height:44px;padding:0;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.04em;opacity:.38;box-shadow:0 2px 10px rgba(42,37,33,.14);transition:opacity .2s,border-color .2s}
+#suOut.has{opacity:1;border-color:var(--sumi)}
+html.xl #suOut{letter-spacing:0;font-size:11px}
+#suSee{width:62px;min-height:44px;padding:0;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.1em;opacity:.38;box-shadow:0 2px 10px rgba(42,37,33,.14);transition:opacity .2s,border-color .2s}
+#suSee.has{opacity:1;border-color:var(--sumi)}
+html.xl #suSee{letter-spacing:0;font-size:11px}
+#toolMenu:not([hidden]) ~ #hrBox{display:none!important}
+/* 粉瘤を吸っているあいだ（2026-12-22）：ひらいた札の中身だけ、うすくする（右のほおだと、中身がたまるタンクが札の下にかくれるため）。はなすと、もどる */
+#suBox .tmore{transition:opacity .25s}body.cksuck #suBox .tmore{opacity:.1}
+/* ピンセットの札（#twBox、2026-12-15）：ピンセットを持っているあいだ、#swap の下に「ちぎれる　あり｜なし」。設定の「ピンセットでちぎれる」と同じ値（作者の希望：設定の中だけでは見つからないため） */
+#twBox{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 104px);z-index:4;display:none;flex-direction:column;gap:6px;align-items:stretch}
+body.ready[data-ph=play].twheld #twBox{display:flex}
+#toolMenu:not([hidden]) ~ #twBox,body.fine:not(.fold) #twBox,body.skshow #twBox{display:none!important}
+/* 12-15（作者：吸引器のように閉じられるように）：小さな札（#twTog）で出す・しまう。出しているかはヘラ・吸引器と同じ kakusen_tbox_open。しまっているときは「ちぎれる／ちぎれない」と、なしのときは先の切れ目の印を消す */
+#twTog.nb .cut{opacity:0}
+#twSeg{display:flex;flex-direction:column;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+#twSeg .cap{display:block;width:62px;padding:5px 0 3px;font-size:10px;letter-spacing:.12em;text-align:center;color:var(--cha);border-bottom:1px solid var(--line)}
+#twSeg button{width:62px;min-height:44px;padding:0;border:0;border-left:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.08em;opacity:.55}
+#twSeg button.on{opacity:1;border-left-color:var(--sumi);font-weight:500}
+#twSeg button+button{border-top:1px solid var(--line)}
+html.xl #twSeg button,html.xl #twSeg .cap{letter-spacing:0;font-size:11px}html.xl #twSeg .cap{font-size:9.5px}
+#hrMode{display:flex;flex-direction:column;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+#hrMode button{width:62px;min-height:44px;padding:0;border:0;border-left:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.08em;opacity:.55}
+#hrMode button.on{opacity:1;border-left-color:var(--sumi);font-weight:500}
+#hrMode button+button{border-top:1px solid var(--line)}
+/* 吸引力（2026-12-08 夜、作者の「強さを変えられると知らない人がいる」から）：吸引器の札に、調整の「吸引器の強さ」と同じ3つ。吸えずに止まっていると、ふちがゆっくり光る（文字は出さない） */
+#suPw{display:flex;flex-direction:column;background:rgba(236,232,225,.94);border:1px solid var(--line);box-shadow:0 2px 10px rgba(42,37,33,.14)}
+#suPw .cap{display:block;width:62px;padding:5px 0 3px;font-size:10px;letter-spacing:.12em;text-align:center;color:var(--cha);border-bottom:1px solid var(--line)}
+#suPw button{width:62px;min-height:44px;padding:0;border:0;border-left:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.06em;opacity:.55}
+#suPw button.on{opacity:1;border-left-color:var(--sumi);font-weight:500}
+#suPw button+button{border-top:1px solid var(--line)}
+#suPw button[data-sp="3"].on{background:var(--sumi);color:#f4f0ea;border-left-color:#8a5a2e}   /* 最強（2026-12-09）：えらんでいると墨の地 */
+#suBox.open #suPw.nudge{animation:suNudge 1.1s ease-in-out infinite}
+#suBox.open #suPw.nudge button[data-sp="2"]{background:rgba(160,110,60,.12)}
+@keyframes suNudge{0%,100%{box-shadow:0 2px 10px rgba(42,37,33,.14);border-color:var(--line)}50%{box-shadow:0 0 0 3px rgba(176,120,60,.45),0 2px 10px rgba(42,37,33,.14);border-color:#a8743e}}
+@media (prefers-reduced-motion:reduce){#suPw.nudge{animation:none;box-shadow:0 0 0 3px rgba(176,120,60,.45)}}
+/* 背の低い画面（高さ 619px まで。320×568 など）：吸引力4つ＋ノズル＋見る・取り出すが縦1列だと下の帯にかかるので、2列にまとめる（幅 97px。2026-12-09） */
+/* 吸引器の札は2列（2026-12-09）：最強とノズルを足して縦1列だと、右の小鼻にかかるため。吸引力を2×2、ノズル、見る｜取り出す */
+@media all{
+  #suBox{align-items:flex-end}
+  #suBox.open .tmore{display:grid;grid-template-columns:46px 46px;gap:5px;width:97px}
+  #suPw{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr}
+  #suPw button{width:auto;border-left:0;border-bottom:3px solid transparent}#suPw button.on{border-bottom-color:var(--sumi)}
+  #suPw button+button{border-top:0}#suPw button:nth-child(n+3){border-top:1px solid var(--line)}#suPw button:nth-child(odd){border-right:1px solid var(--line)}
+  #suNz{grid-column:1/3;width:auto}
+  #suSee,#suOut{width:auto;letter-spacing:0;font-size:11px}#suOut{font-size:10.5px}
+}
+#hrSee{width:62px;min-height:44px;padding:0;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.1em;opacity:.38;box-shadow:0 2px 10px rgba(42,37,33,.14);transition:opacity .2s,border-color .2s}
+#hrSee.has,#hrWipe.has{opacity:1;border-color:var(--sumi)}
+#hrWipe{width:62px;min-height:44px;padding:0;border:1px solid var(--line);background:rgba(236,232,225,.94);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.1em;opacity:.38;box-shadow:0 2px 10px rgba(42,37,33,.14);transition:opacity .2s,border-color .2s}
+#shWipe{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:230px;z-index:4;display:none;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border:1px solid var(--sumi);border-radius:50%;background:rgba(236,232,225,.92);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.1em;box-shadow:0 1px 6px rgba(42,37,33,.18)}#shWipe.on{display:flex}
+#shOut{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:230px;z-index:4;display:none;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border:1px solid var(--sumi);border-radius:50%;background:rgba(236,232,225,.92);color:var(--sumi);font:inherit;font-size:11px;letter-spacing:.02em;line-height:1.1;box-shadow:0 1px 6px rgba(42,37,33,.18)}#shOut.on{display:flex}html.xl #shOut{font-size:10px;letter-spacing:0}
+html.xl #hrMode button,html.xl #hrSee,html.xl #hrWipe,html.xl #shWipe{letter-spacing:0;font-size:11px}
+#pkSize button{width:62px;min-height:44px;padding:0;border:0;border-left:3px solid transparent;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.08em;opacity:.55}
+#pkSize button.on{opacity:1;border-left-color:var(--sumi);font-weight:500}
+#pkSize button+button{border-top:1px solid var(--line)}
+html.xl #pkSize button{letter-spacing:0;font-size:11px}
+body.packon #swap,body.waxon #swap{opacity:.4}
+/* ワックス（2026-12-16）：ひげ・眉のむだ毛が あり のときだけ、札が出る（html.waxok） */
+html:not(.waxok) .wax-only{display:none!important}
+/* 道具の出し方（調整の中、指のときだけ） */
+#aimRow{display:none}body.touch #aimRow{display:flex}
+/* 見せ場をしまう（12-04 夜）：ティッシュ・パックを見せているあいだだけ、右下に */
+#shX{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:160px;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:60px;height:60px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(236,232,225,.92);color:var(--sumi);font:inherit;font-size:10.5px;letter-spacing:.1em;box-shadow:0 1px 6px rgba(42,37,33,.18)}
+#shX.on{display:flex}#shX svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}html.th #shX{font-size:11px}
+/* パックのつまみと矢印（12-04 夜）。原点＝めくれたはし、+x＝反対のはし（main.js の paTabMark が回して置く） */
+#pkTab{position:fixed;left:-24px;top:-48px;width:128px;height:72px;transform-origin:24px 48px;pointer-events:none;z-index:3;opacity:0;transition:opacity .25s;overflow:visible}
+#pkTab.on{opacity:1}#pkTab path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#pkTab .sh{stroke:rgba(255,255,255,.95);stroke-width:7}#pkTab .fg{stroke:#7A5A44;stroke-width:3.2}#pkTab .fg.flap{fill:#8A6A52;stroke:#fff;stroke-width:2}#pkTab .sh.flap{fill:none;stroke:rgba(42,37,33,.3);stroke-width:5}#pkTab .cu{stroke:#fff;stroke-width:1.8}#pkTab .ring{fill:none;stroke:#8A6A52;stroke-width:2.2}
+#pkTab .arw{animation:pkar 1.5s ease-in-out infinite}
+@keyframes pkar{0%{transform:translateX(-4px);opacity:.35}45%{opacity:1}100%{transform:translateX(7px);opacity:.15}}
+@media (prefers-reduced-motion:reduce){#pkTab .arw{animation:none}}
+/* ページが拡大されてしまったとき（12-04 夜）。見えている所の上に、ふつうの大きさで出す（位置と大きさは下のスクリプト） */
+#zoomFix{position:fixed;left:0;top:0;transform-origin:0 0;z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--sumi);color:#ECE8E1;font:inherit;font-size:13px;letter-spacing:.1em;white-space:nowrap;box-shadow:0 2px 10px rgba(42,37,33,.3)}#zoomFix[hidden]{display:none}
+#hgRow[hidden],#hvgRow[hidden]{display:none}#offRow{display:none}body.touch #offRow{display:flex}   /* 道具の位置は指のときだけ（マウスはマウスの先のまま） */
+#fineBox{max-height:calc(100svh - 230px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}   /* 12-04 夜：つまみが増えたので、低い画面では中を縦にすべらせる */
+.segb{flex:1 1 auto;display:flex;min-width:0}
+.row.stk{flex-wrap:wrap;row-gap:0;padding-top:6px}.row.stk label{width:100%;max-width:none;white-space:normal}.row.stk .segb{flex:1 1 100%}
+body.fine:not(.fold) #hrBox{display:none!important}   /* 12-05：調整をひらいているあいだ、右上のヘラの札が板にかぶらないように。12-06：帯をたたんでいるとき（調整の板は見えない）は隠さない */
+.segb button{flex:1 1 0;min-height:44px;min-width:0;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--sumi);font:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.2;opacity:.6}
+.segb button.on{opacity:1;border-bottom:2px solid var(--sumi)}
+/* なぞって動かすとき、道具が鼻の外にあるあいだだけの小さな丸 */
+#padc{position:absolute;left:0;top:0;width:18px;height:18px;border:1.5px solid rgba(42,37,33,.7);border-radius:50%;box-shadow:0 0 0 1.5px rgba(236,232,225,.7);pointer-events:none;display:none;z-index:3}
+#padc.on{display:block}
+/* 更新の記録（眉毛サロンと同じ形。中身は news.js） */
+.mnote{margin:0;font-size:12px;line-height:1.7;letter-spacing:.08em;text-align:center}
+.mnote .up{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.12em;color:var(--cha);border:1px solid var(--cha);padding:0 5px;margin-right:7px;line-height:1.6;vertical-align:1px}
+.nlink{min-height:44px;margin:-12px 0 -8px;border:0;background:none;color:var(--sumi);font:inherit;font-size:11px;letter-spacing:.14em;text-decoration:underline;text-decoration-color:rgba(42,37,33,.45);text-underline-offset:4px}
+#news{position:fixed;inset:0;z-index:9;background:rgba(42,37,33,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#news.on{opacity:1;visibility:visible;transition:opacity .25s}
+.nsheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:min(84vh,84svh,700px);background:var(--ki);border-top:1px solid var(--line);display:flex;flex-direction:column;transform:translateY(24px);transition:transform .25s}
+#news.on .nsheet{transform:none}
+.nhd{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 0 22px;border-bottom:1px solid var(--line);flex:none}
+.nh{margin:0;font-size:14px;font-weight:500;letter-spacing:.22em}
+.ncl{min-height:44px;min-width:44px;border:0;background:none;color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.2em;padding:0 8px}
+.nbd{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 22px calc(28px + env(safe-area-inset-bottom))}
+.nit{padding:16px 0 17px;border-bottom:1px solid var(--line)}
+.nd{margin:0 0 4px;font-size:11px;letter-spacing:.14em;opacity:.65}
+.nfrom{display:inline-block;margin-left:10px;font-size:10px;font-weight:500;letter-spacing:.12em;color:var(--cha);border:1px solid var(--cha);padding:0 5px;line-height:1.6;vertical-align:1px}
+.nt{margin:0 0 6px;font-size:15px;font-weight:500;letter-spacing:.08em;line-height:1.5}
+.nb{margin:0;font-size:12.5px;line-height:1.85;letter-spacing:.05em}
+.nft{margin:18px 0 0;font-size:11px;line-height:1.8;letter-spacing:.06em;opacity:.65}
+html.xl .mnote,html.xl .nt,html.xl .nb{letter-spacing:.01em}
+#svHint{position:fixed;left:50%;bottom:220px;z-index:4;width:132px;height:62px;margin-left:-66px;pointer-events:none;opacity:0;transition:opacity .35s}
+#svHint.on{opacity:1}#svHint path{fill:none;stroke-linecap:round;stroke-linejoin:round}#svHint .sh path{stroke:rgba(42,37,33,.45);stroke-width:6}#svHint .fg path{stroke:#fff;stroke-width:2.6}
+#svHint .fing{fill:rgba(255,255,255,.88);stroke:rgba(42,37,33,.45);stroke-width:1.5;animation:svf 1.6s ease-in-out infinite}
+@keyframes svf{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+/* アルバム（2026-12-05） */
+.trow{display:flex;justify-content:center;gap:18px}
+#album{position:fixed;inset:0;z-index:9;background:rgba(42,37,33,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#album.on{opacity:1;visibility:visible;transition:opacity .25s}#album.on .nsheet{transform:none}
+#album .nsheet{max-height:min(90vh,90svh,760px)}
+.albN{margin:12px 0 0;font-size:12px;line-height:1.8;letter-spacing:.05em}.albPv{opacity:.7;font-size:11px;margin-top:4px}
+.albE{margin:22px 0;font-size:13px;line-height:1.8;letter-spacing:.05em;text-align:center;opacity:.8}
+#albGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}
+.albT{display:block;padding:0;border:1px solid var(--line);background:#d9d3ca;aspect-ratio:1;overflow:hidden;min-height:44px}.albT img{width:100%;height:100%;object-fit:cover;display:block}
+.albX{display:block;margin:14px auto 0;min-height:44px;padding:0 14px;border:0;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.12em;text-decoration:underline;text-decoration-color:rgba(42,37,33,.35);text-underline-offset:4px;opacity:.8}
+#albView{position:fixed;inset:0;z-index:2;justify-content:center;background:var(--ki);display:flex;flex-direction:column;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
+#album [hidden]{display:none!important}   /* .albX などで display を決めているので、hidden が負けないように（引っ越し一覧の教訓） */
+#albBig{width:100%;max-width:min(480px,calc(100svh - 230px));aspect-ratio:1;object-fit:cover;border:1px solid var(--line);background:#d9d3ca}
+#albCap{margin:10px 0 4px;font-size:12px;letter-spacing:.14em;opacity:.75}
+.albRow{display:flex;gap:8px;width:100%;max-width:360px}.albRow button{flex:1;min-height:48px;border:1px solid var(--sumi);background:none;color:var(--sumi);font:inherit;font-size:14px;letter-spacing:.16em}
+.albRow button:disabled{opacity:.25}#albPrev,#albNext{flex:0 0 56px;font-size:22px;letter-spacing:0}
+
+html.xl #title .tt{writing-mode:horizontal-tb;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 64px);font-size:clamp(24px,7.4vw,34px);letter-spacing:.06em;line-height:1.3}
+html.xl .lead{letter-spacing:.04em}html.xl .how,html.xl .note{letter-spacing:.02em}
+html.xl .row label{width:auto;max-width:7.2em;white-space:normal;line-height:1.2}
+html.xl .btns button{letter-spacing:0;font-size:11.5px;white-space:normal;line-height:1.15}
+html.th *{letter-spacing:0!important}
+html.xl #inapp h2{letter-spacing:.02em}
+@media (max-height:700px){.tbot{gap:6px;padding-top:14px}.how{line-height:1.55}#who button{min-height:44px}#title .tt{font-size:clamp(26px,min(9vw,5vh),46px)}}   /* お客さまの行（12-04）のぶん、低い画面は詰める */
+@media (max-width:340px){.row label{width:6em;font-size:11px}.row .ends{font-size:9px}.btns button{font-size:11.5px;letter-spacing:.02em}}
+
+/* 下の帯と設定（2026-12-08、作者の OK の見本 A）：帯は 設定・ケアへ・音 の3つ（絵と字）。「カメラ」は左上の札だけ、「見た目の強さ」は設定の「見た目」へ。
+   設定は 道具／見た目／肌と角栓／音／表示 のまとまり（#setTabs）。中は #setBody だけすべる。まとまりを変えても板の高さは同じ（顔の大きさが動かないように） */
+html:not(.smu) .smu{display:none!important}html:not(.snt) .snt{display:none!important}/* サンタ：ひげで隠れる所は、えらべない（ひげ・眉のむだ毛を抜く・口のまわり・あご・フェイスライン） */html:not(.whosanta) .sant,html.whosanta .nsant,html.whosanta :is([data-hair=beard],[data-hair=stray]),html.whosanta :is([data-fat=lipc],[data-fat=chin],[data-fat=line],[data-at=chin],[data-at=lip],[data-at=sub],[data-at=line]){display:none!important}#orb{display:none!important}#setBody .row label{white-space:normal;line-height:1.2}html.smu .nsmu{display:none!important}
+#acts{padding:0 2px}
+#acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px 5px;letter-spacing:.08em}
+#acts svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--sumi);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#acts .bl{font-size:12.5px;line-height:1.15}
+#acts small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9.5px;letter-spacing:.02em;opacity:.62;line-height:1.1}
+#done{flex:1.4 1 0!important;border-left:1px solid var(--line)!important;border-right:1px solid var(--line)!important}
+#done.arm{background:rgba(201,164,110,.22)}
+#snd .x{display:none}#snd.off .x{display:inline}#snd.off .w{display:none}
+.btns button.on::after{bottom:6px}
+body.fine #acts{display:none}
+#fineBox:not([hidden]){display:flex;flex-direction:column;overflow:hidden;height:min(416px,calc(100svh - 210px - env(safe-area-inset-top)));max-height:none}
+#setHead{display:flex;align-items:center;justify-content:space-between;min-height:44px;flex:none}
+#setHead h2{margin:0;font-size:14.5px;font-weight:500;letter-spacing:.16em}
+#setX{width:48px;height:44px;margin-right:-10px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+#setX svg{width:17px;height:17px;fill:none;stroke:var(--sumi);stroke-width:1.5;stroke-linecap:round}
+#setTabs{display:flex;flex:none;margin:0 -10px;border-bottom:1px solid var(--line)}
+#setTabs button{flex:1 1 0;min-width:0;min-height:54px;padding:4px 1px;border:0;background:none;color:var(--sumi);font:inherit;font-size:11px;letter-spacing:.04em;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:.5;position:relative}
+#setTabs button.on{opacity:1}
+#setTabs button.on::after{content:"";position:absolute;left:16%;right:16%;bottom:-1px;height:2px;background:var(--sumi)}
+#setTabs svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#setTabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#setBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 0 6px}
+#fineBox:not([data-g=tool]) .g-tool,#fineBox:not([data-g=look]) .g-look,#fineBox:not([data-g=skin]) .g-skin,#fineBox:not([data-g=snd]) .g-snd,#fineBox:not([data-g=view]) .g-view{display:none!important}
+#setBody .btns{margin:4px -10px 0}
+html.xl #setTabs button{letter-spacing:0;font-size:10.5px}html.xl #setTabs span{white-space:normal;text-align:center;line-height:1.05}
+html.xl #acts .bl{font-size:12px;letter-spacing:.02em}html.xl #acts small{letter-spacing:0}
+@media (max-width:340px){#acts .bl{font-size:12px}#acts small{font-size:9px}#setTabs button{font-size:10.5px;letter-spacing:0}}
+
+/* 小さな札で出す・しまうことを、字でも見せる（2026-12-08、作者：棒の絵だけでは、押せばしまえると気づかない人がいる）。
+   札の下に「しまう ▴」（出しているとき）／「ひらく ▾」（しまっているとき）の帯。点滅などはしない */
+.tmini{padding-bottom:0;overflow:hidden}
+.tmini .tg{display:flex;align-items:center;justify-content:center;gap:3px;align-self:stretch;margin-top:2px;height:17px;border-top:1px solid var(--line);background:rgba(42,37,33,.06);font-size:10px;letter-spacing:.06em}
+.tmini .tg b{font-weight:500}.tmini .tg .o{display:none}.tbox.open .tmini .tg .o{display:inline}.tbox.open .tmini .tg .c{display:none}
+.tmini .tg i{display:block;width:5px;height:5px;border-right:1.3px solid var(--sumi);border-bottom:1.3px solid var(--sumi);transform:translateY(-1.5px) rotate(45deg)}
+.tbox.open .tmini .tg i{transform:translateY(1.5px) rotate(-135deg)}
+.tbox.open .tmini .tg{background:var(--sumi);color:#f4f0ea}.tbox.open .tmini .tg i{border-color:#f4f0ea}
+html.xl .tmini .tg{letter-spacing:0;font-size:9.5px}
+
+/* 角栓の量をタイトルでえらぶ（2026-12-10、作者の希望：もっと増やしての声が多いのに、設定のつまみに気づかれていない）。お客さまの行と同じ見た目。
+   行の名前は押せないので、枠のない小さな字のまま。押せるほうだけを枠で囲む（「お客さま」を押せる枠とまちがえた人が10人以上いた） */
+#amt{display:flex;align-items:center;gap:4px}
+#who span,#amt span{flex:none;min-width:4.9em;margin-right:2px;font-size:11px;letter-spacing:.06em;line-height:1.2;opacity:.7}
+#who button,#amt button{flex:1 1 0;min-width:44px;min-height:44px;padding:0 2px;border:1px solid rgba(42,37,33,.22);background:rgba(236,232,225,.5);color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.08em;line-height:1.15;opacity:.72}
+#who button.on,#amt button.on{opacity:1;border:1px solid var(--sumi);box-shadow:inset 0 -2px 0 var(--sumi);font-weight:500}
+#amt button{font-size:12.5px;letter-spacing:.04em;white-space:nowrap}
+#amt small{display:block;margin-top:1px;font-size:9px;font-weight:400;letter-spacing:0;opacity:.8}#amt small:empty{display:none}
+html.xl #who button,html.xl #amt button{letter-spacing:0;font-size:12.5px}html.xl #who span,html.xl #amt span{letter-spacing:0}
+/* 設定への案内の一行：札ではなく、下線の字と › 。押せるのは行ぜんぶ（高さ44px以上） */
+#amtMore{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;margin:-6px 0 -4px;padding:0;border:0;background:none;color:var(--sumi);font:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.45;text-align:left;touch-action:manipulation}
+#amtMore span{text-decoration:underline;text-decoration-color:rgba(42,37,33,.4);text-underline-offset:3px}#amtMore i{flex:none;font-style:normal;font-size:17px;line-height:1;opacity:.75}
+#amt button[data-a=max]{flex-grow:1.25}
+@media (max-width:340px){#who span,#amt span{min-width:4.4em;font-size:10.5px;letter-spacing:0}#who,#amt{gap:3px}#who button{font-size:12.5px;letter-spacing:.02em}#amt button{font-size:11.5px;letter-spacing:0;padding:0}}
+#title .trow .koeb{min-width:44px}
+html.xl #amtMore{letter-spacing:0;font-size:11px}
+/* 行がふたつ増えたぶん、あそびかたを2列に（低い画面ではしまう） */
+#title .how{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;justify-content:start;column-gap:24px;padding-left:16px;font-size:10.5px;line-height:1.6;letter-spacing:0}
+@media (max-height:780px),(max-width:380px){#title .how{display:none}}
+@media (max-height:700px){#title .tbot{gap:4px;padding-top:12px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}#title .lead{font-size:14px}}
+@media (max-height:610px){#title .note{display:none}}
+/* タイトルの上で設定をひらいているあいだ（body の tset）：下の帯をしまって、顔と設定だけにする。閉じるとタイトルにもどる */
+body.tset .tbot,body.tset #title .tt,body.tset #lang{visibility:hidden}body.tset #panel{z-index:8}body.tset #acts,body.tset #fold,body.tset #redo,body.tset #steamBar,body.tset #careBar{display:none!important}
+#densRow{flex:none}#densRow label{white-space:normal;line-height:1.2;width:auto;max-width:none;min-width:6.4em}#densRow small{display:block;font-size:9px;letter-spacing:0;opacity:.65;margin-left:-.5em}
+#densNote{flex:none;margin:-6px 0 4px;font-size:11px;line-height:1.5;color:var(--cha)}
+/* 下の帯（2026-12-10、作者の希望：ケアと設定を見失ってほしくない。道具の位置を足しても、設定＝左・ケアへ＝まんなか（いちばん広く、墨でぬる）のまま）。
+   指の端末では、音は帯の上の小さな絵だけの札（たたむつまみの左）に。マウスの端末では道具の位置がいらないので、今までどおり音が右 */
+#acts{display:grid;grid-template-columns:1fr 1.3fr 1fr}#acts #orb{display:none}#posB{display:none!important}
+#done{margin:5px 4px;background:var(--sumi)!important;color:#f4f0ea!important;border:0!important;min-height:50px!important}#done svg{stroke:#f4f0ea}#done .bl{font-weight:500;font-size:14px}#done small{opacity:.8}
+#done.arm{background:#8A6A52!important}
+body.touch #posB{display:flex!important}#acts #posB small{font-size:10px;opacity:.8}
+body.touch #acts #snd{position:absolute;top:calc(-44px - var(--hrb,0px));right:64px;width:46px;min-width:44px;height:44px;min-height:44px;padding:0;background:none;border:0}
+body.touch #acts #snd::before{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:rgba(236,232,225,.94);border:1px solid var(--line);border-bottom:0}
+body.touch #acts #snd svg{position:absolute;left:50%;bottom:4px;margin-left:-10px;width:20px;height:20px}body.touch #acts #snd.off svg{opacity:.6}
+body.touch #acts #snd .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.pos #acts{display:none}body:not([data-ph=play]) #posBox{display:none}
+#posHead{display:flex;align-items:center;justify-content:space-between;min-height:44px}#posHead h2{margin:0;font-size:14.5px;font-weight:500;letter-spacing:.16em}
+#posX{width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:none;color:var(--sumi)}#posX svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+#posIn{display:flex;align-items:stretch;gap:14px;padding:0 0 8px}#posIn .pl{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.prg{display:flex;align-items:center;gap:8px;min-height:48px}.prg input{flex:1 1 60px;min-width:0;height:44px}.prg .ends{font-size:11px;opacity:.75;flex:none;white-space:nowrap}
+#posHand{display:flex;border:1px solid var(--sumi)}#posHand button{flex:1 1 0;min-width:0;min-height:48px;padding:0 2px;border:0;background:none;color:var(--sumi);font:inherit;font-size:14px;letter-spacing:.06em;line-height:1.15}#posHand button+button{border-left:1px solid rgba(42,37,33,.3)}#posHand button.on{background:var(--sumi);color:#f4f0ea}html.xl #posHand button{font-size:12.5px;letter-spacing:0}@media (max-width:340px){html.xl #posHand button{font-size:11px}}
+#posPv{flex:0 0 108px;width:108px;height:117px;background:#E6CFBC}
+@media (max-width:340px){#posIn{gap:10px}#posPv{flex-basis:92px;width:92px;height:100px}#done .bl{font-size:13px}.prg .ends{font-size:10px}}
+.nface .face-only{display:none!important}
+.nface2 .face2-only{display:none!important}
+.nhair .hair-only{display:none!important}
+.ncyst .cyst-only{display:none!important}
+.npick2 .pick2-only{display:none!important}
+.nkiwami .kiwami-only{display:none!important}
+/* タイトルの見直しと、えらぶ画面（2026-12-11、作者の希望：タイトルはすっきり。#face1 の人だけ。ほかの人は今までのタイトルのまま） */
+html:not(.nface) #title .lead,html:not(.nface) #title .how,html:not(.nface) #title #who,html:not(.nface) #title #amt,html:not(.nface) #amtMore,html:not(.nface) #newsLatest,html:not(.nface) #newsOpen,html:not(.nface) #title .note,html:not(.nface) #title .trow{display:none!important}
+html:not(.nface) #title .tbot{gap:4px;padding-top:44px}
+/* 抜いたあとの穴を目立たなくする（2026-12-16）：タイトルの「はじめる」の上の小さいスイッチ。文字と、線で描いた小さなつまみだけ（絵文字・記号なし）。設定の「見た目」の #holeRow と同じ値 */
+#holeT{display:flex;align-items:center;justify-content:center;gap:10px;align-self:center;max-width:100%;min-height:44px;margin:-2px 0 0;padding:0 6px;border:0;background:none;color:var(--sumi);font:inherit;font-size:11.5px;letter-spacing:.06em;opacity:.85}
+#holeT .hl{min-width:0;overflow-wrap:anywhere;text-align:left;line-height:1.35}
+#holeT i{position:relative;flex:0 0 auto;width:30px;height:16px;border:1px solid rgba(42,37,33,.45);border-radius:9px;background:rgba(236,232,225,.6);transition:background .2s,border-color .2s}
+#holeT i::after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:rgba(42,37,33,.55);transition:transform .2s,background .2s}
+#holeT[aria-checked="true"]{opacity:1}#holeT[aria-checked="true"] i{background:var(--sumi);border-color:var(--sumi)}#holeT[aria-checked="true"] i::after{transform:translateX(14px);background:var(--ki)}
+html.xl #holeT{letter-spacing:.01em}
+.tmenu{display:flex;justify-content:center;flex-wrap:wrap;margin:2px -10px -6px}
+.tmenu button{position:relative;min-height:44px;min-width:44px;padding:0 11px;border:0;background:none;color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.12em;opacity:.85}
+.tmenu button+button::before{content:'';position:absolute;left:0;top:50%;width:1px;height:12px;margin-top:-6px;background:rgba(42,37,33,.3)}
+.tmenu i{position:absolute;top:11px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--cha)}
+html.xl .tmenu button{letter-spacing:.02em;padding:0 8px}
+#howSh{position:fixed;inset:0;z-index:9;background:rgba(42,37,33,.32);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#howSh.on{opacity:1;visibility:visible;transition:opacity .25s}#howSh.on .nsheet{transform:none}
+.how2{margin:12px 0 0;padding:0 0 0 1.4em;font-size:13px;line-height:2.1;letter-spacing:.06em}
+html.nface .how2 .face-only{display:none}
+body[data-ph=pick] #pick{display:block}
+#pick{pointer-events:none}#pick .pbox{pointer-events:auto}
+#pHint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 34px);transform:translateX(-50%);margin:0;padding:6px 12px;background:rgba(236,232,225,.88);border:1px solid var(--line);color:var(--sumi);font-size:12px;letter-spacing:.06em;white-space:nowrap;pointer-events:none;animation:phint 1.6s ease 2 alternate}
+@keyframes phint{from{opacity:.55}to{opacity:1}}
+#pReset{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 28px);min-height:44px;padding:0 12px;border:1px solid var(--line);background:rgba(236,232,225,.9);color:var(--sumi);font:inherit;font-size:12.5px;letter-spacing:.06em;pointer-events:auto;touch-action:manipulation}
+#pHint[hidden],#pReset[hidden]{display:none}
+body:has(#pick[data-p=cyst]) #pHint{top:calc(env(safe-area-inset-top) + 6px);padding:4px 10px}   /* 粉瘤のタブ：おでこの粉瘤にかぶらないように、上へ寄せる */
+@media (max-height:700px){body:has(#pick[data-p=cyst]) #pHint{font-size:11px;padding:2px 8px;top:calc(env(safe-area-inset-top) + 2px)}}
+#pick .pbox{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:rgba(236,232,225,.96);border-top:1px solid var(--line);padding:0 14px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column}
+.ptabs{display:flex;margin:0 -14px;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border:0;background:none;color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.1em;line-height:1.2;opacity:.6;border-bottom:2px solid transparent}
+.ptabs button.on{opacity:1;border-bottom-color:var(--sumi);font-weight:500}
+.pbody{height:clamp(222px,calc(100vh - 360px),262px);height:clamp(222px,calc(100svh - 360px),262px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:8px 0 4px}
+.pbody section{display:none;flex-direction:column;gap:6px}
+#pick[data-p=who] section[data-p=who],#pick[data-p=amt] section[data-p=amt],#pick[data-p=acne] section[data-p=acne]{display:flex}
+#pick[data-p=hair] section[data-p=hair]{display:flex}   /* 毛（2026-12-14、枝 hanakakusen-hair）：鼻毛・ひげ・眉のむだ毛の あり／なし */
+/* 粉瘤（2026-12-20）：あり・なしと、できている場所。部長でない人には「部長をえらぶ」だけ */
+#pick[data-p=cyst] section[data-p=cyst]{display:flex}
+.cyB,.cyN{display:flex;flex-direction:column;gap:6px}#pick.notboss .cyB,#pick:not(.notboss) .cyN{display:none}
+.cychips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#setBody .cychips{flex:1 1 100%}
+.cychips button,#cyBoss{min-width:44px;min-height:44px;padding:2px 3px;border:1px solid rgba(42,37,33,.22);background:rgba(236,232,225,.5);color:var(--sumi);font:inherit;font-size:12px;letter-spacing:.02em;line-height:1.15;opacity:.72}
+.cychips button.on{opacity:1;border:1px solid var(--sumi);box-shadow:inset 0 -2px 0 var(--sumi);font-weight:500}
+#cyBoss{opacity:1;min-height:48px;font-size:13px;border-color:rgba(42,37,33,.45)}#cyBoss small{display:block;margin-top:2px;font-size:10.5px;opacity:.7}
+#pick.nocyst .cyOpt{opacity:.45}#cystP{max-width:230px}
+html:not(.ncyst) .ptabs button{font-size:12.5px;letter-spacing:.02em;padding:0 1px}
+.hrows{display:flex;flex-direction:column;gap:6px}.hrows .pseg2 span{font-size:12.5px}[data-hair].dis{opacity:.35;pointer-events:none}
+.pseg{display:flex;gap:4px}
+.pseg button,.pseg2 button,.atchips button,.nauto{min-width:44px;min-height:44px;padding:0 4px;border:1px solid rgba(42,37,33,.22);background:rgba(236,232,225,.5);color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.06em;line-height:1.15;opacity:.72}
+.pseg button{flex:1 1 0}.pseg .snt{text-wrap:balance}
+.pseg button.on,.pseg2 button.on,.atchips button.on,.nauto.on{opacity:1;border:1px solid var(--sumi);box-shadow:inset 0 -2px 0 var(--sumi);font-weight:500}
+.psub{margin:0;font-size:11px;line-height:1.5;letter-spacing:.04em;opacity:.7}
+.prow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.06em}
+.prow span{opacity:.75}.prow b{font-weight:500;font-size:16px;letter-spacing:.04em;font-variant-numeric:tabular-nums}.prow small{font-size:11px;opacity:.6}
+.pends{display:flex;justify-content:space-between;margin-top:0;font-size:10.5px;opacity:.6}
+.plink{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0;border:0;background:none;color:var(--sumi);font:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.45;text-align:left}
+.plink span{text-decoration:underline;text-decoration-color:rgba(42,37,33,.4);text-underline-offset:3px}.plink i{flex:none;font-style:normal;font-size:17px;line-height:1;opacity:.75}
+.prow2{display:flex;gap:10px}.prow2.pface{margin:4px 0 2px}
+.pseg2{flex:1 1 0;display:flex;align-items:center;gap:3px;min-width:0}
+.pseg2 span{flex:1 1 auto;min-width:0;font-size:11.5px;letter-spacing:.02em;line-height:1.2;opacity:.75;overflow-wrap:anywhere}
+#acneP{flex-grow:1.35}html.xl .pseg2 span{font-size:10.5px;letter-spacing:0}
+.pseg2 button{flex:none;width:44px;padding:0;font-size:12.5px}
+.psl{display:flex;align-items:center;gap:6px}
+.nauto{flex:none;padding:0 10px;font-size:12px}
+.atchips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.atchips.fatch{grid-template-columns:repeat(4,1fr)}.pfat{margin-top:6px}.pfat .pat{margin:0 0 4px}
+.atchips button{font-size:12px;letter-spacing:.02em;padding:2px 3px}
+.acneOpt{display:flex;flex-direction:column;gap:4px}
+.psl .pl{flex:none;font-size:12px;opacity:.75}.psl b{flex:none;min-width:4.6em;text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.pat{line-height:1.3}.pat small{color:var(--cha);opacity:1}
+.pbody section[data-p=acne]{gap:4px}
+#pick.noacne .acneOpt,#pick.noacne #bloodP{opacity:.35;pointer-events:none}
+.pact{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line);margin:0 -14px;padding-left:14px;padding-right:14px}
+.pact button{min-height:48px}
+#pBack{flex:0 0 auto;padding:0 16px;border:1px solid rgba(42,37,33,.35);background:none;color:var(--sumi);font:inherit;font-size:13px;letter-spacing:.12em}
+#pGo{flex:1 1 auto;padding:0 8px}
+html.xl .ptabs button,html.xl .pseg button,html.xl .atchips button{letter-spacing:0}
+html.xl:not(.ncyst) .ptabs button{flex:1 1 auto}   /* 粉瘤のタブが入ると5つ：英語の Whiteheads がとなりに出ないように、字の長さで分ける */
+html.xl .atchips button{font-size:11px}
+#setBody .atchips{flex:1 1 100%}#setBody .nauto{font-size:11px;padding:0 6px}
+body.tset #pick{visibility:hidden}
+/* えらぶ画面の大きさ・長さ（2026-12-14）、白ニキビだけ */
+.plk{display:grid;grid-template-columns:auto 1fr 2.6em;column-gap:8px;align-items:center}
+.plk .pl{font-size:12px;letter-spacing:.06em;opacity:.75;min-width:3.2em}.plk b{text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.plk .pe{grid-column:2;position:relative;height:13px;margin-top:-6px;font-size:10.5px;line-height:13px;opacity:.6;white-space:nowrap}
+.plk .pe span{position:absolute;top:0}.plk .pe span:first-child{left:0}.plk .pe span:last-child{right:0}.plk .pe span:nth-child(2){left:calc(12px + (100% - 24px)*var(--m));transform:translateX(-50%)}
+#onlyP{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:44px;padding:4px 10px;border:1px solid rgba(42,37,33,.22);background:rgba(236,232,225,.5);color:var(--sumi);font:inherit;text-align:left;opacity:.8}
+#onlyP b{font-weight:500;font-size:12.5px;letter-spacing:.06em}#onlyP span{font-size:10.5px;letter-spacing:.02em;opacity:.75}
+#onlyP.on{opacity:1;border-color:var(--sumi);box-shadow:inset 0 -2px 0 var(--sumi)}
+#pick.aonly #amtS,#pick.aonly #amtS+.pends,#pick.aonly #amtW{opacity:.35;pointer-events:none}
+body[data-ph=pick] #top{visibility:hidden}
+#acneNRow output{width:3.4em}
+</style>
+<style id="komedoin-theme">
+:root{--ki:#f4f0df;--sumi:#11110f;--line:#11110f;--cha:#ff5a35;--kd-yellow:#f3e94f;--kd-blue:#54d8e8;--kd-paper:#f4f0df}
+html,body{background:var(--kd-paper);color:var(--sumi);font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.015em}
+button{font-family:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+#c{background:#d7cfc0}
+#komedoinHeader{position:absolute;inset:0 0 auto 0;height:58px;z-index:30;pointer-events:none}
+#komedoinBrand{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 11px 4px 5px;background:var(--kd-yellow);border:3px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi);color:var(--sumi);text-decoration:none;pointer-events:auto}
+#komedoinBrand img{width:30px;height:30px;display:block}
+#komedoinBrand .brand-name{font:900 16px/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em}
+#komedoinBrand .brand-tag{display:block;margin-top:3px;font:800 7px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em}
+#top{display:none}
+#lang{pointer-events:auto;position:absolute;left:auto;right:14px;top:12px;min-height:42px;min-width:100px;padding:4px 10px;border:3px solid var(--sumi);background:var(--kd-paper);color:var(--sumi);box-shadow:4px 4px 0 var(--sumi);font:800 11px/1.1 Arial,Helvetica,sans-serif;letter-spacing:.05em}
+#lang small{font-size:7px;letter-spacing:.11em;opacity:.72}
+#langMenu{pointer-events:auto;left:auto;right:14px;top:61px;min-width:132px;border:3px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi);background:var(--kd-paper)}
+#langMenu button{min-height:42px;border:0;border-bottom:2px solid var(--sumi);font:800 12px Arial,Helvetica,sans-serif}
+#langMenu button.on{background:var(--kd-yellow);color:var(--sumi)}
+#camBtn{left:16px;top:68px;width:56px;min-height:52px;border:3px solid var(--sumi);background:var(--kd-blue);box-shadow:4px 4px 0 var(--sumi);color:var(--sumi)}
+#camBtn svg{width:26px;height:23px}
+#camBtn span{font-size:8px;font-weight:900}
+#cnt{left:18px;top:128px;padding:6px 8px;background:var(--kd-yellow);border:2px solid var(--sumi);box-shadow:3px 3px 0 var(--sumi);color:var(--sumi);text-shadow:none;font-weight:900}
+#swap{right:16px;top:68px;width:76px;height:98px}
+#swap .tl{border:3px solid var(--sumi);background:var(--kd-paper);box-shadow:3px 3px 0 var(--sumi)}
+#swap .rot{border:2px solid var(--sumi);border-radius:0;background:var(--kd-yellow)}
+#swap .rot svg{stroke:var(--sumi)}
+#swap .cap{top:79px;padding:2px;background:var(--kd-paper);border:2px solid var(--sumi);font-size:8px;font-weight:900;text-shadow:none}
+#toolMenu{right:104px;top:68px;gap:5px;padding:7px;border:3px solid var(--sumi);background:var(--kd-paper);box-shadow:5px 5px 0 var(--sumi)}
+#toolMenu button{font-size:9px;font-weight:900}
+#toolMenu img{border:2px solid var(--sumi);background:var(--kd-yellow)}
+#toolMenu button.on{background:var(--kd-yellow);border:2px solid var(--sumi)}
+#careTools{top:68px;right:16px;gap:7px}
+#careTools button{width:76px;min-height:62px;border:3px solid var(--sumi);background:var(--kd-paper);box-shadow:4px 4px 0 var(--sumi);color:var(--sumi);font-size:9px;font-weight:900}
+#careTools button.on{background:var(--kd-yellow);border-width:3px;padding:5px 2px 4px}
+#careTools svg{stroke:var(--sumi)}
+#panel{left:50%;right:auto;bottom:14px;width:min(960px,calc(100vw - 36px));max-height:min(54vh,520px);overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 12px);border:3px solid var(--sumi);background:var(--kd-paper);box-shadow:7px 7px 0 var(--sumi);color:var(--sumi);transform:translateX(-50%);gap:7px}
+body.fold[data-ph=play] #panel{transform:translateX(-50%) translateY(calc(100% - env(safe-area-inset-bottom,0px)))}
+#fold{width:40px;height:20px;border:2px solid var(--sumi);background:var(--kd-yellow);align-self:center}
+#fold i{border-color:var(--sumi)}
+#fineBox{border:3px solid var(--sumi);background:#fffdf3;padding:9px}
+#setHead{border-bottom:2px solid var(--sumi);padding-bottom:7px}
+#setHead h2,#posHead h2,.ph h2{font:900 14px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#setHead button,#posX,#fgPX{border:2px solid var(--sumi);background:var(--kd-yellow);color:var(--sumi)}
+#setTabs{gap:5px;padding:8px 0;border-bottom:2px solid var(--sumi)}
+#setTabs button{min-height:40px;border:2px solid var(--sumi);background:var(--kd-paper);font-size:9px;font-weight:900}
+#setTabs button.on{background:var(--kd-yellow);box-shadow:3px 3px 0 var(--sumi)}
+#setTabs svg{stroke:currentColor}
+.row{min-height:36px;gap:8px}
+.row label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.row .ends,.row output{font-size:9px;font-weight:800}
+input[type=range]{height:30px}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--sumi);opacity:1}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8px;border:3px solid var(--sumi);border-radius:0;background:var(--kd-yellow)}
+input[type=range]::-moz-range-track{height:5px;background:var(--sumi)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:3px solid var(--sumi);border-radius:0;background:var(--kd-yellow)}
+.segb button,.btns button,.tmenu button,.trow button{border:2px solid var(--sumi);background:var(--kd-paper);color:var(--sumi);font-size:9px;font-weight:900}
+.segb button.on,.btns button.on,.tmenu button.on{background:var(--kd-yellow);color:var(--sumi)}
+.btns{gap:5px;margin:0;padding:7px 0 0;border-top:3px solid var(--sumi)}
+.btns button{min-height:44px;border:2px solid var(--sumi);background:var(--kd-paper)}
+.btns button.on{box-shadow:3px 3px 0 var(--sumi)}
+.btns button.on::after{display:none}
+.btns svg{stroke:currentColor}
+#done{background:var(--kd-yellow)!important}
+#done small{font-size:7px;font-weight:800}
+#careBar{gap:6px}
+#careBack,#careCam,#careEnd,#towelOff{min-height:42px;border:2px solid var(--sumi);background:var(--kd-paper);color:var(--sumi);font-size:9px;font-weight:900}
+#careEnd{background:var(--kd-yellow)}
+#cpct{font-weight:900}
+#title{overflow:auto;padding-top:62px;background:rgba(244,240,223,.06)}
+#title .tt{position:relative;inset:auto;display:block;width:max-content;max-width:calc(100vw - 32px);margin:20px 16px 12px;padding:5px 10px;background:var(--kd-yellow);border:3px solid var(--sumi);box-shadow:5px 5px 0 var(--sumi);writing-mode:horizontal-tb;font:900 clamp(25px,6vw,58px)/.96 Arial,Helvetica,sans-serif;letter-spacing:-.075em;color:var(--sumi);text-shadow:none;text-transform:uppercase}
+#title .tbot{position:relative;left:auto;right:auto;bottom:auto;width:min(850px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;margin:20px 16px 22px auto;padding:16px;background:var(--kd-paper);border:3px solid var(--sumi);box-shadow:7px 7px 0 var(--sumi);background-image:none;display:flex;flex-direction:column;gap:9px}
+#title .lead{padding-bottom:9px;border-bottom:3px solid var(--sumi);font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+#title .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:0;padding-left:22px;font-size:9px;font-weight:700;line-height:1.45;letter-spacing:0}
+#title .how li::marker{font-weight:900;color:var(--cha)}
+#who,#amt{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0;padding:7px 0;border-top:2px solid var(--sumi)}
+#who>span,#amt>span{flex-basis:100%;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#who button,#amt button,#newsOpen,#holeT,.tmenu button,.trow button{min-height:34px;padding:4px 8px;border:2px solid var(--sumi);background:var(--kd-paper);font-size:9px;font-weight:900}
+#who button.on,#amt button.on,#holeT[aria-checked=true]{background:var(--kd-yellow);box-shadow:2px 2px 0 var(--sumi)}
+#amtMore{padding:0;border:0;background:none;text-align:left;font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#title .mnote{margin:0;font-size:8px;font-weight:800}
+#title .nlink{width:max-content;min-height:30px;border:0;background:none;font-size:8px;text-decoration:underline}
+#title #go.main{min-height:48px;margin-top:3px;padding:0 16px;border:3px solid var(--sumi);background:var(--kd-yellow);color:var(--sumi);box-shadow:4px 4px 0 var(--sumi);font-size:12px;font-weight:900;letter-spacing:.12em}
+#title .tmenu{display:flex;flex-wrap:wrap;gap:5px}
+#title .trow{display:none}
+#title .note{margin:0;font-size:8px;line-height:1.45;font-weight:700}
+#pick .pbox,#howSh .nsheet,#album .nsheet,#news .nsheet,#result .rbox,#posBox,#fgPanel,#inapp .iabox{border:3px solid var(--sumi);border-radius:0!important;background:var(--kd-paper);box-shadow:7px 7px 0 var(--sumi)}
+#pick button,#howSh button,#album button,#news button,#result button,#posBox button,#fgPanel button{border-radius:0!important}
+#pick button.on,#result button.main{background:var(--kd-yellow);color:var(--sumi);border:2px solid var(--sumi)}
+#busy,#fail,#ctxdead{background:var(--kd-paper);color:var(--sumi);font-weight:900;letter-spacing:.04em}
+.reload,.reloadLite{border:3px solid var(--sumi);background:var(--kd-yellow);font-weight:900}
+#result{background:var(--kd-paper)}#newsLatest,#newsOpen,#newsBtn{display:none!important}
+#result button.main{background:var(--kd-yellow);color:var(--sumi)}
+.ncl,.close-button{border:2px solid var(--sumi)!important;background:var(--kd-yellow)!important;color:var(--sumi)!important}
+#zoomFix{border:3px solid var(--sumi);background:var(--kd-yellow);box-shadow:4px 4px 0 var(--sumi);font-weight:900}
+@media(max-width:700px){
+  #komedoinBrand{left:10px;top:10px;min-height:39px;padding-right:8px;gap:6px}
+  #komedoinBrand img{width:27px;height:27px}
+  #komedoinBrand .brand-name{font-size:14px}
+  #komedoinBrand .brand-tag{font-size:6px}
+  #lang{right:10px;top:10px;min-width:86px;min-height:39px;padding:3px 7px;font-size:9px}
+  #langMenu{right:10px;top:55px}
+  #camBtn{left:10px;top:62px}
+  #swap,#careTools{right:10px;top:62px}
+  #cnt{left:10px;top:120px}
+  #panel{left:8px;right:8px;bottom:8px;width:auto;max-height:44vh;padding:9px 8px calc(env(safe-area-inset-bottom) + 8px);box-shadow:5px 5px 0 var(--sumi);transform:none}
+  body.fold[data-ph=play] #panel{transform:translateY(calc(100% - env(safe-area-inset-bottom,0px)))}
+  #setTabs button{min-height:38px;padding:0 3px;font-size:8px}
+  #setTabs svg{width:16px;height:16px}
+  #title{padding-top:58px}
+  #title .tt{margin:15px 10px 9px;font-size:clamp(24px,8vw,38px)}
+  #title .tbot{width:calc(100vw - 20px);max-height:calc(100dvh - 150px);margin:12px 10px 16px;padding:12px;gap:7px}
+  #title .how{grid-template-columns:1fr 1fr;gap:3px 12px;font-size:8px}
+  #who button,#amt button,#newsOpen,#holeT,.tmenu button,.trow button{min-height:32px;padding:4px 6px;font-size:8px}
+  #careTools button{width:66px;min-height:55px;font-size:8px}
+  #careTools svg{width:25px;height:25px}
+  #careBar{gap:3px}
+  #careBack,#careCam,#careEnd{padding:0 6px;min-height:39px;font-size:8px}
+  #cpct{font-size:18px}
+}
+@media(max-width:390px){
+  #title .how{grid-template-columns:1fr;font-size:8px}
+  #panel{max-height:42vh}
+  .row{gap:4px}
+  .row label{width:5.2em;font-size:8px}
+  .row .ends{font-size:7px}
+  #careBack,#careCam,#careEnd{font-size:7px;letter-spacing:0}
+}
+@media(min-width:1100px){#title .tbot{margin-right:max(32px,calc((100vw - 1180px)/2));}#panel{bottom:22px}}
+@media(min-width:960px){
+  #komedoinBrand{left:24px;top:20px;min-height:54px;padding:5px 15px 5px 7px;gap:10px;box-shadow:6px 6px 0 var(--sumi)}
+  #komedoinBrand img{width:40px;height:40px}
+  #komedoinBrand .brand-name{font-size:21px}
+  #komedoinBrand .brand-tag{font-size:8px;margin-top:4px}
+  #lang{right:24px;top:20px;min-width:162px;min-height:54px;padding:6px 12px;font-size:14px;box-shadow:6px 6px 0 var(--sumi)}
+  #lang small{font-size:9px}
+  #langMenu{right:24px;top:82px;min-width:162px;box-shadow:6px 6px 0 var(--sumi)}
+  #langMenu button{min-height:52px;font-size:14px}
+  #camBtn{left:24px;top:92px;width:78px;min-height:70px;padding:6px;border-width:3px;box-shadow:5px 5px 0 var(--sumi)}
+  #camBtn svg{width:34px;height:29px}
+  #camBtn span{font-size:10px}
+  #cnt{left:24px;top:178px;padding:9px 11px;border-width:3px;box-shadow:5px 5px 0 var(--sumi);font-size:12px}
+  #cnt b{font-size:17px}
+  #swap{right:24px;top:92px;width:104px;height:134px}
+  #swap .tl{width:68px;height:68px;border-width:3px}
+  #swap .tl.fr{left:8px;top:16px}
+  #swap .rot{top:84px;width:27px;height:27px}
+  #swap .rot svg{width:18px;height:18px}
+  #swap .cap{top:112px;font-size:10px;padding:3px 5px}
+  #toolMenu{right:142px;top:92px;width:min(690px,calc(100vw - 270px));display:grid;grid-template-columns:repeat(7,minmax(72px,1fr));gap:7px;padding:9px;box-shadow:6px 6px 0 var(--sumi)}
+  #toolMenu button{width:auto;min-height:100px;font-size:11px}
+  #toolMenu img{width:64px;height:64px}
+  #careTools{top:92px;right:24px;gap:9px}
+  #careTools button{width:88px;min-height:76px;font-size:11px;box-shadow:5px 5px 0 var(--sumi)}
+  #careTools svg{width:36px;height:36px}
+  #panel{width:min(1120px,calc(100vw - 96px));max-height:52vh;bottom:22px;padding:16px 18px calc(env(safe-area-inset-bottom) + 16px);border-width:4px;box-shadow:9px 9px 0 var(--sumi);gap:9px}
+  #fold{width:48px;height:23px;border-width:3px}
+  #setHead h2,#posHead h2,.ph h2{font-size:17px}
+  #setTabs{gap:8px;padding:10px 0}
+  #setTabs button{min-height:50px;font-size:12px}
+  #setTabs svg{width:21px;height:21px}
+  .row{min-height:43px;gap:10px}
+  .row label{font-size:12px}
+  .row .ends,.row output{font-size:11px}
+  input[type=range]{height:38px}
+  input[type=range]::-webkit-slider-runnable-track{height:6px}
+  input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-9px}
+  input[type=range]::-moz-range-track{height:6px}
+  input[type=range]::-moz-range-thumb{width:19px;height:19px}
+  .segb button,.btns button,.tmenu button,.trow button{font-size:11px}
+  .btns{gap:8px;padding-top:10px;border-top-width:4px}
+  .btns button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 12px;font-size:12px;gap:5px}
+  .btns button svg{width:28px;height:28px}
+  #done small{font-size:9px}
+  #careBar{gap:9px}
+  #careBack,#careCam,#careEnd,#towelOff{min-height:52px;padding:0 14px;font-size:11px}
+  #cpct{font-size:27px}
+  #title .tbot{max-height:calc(100vh - 210px);padding:20px;gap:12px}
+  #title .lead{font-size:16px}
+  #title .how{font-size:11px;gap:6px 24px}
+  #who button,#amt button,#newsOpen,#holeT,.tmenu button,.trow button{min-height:40px;padding:6px 11px;font-size:11px}
+}
+@media(min-width:701px) and (max-width:959px){
+  #panel{width:calc(100vw - 48px);padding:12px;max-height:50vh}
+  #camBtn{left:14px;top:72px;width:66px;min-height:58px}
+  #swap{right:14px;top:72px}
+  #cnt{left:14px;top:140px}
+  #setTabs button{font-size:9px}
+  .btns button{font-size:10px;min-height:52px}
+}
+</style>
+<style>
+/* KOMEDOIN landing layout: keep the title and its actions in one centered card. */
+body[data-ph=title] #title{display:flex;align-items:center;justify-content:center;overflow:auto;padding:72px 18px 18px;background:rgba(244,240,223,.06)}
+body[data-ph=title] #title .tbot,html:not(.nface) #title .tbot{position:relative;inset:auto;transform:none;width:min(860px,100%);max-height:calc(100dvh - 112px);margin:0;padding:18px;background:var(--kd-paper);border:3px solid var(--sumi);box-shadow:7px 7px 0 var(--sumi);background-image:none;gap:10px}
+#title .tbot>.tt{position:static;inset:auto;display:block;width:100%;max-width:none;margin:0;padding:10px 12px;background:var(--kd-yellow);border:3px solid var(--sumi);box-shadow:5px 5px 0 var(--sumi);writing-mode:horizontal-tb;font:900 clamp(26px,3.7vw,42px)/.98 Arial,Helvetica,sans-serif;letter-spacing:-.06em;color:var(--sumi);text-shadow:none;text-transform:uppercase;overflow-wrap:anywhere}
+html.xl #title .tbot>.tt{position:static;left:auto;right:auto;top:auto;writing-mode:horizontal-tb;font-size:clamp(24px,6vw,34px);letter-spacing:-.04em;line-height:1}
+body[data-ph=title] #title .lead{font-size:14px}
+@media(max-width:700px){
+  body[data-ph=title] #title{align-items:flex-start;padding:66px 12px calc(14px + env(safe-area-inset-bottom))}
+  body[data-ph=title] #title .tbot,html:not(.nface) #title .tbot{width:100%;max-height:calc(100dvh - 88px);padding:12px;gap:8px}
+  #title .tbot>.tt{padding:8px 9px;font-size:clamp(22px,7vw,31px);letter-spacing:-.045em}
+  body[data-ph=title] #title .lead{font-size:12px}
+  #title .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;font-size:8px}
+  #title #go.main{min-height:48px}
+  #title .tmenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #title .tmenu button{min-width:0;min-height:38px;padding:5px 4px;font-size:8px;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  body[data-ph=title] #title{padding-left:9px;padding-right:9px}
+  #title .how{grid-template-columns:1fr}
+  #title .tmenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:560px){
+  body[data-ph=title] #title{align-items:flex-start;padding-top:60px}
+  body[data-ph=title] #title .tbot,html:not(.nface) #title .tbot{max-height:calc(100dvh - 74px)}
+}
+/* Keep selection tabs and selected/unselected controls aligned in every language. */
+#pick .ptabs{align-items:stretch;background:var(--kd-paper);border-bottom:3px solid var(--sumi)}
+#pick .ptabs button{flex:1 1 0;min-width:0;min-height:48px;padding:5px 4px 6px;border:0;border-bottom:4px solid transparent;background:transparent;color:var(--sumi);font-size:clamp(9px,1.7vw,12px);font-weight:800;letter-spacing:0;line-height:1.15;opacity:.62;white-space:normal;overflow-wrap:anywhere}
+#pick .ptabs button.on{border:0;border-bottom:4px solid var(--sumi);background:var(--kd-yellow);color:var(--sumi);font-weight:900;opacity:1;box-shadow:none}
+#pick .pbody{overflow-x:hidden}
+#pick .pbody section,#pick .prow2,#pick .pseg2{min-width:0}
+#pick .pseg2{gap:5px}
+#pick .pseg2 button{flex:0 0 auto;width:auto;min-width:64px;min-height:40px;padding:0 7px;border:2px solid rgba(42,37,33,.3);background:var(--kd-paper);font-size:11px;font-weight:800;letter-spacing:0;line-height:1.1;opacity:.72;white-space:nowrap;box-shadow:none}
+#pick .pseg2 button.on{border:2px solid var(--sumi);background:var(--kd-yellow);color:var(--sumi);font-weight:900;opacity:1;box-shadow:3px 3px 0 var(--sumi)}
+#pick .pseg button,#pick .atchips button,#pick .nauto,#pick .cychips button{border:2px solid rgba(42,37,33,.3);background:var(--kd-paper);font-weight:800;opacity:.72;box-shadow:none}
+#pick .pseg button.on,#pick .atchips button.on,#pick .nauto.on,#pick .cychips button.on{border:2px solid var(--sumi);background:var(--kd-yellow);color:var(--sumi);font-weight:900;opacity:1;box-shadow:3px 3px 0 var(--sumi)}
+@media(max-width:520px){
+  #pick .ptabs button{min-height:50px;padding:5px 2px;font-size:clamp(8px,2.5vw,10px)}
+  #pick .prow2:not(.pface){flex-direction:column;gap:6px}
+  #pick .prow2:not(.pface) .pseg2{flex:0 0 auto;width:100%}
+  #pick .pseg2 button{min-width:68px}
+}
+@media(max-width:360px){#pick .ptabs button{font-size:8px;line-height:1.1}}
+/* KOMEDOIN result screen */
+#result{background:var(--kd-paper);color:var(--sumi)}
+#result .rin{--room:300px;box-sizing:border-box;width:min(100%,680px);max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 76px) clamp(12px,2.5vw,22px) calc(env(safe-area-inset-bottom) + 28px);gap:12px}
+#result .result-head{display:flex;align-items:center;gap:11px;min-height:62px;padding:8px 12px;background:var(--kd-yellow);border:3px solid var(--sumi);box-shadow:5px 5px 0 var(--sumi);color:var(--sumi)}
+#result .result-mark{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:3px solid var(--sumi);font:900 13px/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em}
+#result .result-head>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#result .result-head small{font:900 8px/1 Arial,Helvetica,sans-serif;letter-spacing:.16em}
+#result .result-head b{font:900 clamp(14px,2vw,19px)/1 Arial,Helvetica,sans-serif;letter-spacing:.01em}
+#result .result-head i{font:900 13px/1 Arial,Helvetica,sans-serif;font-style:normal}
+#result .cert-wrap{width:min(100%,max(260px,calc(100svh - 300px)));margin:0 auto;border:4px solid var(--sumi);background:var(--kd-paper);box-shadow:8px 8px 0 var(--sumi)}
+#result #cert{width:100%;height:auto;display:block;box-shadow:none}
+#result .result-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:3px}
+#result .result-actions button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:52px;padding:10px 12px;border:3px solid var(--sumi);background:var(--kd-paper);color:var(--sumi);box-shadow:4px 4px 0 var(--sumi);font:900 clamp(10px,1.4vw,13px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:.07em;text-align:center;text-transform:uppercase;overflow-wrap:anywhere;transition:transform .12s,box-shadow .12s,background-color .12s}
+#result .result-actions #rShare{grid-column:1/-1;min-height:58px;background:var(--kd-yellow);font-size:clamp(12px,1.7vw,15px)}
+#result .result-actions #rAns,#result .result-actions #rAlbum,#result .result-actions .koeb{grid-column:1/-1}
+#result .result-actions button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sumi)}
+#result .result-actions button:focus-visible{outline:3px solid var(--kd-blue);outline-offset:3px}
+#result .result-actions [hidden]{display:none!important}
+ #done{color:var(--sumi)!important}
+ #done svg{stroke:var(--sumi)!important}
+ #done .bl,#done small{color:var(--sumi)!important;text-shadow:none!important}
+ .kd-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 7px;margin:0;padding:9px 4px 2px;border-top:2px solid rgba(17,17,15,.2);color:var(--sumi);font:800 9px/1.35 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+ .kd-credit>span:first-child{opacity:.62}
+ .kd-credit .credit-dot{opacity:.45}
+ .kd-credit a{color:var(--sumi);font-weight:900;text-decoration-thickness:2px;text-underline-offset:2px}
+ .kd-credit a:hover{background:var(--kd-yellow);text-decoration:none}
+ #busy{gap:12px!important}
+ .kd-load-orbit{position:relative;display:grid;place-items:center;width:clamp(68px,14vw,92px);aspect-ratio:1;border:4px solid var(--sumi);border-radius:50%;background:var(--kd-yellow);box-shadow:5px 5px 0 var(--sumi)}
+ .kd-load-orbit:before{content:"";position:absolute;inset:-8px;border:4px solid transparent;border-top-color:var(--sumi);border-right-color:var(--sumi);border-radius:50%;animation:kd-orbit .85s linear infinite}
+ .kd-load-orbit:after{content:"";position:absolute;right:2px;top:4px;width:11px;height:11px;border:2px solid var(--sumi);border-radius:50%;background:var(--kd-blue)}
+ .kd-load-orbit b{font-size:clamp(20px,5vw,28px);font-weight:1000;letter-spacing:-.08em}
+ .kd-load-name{font-size:clamp(23px,6vw,34px);font-weight:1000;letter-spacing:.08em;line-height:1}
+ .kd-load-track{width:min(300px,74vw);height:12px;overflow:hidden;border:2px solid var(--sumi);background:var(--ki)}
+ .kd-load-track span{display:block;width:42%;height:100%;background:var(--kd-yellow);animation:kd-sweep 1.15s ease-in-out infinite}
+ .kd-load-copy{margin:2px 0 0;font-size:11px;font-weight:900;letter-spacing:.1em}
+ .kd-load-copy small{display:block;margin-top:3px;font-weight:700}
+ @keyframes kd-orbit{to{transform:rotate(360deg)}}
+ @keyframes kd-sweep{0%{transform:translateX(-110%)}55%{transform:translateX(140%)}100%{transform:translateX(260%)}}
+ @media(prefers-reduced-motion:reduce){.kd-load-orbit:before,.kd-load-track span{animation:none}.kd-load-track span{width:65%;transform:translateX(25%)}}
+@media(max-width:560px){
+  #result .rin{padding:calc(env(safe-area-inset-top) + 66px) 12px calc(env(safe-area-inset-bottom) + 20px);gap:10px}
+  #result .result-head{min-height:54px;padding:6px 9px;gap:8px}
+  #result .result-mark{flex-basis:36px;width:36px;height:36px;font-size:11px}
+  #result .result-head small{font-size:7px}
+  #result .result-head b{font-size:15px}
+  #result .cert-wrap{width:min(100%,max(230px,calc(100svh - 290px)));border-width:3px;box-shadow:5px 5px 0 var(--sumi)}
+  #result .result-actions{grid-template-columns:1fr;gap:7px}
+  #result .result-actions button,#result .result-actions #rShare{grid-column:1;min-height:48px;padding:9px 10px}
+}
+</style>
+</head>
+<body>
+<header id="komedoinHeader" aria-label="KOMEDOIN">
+  <div id="komedoinBrand"><img src="/komedoin-icon.svg" alt=""><span><b class="brand-name">KOMEDOIN</b><small class="brand-tag">3D PORE CARE SIM</small></span></div>
+  <button id="lang" type="button" aria-haspopup="true" aria-expanded="false">Bahasa Indonesia<small>Bahasa</small></button><div id="langMenu" hidden></div>
+</header>
+<canvas id="c"></canvas>
+<div id="top"><h1>鼻の角栓除去</h1><div id="stat"></div></div>
+<div id="cnt" aria-live="off"><div id="cntN"></div><div id="cntO"></div><div id="cntH" hidden></div><div id="cntL"></div></div>
+<button id="camBtn" aria-label="顔をまわす"><svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.6c4 0 6.4 2.7 6.4 6.8 0 4.6-2.8 8.4-6.4 8.4s-6.4-3.8-6.4-8.4c0-4.1 2.4-6.8 6.4-6.8z"/><path d="M16 8.2l-1 4h2"/><path d="M6.4 15.6C3.9 16.5 2.4 17.7 2.4 19c0 2.6 6 4.6 13.6 4.6S29.600 21.600 29.600 19c0-1.300-1.500-2.500-4-3.400"/><path d="M3 14.400l3.700 1-1.200 3.600M29 14.400l-3.700 1 1.200 3.600"/></svg><span class="l0">顔をまわす</span><span class="l1">指でなぞる</span></button>
+<div id="orbHint" aria-hidden="true"><svg viewBox="0 0 220 60"><path d="M24 30H196M36 18L22 30l14 12M184 18l14 12-14 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></div>
+<p id="mawT">指でなぞって、顔をまわしてみてください</p><button id="mawX" type="button">とばす</button>
+<p id="mawK">ここで、いつでもまわせます</p>
+<div id="panel">
+  <button id="fold" type="button" aria-label="帯をたたむ" aria-expanded="true"><span><i></i></span></button>
+  <div id="fineBox" hidden data-g="tool">
+    <div id="setHead"><h2>設定</h2><button id="setX" type="button" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <!-- 角栓の量（2026-12-10、作者の希望：ひらいたら最初に見える所に）。どのまとまりでも、いつも上に出ている -->
+    <div class="row" id="densRow"><label for="lk_dens">角栓の量<small>（毛穴の密度）</small></label><span class="ends">まばら</span><input id="lk_dens" type="range" min="0" max="300" value="50"><span class="ends">びっしり</span><output id="lv_dens">50</output></div>
+    <p id="densNote" hidden>角栓の量は、つめなおすか、次にはじめたときから変わります</p>
+    <div id="setTabs" role="tablist">
+      <button type="button" data-g="tool" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l8.2-8.2"/><path d="M12 12l-1.8-1.8 5.6-5.6a2.6 2.6 0 0 1 3.7 3.7L13.9 13.9z"/></svg><span>道具</span></button>
+      <button type="button" data-g="look" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>見た目</span></button>
+      <button type="button" data-g="skin" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-2.4 4-5.5 7.3-5.5 10.8a5.5 5.5 0 0 0 11 0C17.5 10.8 14.4 7.5 12 3.5z"/><path d="M9.6 15.2a2.5 2.5 0 0 0 2.4 2" opacity=".6"/></svg><span>肌と角栓</span></button>
+      <button type="button" data-g="snd" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><span>音</span></button>
+      <button type="button" data-g="view" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1"/><path d="M9 20h6M12 16v4"/></svg><span>表示</span></button>
+    </div>
+    <div id="setBody">
+      <div class="g-tool row seg" id="aimRow"><label>道具の出し方</label><div class="segb"><button type="button" data-aim="a">指の上に出す</button><button type="button" data-aim="b">なぞって動かす</button></div></div>
+      <div class="g-tool row" id="offRow"><label for="lk_off">道具の位置</label><span class="ends">指の真下</span><input id="lk_off" type="range" min="0" max="100" value="50"><span class="ends">遠く</span><output id="lv_off">50</output></div>
+      <div class="g-tool row face-only" id="fgkRow"><label for="lk_fgk">指の強さ</label><span class="ends">ゆるく出る</span><input id="lk_fgk" type="range" min="0" max="100" value="50"><span class="ends">きつく押す</span><output id="lv_fgk">50</output></div>
+      <div class="g-tool row face-only" id="fgrRow"><label for="lk_fgr">指の範囲</label><span class="ends">せまい</span><input id="lk_fgr" type="range" min="0" max="100" value="50"><span class="ends">ひろい</span><output id="lv_fgr">50</output></div>
+      <div class="g-tool row seg stk cyst-only" id="fghRow" hidden><label>指でしぼるとき</label><div class="segb"><button type="button" data-fgh="1">片手</button><button type="button" data-fgh="2">両手</button></div></div>
+      <div class="g-tool row seg stk" id="spRow"><label>吸引器の強さ</label><div class="segb"><button type="button" data-sp="0">弱い</button><button type="button" data-sp="1">ふつう</button><button type="button" data-sp="2">強い</button><button type="button" data-sp="3">強力</button></div></div>
+      <div class="g-tool row seg stk" id="nzRow"><label>吸引器のノズル</label><div class="segb"><button type="button" data-nz="0">細い</button><button type="button" data-nz="1">ふつう</button><button type="button" data-nz="2">極太</button></div></div>
+      <div class="g-tool row seg stk" id="rfRow" hidden><label>ヘラ目線の向き（くらべる用・決まったら消す）</label><div class="segb"><button type="button" data-rf="1">進む向きについていく</button><button type="button" data-rf="0">固定</button></div></div>
+      <div class="g-tool row seg stk" id="hgRow" hidden><label>ヘラの取れやすさ</label><div class="segb"><button type="button" data-hg="0">さらにゆるめ</button><button type="button" data-hg="1">ゆるめ</button><button type="button" data-hg="2">ふつう</button><button type="button" data-hg="3">きびしい</button></div></div>
+      <p class="g-tool" id="hgNote" hidden style="margin:2px 0 8px;font-size:11px;line-height:1.5;color:var(--cha)">左ほど、速く動かしても取れます。右ほど、ゆっくり動かさないと取れません（ふつうがおすすめ）</p>
+      <div class="g-tool row seg stk" id="hvgRow" hidden><label>振動のときの取れやすさ</label><div class="segb"><button type="button" data-hvg="0">同じ</button><button type="button" data-hvg="1">ゆるい</button><button type="button" data-hvg="2">いつも取れる</button></div></div>
+      <div class="g-tool row seg" id="twbRow"><label>ピンセットでちぎれる</label><div class="segb"><button type="button" data-twb="1">あり</button><button type="button" data-twb="0">なし</button></div></div>
+      <p class="g-tool" id="twbNote" style="margin:2px 0 8px;font-size:11px;line-height:1.5;color:var(--cha)">なしにすると、どんな速さで引いても根元まで抜けて、指をはなすまで持ったままです（毛も同じ）</p>
+      <div class="g-look row seg stk" id="holeRow"><label>抜いたあとの穴を目立たなくする</label><div class="segb"><button type="button" data-hole="0">オフ</button><button type="button" data-hole="1">オン</button></div></div>
+      <p class="g-look" id="holeNote" style="margin:2px 0 8px;font-size:11px;line-height:1.5;color:var(--cha)">オンにすると、どの道具で抜いても、穴ははじめから仕上げのあとくらいに引きしまって見えます。遊んでいる途中に変えても、あいている穴にすぐ効きます</p>
+      <div class="g-look row" id="allRow"><label for="lk_all">見た目の強さ</label><span class="ends">控えめ</span><input id="lk_all" type="range" min="0" max="100" value="75"><span class="ends">リアル</span><output id="lv_all">75</output></div>
+      <div class="g-look row"><label for="lk_col">色の濃さ</label><input id="lk_col" type="range" min="0" max="100" value="75"><output id="lv_col">75</output></div>
+      <div class="g-look row"><label for="lk_size">大きさ</label><input id="lk_size" type="range" min="0" max="100" value="100"><output id="lv_size">100</output></div>
+      <div class="g-look row"><label for="lk_oil">皮脂の量</label><input id="lk_oil" type="range" min="0" max="100" value="75"><output id="lv_oil">75</output></div>
+      <div class="g-look row"><label for="lk_tint">角栓の色</label><span class="ends">白</span><input id="lk_tint" type="range" min="0" max="100" value="30"><span class="ends">あめ色</span><output id="lv_tint">30</output></div>
+      <div class="g-look row"><label for="lk_opa">透け具合</label><span class="ends">透ける</span><input id="lk_opa" type="range" min="0" max="100" value="100"><span class="ends">にごる</span><output id="lv_opa">100</output></div>
+      <p class="g-skin tnHead" style="margin:10px 0 2px;font-size:12px;letter-spacing:.1em">肌と角栓（50がそのお客さまの標準）</p>
+      <div class="g-skin row smu"><label for="lk_nr">赤ら鼻</label><span class="ends">なし</span><input id="lk_nr" type="range" min="0" max="100" value="50"><span class="ends">赤い</span><output id="lv_nr">50</output></div>
+      <div class="g-skin row"><label for="lk_shine">テカリ</label><span class="ends">おさえる</span><input id="lk_shine" type="range" min="0" max="100" value="50"><span class="ends">テカテカ</span><output id="lv_shine">50</output></div>
+      <div class="g-skin row"><label for="lk_dull">肌のくすみ</label><span class="ends">明るい</span><input id="lk_dull" type="range" min="0" max="100" value="50"><span class="ends">くすむ</span><output id="lv_dull">50</output></div>
+      <div class="g-skin row"><label for="lk_dirt">角栓の黒さ</label><span class="ends">白っぽい</span><input id="lk_dirt" type="range" min="0" max="100" value="50"><span class="ends">黒い</span><output id="lv_dirt">50</output></div>
+      <div class="g-skin row"><label for="lk_len">角栓の長さ</label><span class="ends">短い</span><input id="lk_len" type="range" min="0" max="100" value="50"><span class="ends">長い</span><output id="lv_len">50</output></div>
+      <div class="g-skin row smu"><label for="lk_hrd">角栓の硬さ</label><span class="ends">やわらか</span><input id="lk_hrd" type="range" min="0" max="100" value="50"><span class="ends">硬い</span><output id="lv_hrd">50</output></div>
+      <div class="g-skin row smu"><label for="lk_dp">埋まり具合</label><span class="ends">浅い</span><input id="lk_dp" type="range" min="0" max="100" value="50"><span class="ends">深い</span><output id="lv_dp">50</output></div>
+      <div class="g-skin row smu"><label for="lk_nk">めずらしい角栓</label><span class="ends">なし</span><input id="lk_nk" type="range" min="0" max="100" value="50"><span class="ends">多い</span><output id="lv_nk">50</output></div>
+      <div class="g-skin row"><label for="lk_hair">毛まじりの角栓</label><span class="ends">なし</span><input id="lk_hair" type="range" min="0" max="100" value="50"><span class="ends">多い</span><output id="lv_hair">50</output></div>
+      <div class="g-skin row seg hair-only" data-hair="nose"><label>鼻毛</label><div class="segb"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div>
+      <div class="g-skin row seg hair-only" data-hair="beard"><label>ひげ</label><div class="segb"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div>
+      <div class="g-skin row seg hair-only" data-hair="stray"><label>眉のむだ毛</label><div class="segb"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div>
+      <p class="g-skin hair-only nsant" style="margin:-2px 0 6px;font-size:11px;line-height:1.5;color:var(--cha)">鼻毛・ひげ・眉のむだ毛は、ありにするとピンセットで抜けます</p>
+      <p class="g-skin hair-only sant" style="margin:-2px 0 6px;font-size:11px;line-height:1.5;color:var(--cha)">サンタは、ひげと眉毛は抜けません</p>
+      <div class="g-skin row seg face-only" id="faceRow"><label>鼻のほかの場所</label><div class="segb"><button type="button" data-face="1">あり</button><button type="button" data-face="0">なし</button></div></div>
+      <div class="g-skin row stk face-only" id="faceAtRow"><label>角栓の場所（いくつでも）</label><div class="atchips fatch"><button type="button" data-fat="">おまかせ</button><button type="button" data-fat="mid">眉間</button><button type="button" data-fat="lipc">下くちびるのきわ</button><button type="button" data-fat="chin">あご</button><button type="button" class="face2-only" data-fat="chk">ほお</button><button type="button" class="face2-only" data-fat="fore">おでこ</button><button type="button" class="face2-only" data-fat="line">フェイスライン</button></div></div>
+      <div class="g-skin row face-only" id="faceRRow"><label for="lk_facer">鼻とほかの場所の割合</label><span class="ends">鼻が多い</span><input id="lk_facer" type="range" min="0" max="70" value="40"><span class="ends">ほかが多い</span><output id="lv_facer">40</output></div>
+      <div class="g-skin row seg face-only" id="acneRow"><label>ニキビ</label><div class="segb"><button type="button" data-acne="1">あり</button><button type="button" data-acne="0">なし</button></div></div>
+      <div class="g-skin row seg face-only" id="bloodRow"><label>ニキビの血</label><div class="segb"><button type="button" data-blood="1">あり</button><button type="button" data-blood="0">なし</button></div></div>
+      <div class="g-skin row seg cyst-only" id="cystRow" hidden><label>粉瘤</label><div class="segb"><button type="button" data-cyst="1">あり</button><button type="button" data-cyst="0">なし</button></div></div>
+      <div class="g-skin row stk cyst-only" id="cystAtRow" hidden><label>粉瘤の場所（いくつでも）</label><div class="cychips"><button type="button" data-cy="chkl">ほお（左）</button><button type="button" data-cy="chkr">ほお（右）</button><button type="button" data-cy="fore">おでこ</button><button type="button" data-cy="chin">あご</button></div></div>
+      <p class="g-skin cyst-only" id="cystNote" hidden style="margin:-2px 0 6px;font-size:11px;line-height:1.5;color:var(--cha)">本物の粉瘤は、皮膚科へ。</p>
+      <div class="g-skin row cyst-only" id="cybRow" hidden><label for="lk_cyb">粉瘤の血</label><span class="ends">うすい</span><input id="lk_cyb" type="range" min="0" max="100" value="40"><span class="ends">濃い</span><output id="lv_cyb">40</output></div>
+      <div class="g-skin row cyst-only" id="cycRow" hidden><label for="lk_cyc">粉瘤の中身の色</label><span class="ends">白っぽい</span><input id="lk_cyc" type="range" min="0" max="100" value="55"><span class="ends">茶色っぽい</span><output id="lv_cyc">55</output></div>
+      <div class="g-skin row seg cyst-only" id="cygRow" hidden><label>粉瘤の案内</label><div class="segb"><button type="button" data-cyg="1">出す</button><button type="button" data-cyg="0">消す</button></div></div>
+      <div class="g-skin row face-only" id="acneNRow"><label>ニキビの数</label><button type="button" class="nauto">おまかせ</button><input class="acnenS" type="range" min="1" max="100" step="1" aria-label="ニキビの数"><output class="acnenV"></output></div>
+      <div class="g-skin row stk face-only" id="acneAtRow"><label>ニキビの場所（いくつでも）</label><div class="atchips"><button type="button" data-at="">おまかせ</button><button type="button" data-at="chin">あご</button><button type="button" data-at="lip">下くちびるの下</button><button type="button" data-at="mid">眉間</button><button type="button" data-at="ala">小鼻のつけ根</button><button type="button" data-at="sub">鼻の下</button><button type="button" class="face2-only" data-at="chk">ほお</button><button type="button" class="face2-only" data-at="fore">おでこ</button><button type="button" class="face2-only" data-at="line">フェイスライン</button></div></div>
+      <p class="g-skin smu" style="margin:-2px 0 6px;font-size:11px;line-height:1.5;color:var(--cha)">めずらしい角栓＝長い・硬い・埋まった角栓。黒さ・長さ・硬さ・めずらしい角栓・毛まじりは、遊びはじめたあとは つめなおすか、次にはじめたときから変わります</p>
+      <p class="g-skin nsmu" style="margin:-2px 0 6px;font-size:11px;line-height:1.5;color:var(--cha)">黒さ・長さ・毛まじりは、遊びはじめたあとは つめなおすか、次にはじめたときから変わります</p>
+      <div class="g-skin btns"><button id="tnReset" type="button">肌と角栓を標準にもどす</button></div>
+      <div class="g-skin btns"><button id="redo">つめなおす</button></div>
+      <div class="g-snd row" id="volRow"><label for="lk_vol">音の大きさ</label><span class="ends">なし</span><input id="lk_vol" type="range" min="0" max="150" value="100"><span class="ends">大きい</span><output id="lv_vol">100</output></div>
+      <div class="g-snd row seg" id="sndRow"><label>音の種類</label><div class="segb"><button type="button" data-snd="old">いつもの</button><button type="button" data-snd="new">新しい</button></div></div>
+      <p class="g-snd" id="auDbg" hidden style="font-size:11px;opacity:.7;margin:6px 0 0;line-height:1.5"></p>
+      <div class="g-view row seg" id="liteRow"><label>画質</label><div class="segb"><button type="button" data-lite="0">ふつう</button><button type="button" data-lite="1">軽く</button></div></div>
+      <p class="g-view liteNote" style="margin:2px 0 8px;font-size:11px;line-height:1.5;color:var(--cha)">画質を変えると、読みこみ直します（動きが重いとき・顔が出ないときは「軽く」）</p>
+      <div class="g-view row seg" id="cntRow"><label>のこりの本数を出す</label><div class="segb"><button type="button" data-cnt="1">出す</button><button type="button" data-cnt="0">出さない</button></div></div>
+    </div>
+  </div>
+  <!-- 道具の位置（2026-12-10、作者の希望：設定をひらかない人が「指で隠れて見えない」ままなので、下の帯に独立させる。眉毛サロンの設定の形） -->
+  <div id="posBox" hidden>
+    <div id="posHead"><h2>道具の位置</h2><button id="posX" type="button" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <div id="posIn"><div class="pl"><div class="prg"><span class="ends">指の真下</span><input id="posOff" type="range" min="0" max="100" value="50" aria-label="道具の位置"><span class="ends">遠く</span></div>
+      <div id="posHand" role="group" aria-label="道具の向き"><button type="button" data-h="l">左上</button><button type="button" data-h="u">上</button><button type="button" data-h="r">右上</button></div></div>
+      <svg id="posPv" viewBox="0 0 120 130" aria-hidden="true" fill="none"></svg></div>
+  </div>
+  <!-- 指の強さ・範囲（2026-12-11 夜）：右上の「強さ・範囲」から。道具の位置の板と同じ形 -->
+  <div id="fgPanel" hidden>
+    <div class="ph"><h2>指の強さ・範囲</h2><button id="fgPX" type="button" aria-label="閉じる"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <span class="lb">強さ</span><div class="prg"><span class="ends">ゆるく出る</span><input id="fgK" type="range" min="0" max="100" value="50" aria-label="指の強さ"><span class="ends">きつく押す</span></div>
+    <span class="lb">範囲</span><div class="prg"><span class="ends">せまい</span><input id="fgR" type="range" min="0" max="100" value="50" aria-label="指の範囲"><span class="ends">ひろい</span></div>
+  </div>
+  <div id="steamBar"><div class="sbar"><i id="sfill"></i></div><button id="towelOff">タオルをとる</button></div>
+  <div id="careBar"><button id="careBack">角栓をとる</button><button id="careCam">顔をまわす</button><output id="cpct">0%</output><button id="careEnd">おわる</button></div>
+  <div class="btns" id="acts"><button id="orb" hidden>顔をまわす</button><button id="fine" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg><span class="bl">設定</span></button><button id="done" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 2.8h3.6v2.6h-3.6z"/><path d="M9.4 5.4h5.2l.6 2.2c2 .9 3.3 2.6 3.3 4.8v7.4c0 1.4-1.1 2.4-2.5 2.4H8c-1.4 0-2.5-1-2.5-2.4v-7.4c0-2.2 1.3-3.9 3.3-4.8z"/><path d="M8 14.6h8" opacity=".5"/></svg><span class="bl">ケアへ</span><small>化粧水・シートマスク</small></button><button id="posB" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 22v-6a4.4 4.4 0 0 1 8.8 0v6"/><path d="M10 16.2a2.1 2.1 0 0 1 4 0" opacity=".55"/><circle cx="12" cy="4.6" r="2.3" style="fill:#B9781F;stroke:#B9781F"/></svg><span class="bl">道具の位置</span><small>指で隠れるとき</small></button><button id="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span class="bl">音あり</span></button></div>
+</div>
+<!-- 道具の持ちかえ（2026-12-03 夜、作者の希望：「ふきとる」が見つけにくい。帯をたたんでいても1回で持ちかえられるように、画面の右上にいつも出す）。
+     手前の札＝いま持っている道具、奥の札＝もう1つ。絵はゲームの中のプッシャーとティッシュを読みこみのときに撮ったもの（main.js の toolIcons） -->
+<div id="careTools"><button id="lotBtn" type="button"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M13 3.5h4v3h-4z"/><path d="M12 6.5h6l.6 2.6c2.4 1 3.9 3 3.9 5.6v9.6c0 1.6-1.3 2.7-2.9 2.7h-9.2c-1.6 0-2.9-1.1-2.9-2.7v-9.6c0-2.6 1.5-4.6 3.9-5.6z"/><path d="M9.6 17h10.8" opacity=".5"/><path d="M12.6 20.5c0 1.3.9 2.2 2.4 2.2" opacity=".6"/></svg><span>化粧水</span></button><button id="mskBtn" type="button"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M11.2 4h7.6c.8 3 1.4 6.2 4.4 9.2 2 2 3.3 4.4 3.3 7.4 0 2.6-1.8 4.4-4.2 4.4h-3.6c-.8-1.8-1.6-2.6-3.7-2.6s-2.9.8-3.7 2.6H7.7c-2.4 0-4.2-1.8-4.2-4.4 0-3 1.3-5.4 3.3-7.4 3-3 3.6-6.2 4.4-9.2z"/><path d="M10 15.5c1.2.6 2 .5 3 0M17 15.5c1 .5 1.8.6 3 0" opacity=".5"/></svg><span>シートマスク</span></button></div>
+<button id="swap" type="button" aria-label="道具を持ちかえる" aria-expanded="false"><span class="tl" data-t="punch"><img alt=""></span><span class="tl" data-t="sut"><img alt=""></span><span class="tl" data-t="oin"><img alt=""></span><span class="tl" data-t="gz"><img alt=""></span><span class="tl" data-t="finger"><img alt=""></span><span class="tl" data-t="swb"><img alt=""></span><span class="tl" data-t="ndl"><img alt=""></span><span class="tl" data-t="suc"><img alt=""></span><span class="tl" data-t="hera"><img alt=""></span><span class="tl" data-t="wax"><img alt=""></span><span class="tl" data-t="pack"><img alt=""></span><span class="tl" data-t="wipe"><img alt=""></span><span class="tl" data-t="tw"><img alt=""></span><span class="tl" data-t="push"><img alt=""></span><span class="rot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 9.6A7.2 7.2 0 0 1 18.4 8"/><path d="M18.8 14.4A7.2 7.2 0 0 1 5.6 16"/><path d="M18.9 3.6v4.8h-4.8"/><path d="M5.1 20.4v-4.8h4.8"/></svg></span><span class="cap">持ちかえる</span></button>
+<!-- 5つの道具（2026-12-03 アップデートでピンセット、そのあと毛穴パック、2026-12-05 にヘラが増えた）。#swap を押すと横に並ぶ（幅430px以下は #swap の下に） -->
+<div id="toolMenu" hidden><button type="button" data-t="push"><img alt=""><span>プッシャー</span></button><button type="button" data-t="tw"><img alt=""><span>ピンセット</span></button><button type="button" data-t="wipe"><img alt=""><span>ティッシュ</span></button><button type="button" data-t="pack"><img alt=""><span>パック</span></button><button type="button" data-t="hera"><img alt=""><span>ヘラ</span></button><button type="button" data-t="suc"><img alt=""><span>吸引器</span></button><button type="button" data-t="ndl" class="acne-only"><img alt=""><span>針</span></button><button type="button" data-t="swb" class="swb-tool"><img alt=""><span>消毒</span></button><button type="button" data-t="punch" class="cyst-tool"><img alt=""><span>パンチ</span></button><button type="button" data-t="sut" class="cycare-tool"><img alt=""><span>針と糸</span></button><button type="button" data-t="oin" class="cycare-tool"><img alt=""><span>軟膏</span></button><button type="button" data-t="gz" class="cycare-tool"><img alt=""><span>ガーゼ</span></button><button type="button" data-t="finger" class="face-only"><img alt=""><span>指</span></button><button type="button" data-t="wax" class="wax-only"><img alt=""><span>ワックス</span></button></div>
+<!-- パックの大きさ（2026-12-04）。パックを持っていて、鼻にパックがないときだけ、#swap の下に出る -->
+<svg id="kwGhost" aria-hidden="true"><path class="sh"/><path class="fg"/></svg><div id="kwFing" aria-hidden="true"><b></b><i></i></div>
+<div id="kwBar"><p id="kwTxt"></p><button type="button" id="kwPut">ここに貼る</button><button type="button" id="kwDone" hidden>完了</button></div><button type="button" id="kwRe" hidden>置きなおす</button>
+<div id="pkSize" role="group" aria-label="パックの大きさ"><button type="button" data-z="n">ふつう</button><button type="button" data-z="b">大判</button><button type="button" data-z="k" class="kiwami-only">極み</button></div>
+<div id="wxMode" class="wax-only" role="group" aria-label="ワックス"><button type="button" data-w="paint">塗る</button><button type="button" data-w="strip">貼る</button><button type="button" id="wxWBtn" aria-expanded="false" aria-controls="wxWP">太さ<small>7.5mm</small></button></div>
+<div id="wxWP" class="wax-only" role="group" aria-label="ワックスの太さ"><div class="wh"><b id="wxWT">ワックスの太さ</b><span id="wxWV">7.5mm</span></div><div class="wr"><button type="button" data-d="-.5" aria-label="細く">－</button><input id="wxWR" type="range" min="1.5" max="13.5" step=".1" value="7.5" aria-label="ワックスの太さ"><button type="button" data-d=".5" aria-label="太く">＋</button></div><div class="wd"><i id="wxWDot"></i></div></div>
+<!-- ヘラ（2026-12-05、技術試作）。ヘラを持っているあいだ、#swap の下に出る：ふつう｜振動（ウォーターピーリング）と、刃の上にたまった角栓を「見る」 -->
+<div id="hrBox" class="tbox"><button id="hrTog" class="tmini" type="button" aria-expanded="true" aria-label="ヘラの札を出す・しまう"><svg viewBox="0 0 44 18" aria-hidden="true"><path class="bl" d="M3 13.5h20l3-3H6z"/><path class="hd" d="M26 10.5l12-6"/><path class="gk" d="M8 10.5c1-2.2 3-2.8 5-2.6 2 .2 3 1.2 4 2.6"/><path class="vb" d="M30 13.5q1.5-2 3 0t3 0 3 0"/></svg><span class="lv">振動なし</span><span class="tg"><i></i><b class="o">しまう</b><b class="c">ひらく</b></span></button>
+<div class="tmore"><div id="hrMode" role="group" aria-label="ヘラの動き"><button type="button" data-v="0">振動なし</button><button type="button" data-v="1">振動あり</button></div><button id="hrSee" type="button">見る</button><button id="hrWipe" type="button">拭く</button></div></div>
+<!-- ヘラの視点（2026-12-12、#opview のときだけ出る）：正面・施術者・ヘラ目線 -->
+<div id="hrBar"><div class="hg" id="hrView" role="group" aria-label="視点"><button type="button" data-hv="front">正面</button><button type="button" data-hv="op">施術者</button><button type="button" data-hv="ride">ヘラ目線</button></div></div>
+<div id="suBox" class="tbox"><button id="suTog" class="tmini" type="button" aria-expanded="true" aria-label="吸引器の札を出す・しまう"><svg viewBox="0 0 54 18" aria-hidden="true"><circle class="nzr" cx="8" cy="9" r="4.4"/><rect class="b0" x="17.5" y="12" width="4" height="4"/><rect class="b1" x="22.8" y="9" width="4" height="7"/><rect class="b2" x="28.1" y="6" width="4" height="10"/><rect class="b3" x="33.4" y="2.5" width="4" height="13.5"/><rect class="tk" x="41.5" y="2.5" width="9" height="13.5" rx="1.5"/><rect class="tf" x="42.7" y="15" width="6.6" height="0"/></svg><span class="lv">ふつう</span><span class="tg"><i></i><b class="o">しまう</b><b class="c">ひらく</b></span></button>
+<div class="tmore"><div id="suPw" role="group" aria-label="吸引力"><button type="button" data-sp="3">強力</button><button type="button" data-sp="2">強い</button><button type="button" data-sp="1">ふつう</button><button type="button" data-sp="0">弱い</button></div><button id="suNz" type="button" aria-label="ノズルの大きさ"><span class="cap">ノズル</span><svg viewBox="0 0 44 18" aria-hidden="true"><circle class="nzr" cx="22" cy="9" r="4.4"/></svg><span class="lv">ふつう</span></button><button id="suSee" type="button">見る</button><button id="suOut" type="button">取り出す</button></div></div>
+<!-- ピンセット（2026-12-15）。ピンセットを持っているあいだ、#swap の下に出る：ちぎれる　あり｜なし（設定の #twbRow と同じ値） -->
+<div id="twBox" class="tbox"><button id="twTog" class="tmini" type="button" aria-expanded="true" aria-label="ピンセットの札を出す・しまう"><svg viewBox="0 0 44 18" aria-hidden="true"><path d="M6 15.5L36 4.5"/><path d="M6 15.5L37 8.5"/><path class="cut" d="M39.5 2.5l1.6 1.6M39 7.2l2.2.3"/></svg><span class="lv">ちぎれる</span><span class="tg"><i></i><b class="o">しまう</b><b class="c">ひらく</b></span></button>
+<div class="tmore"><div id="twSeg" role="group" aria-label="ピンセットでちぎれる"><span class="cap">ちぎれる</span><button type="button" data-twb="1">あり</button><button type="button" data-twb="0">なし</button></div></div></div>
+<div id="fgBox"><button id="fgLock" type="button" aria-pressed="false" aria-label="カメラを固定する・解除する"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5.5" y="11.5" width="15" height="11" rx="1.5"/><path class="op" d="M9 11.5V8a4 4 0 0 1 8 0"/><path class="cl" d="M9 11.5V8a4 4 0 0 1 8 0v3.5"/><circle cx="13" cy="17" r="1.3" fill="currentColor" stroke="none"/></svg><span class="off"><small>カメラを</small><b>固定する</b></span><span class="on"><small>カメラ固定中</small><b>解除する</b></span></button><button id="fgTog" class="tmini cyst-tool" type="button" aria-expanded="true" aria-label="強さ・範囲と、片手・両手の札を出す・しまう"><span class="st"><svg viewBox="0 0 30 16" aria-hidden="true"><circle cx="9" cy="8" r="5.2"/><circle class="c2" cx="21" cy="8" r="5.2"/></svg><span class="lv">両手</span></span><span class="tg"><i></i><b class="o">しまう</b><b class="c">ひらく</b></span></button><div id="fgMore"><button id="fgSet" type="button">強さ・範囲</button><div id="fgHands" class="cyst-tool"><small>指でしぼるとき</small><div><button type="button" data-fgh="1">片手</button><button type="button" data-fgh="2">両手</button></div></div></div></div>
+<div id="fgHint" aria-hidden="true"><i></i><i></i><b>2本指で、はさむように押す</b></div>
+<div id="fgGuide" aria-live="polite"></div>
+<div id="fgAsk" hidden><b>指でしぼるとき、どちらにしますか</b><div class="ask"><button type="button" data-fgh="1">片手<small id="fgAsk1">1本の指で、押して待つ</small></button><button type="button" data-fgh="2">両手<small id="fgAsk2">2本の指ではさむ</small></button></div><small>あとから、右上の「片手｜両手」で変えられます</small></div>
+<div id="padc" aria-hidden="true"></div>
+<button id="shWipe" type="button">拭く</button><button id="shOut" type="button">取り出す</button><button id="shX" type="button" aria-label="しまう"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg><span>しまう</span></button>
+<svg id="pkTab" viewBox="-24 -48 128 72" aria-hidden="true"><circle class="ring" r="13"><animate attributeName="r" values="9;22" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="1.5s" repeatCount="indefinite"/></circle>
+  <path class="sh flap" d="M3 -11Q-14 -11 -14 0Q-14 11 3 11"/><path class="fg flap" d="M3 -11Q-14 -11 -14 0Q-14 11 3 11Z"/><path class="cu" d="M-6 -5Q-9 0 -6 5"/>
+  <g class="arw"><g class="ars"><path class="sh" d="M16 -8C36 -34 64 -30 78 -10M76.7 -20.9L78 -10L68.2 -15"/><path class="fg" d="M16 -8C36 -34 64 -30 78 -10M76.7 -20.9L78 -10L68.2 -15"/></g></g></svg>
+<!-- 見せ場を指で回せることを、文字なしで知らせる絵（2026-12-05。はじめの2回だけ、回すまで） -->
+<svg id="svHint" viewBox="-64 -30 128 60" aria-hidden="true"><g class="sh"><path d="M-44 4C-22 -16 22 -16 44 4"/><path d="M-44 4l2 -11M-44 4l10.5 -3.5M44 4l-2 -11M44 4l-10.5 -3.5"/></g><g class="fg"><path d="M-44 4C-22 -16 22 -16 44 4"/><path d="M-44 4l2 -11M-44 4l10.5 -3.5M44 4l-2 -11M44 4l-10.5 -3.5"/></g><circle class="fing" cx="0" cy="14" r="8"/></svg>
+<button id="zoomFix" type="button" hidden>画面の拡大をもどす</button>
+<div id="title" class="layer">
+  <div class="tbot">
+    <h2 class="tt">鼻の角栓除去</h2>
+    <p class="lead">部長の鼻を、きれいにする。</p>
+    <ol class="how"><li>蒸しタオルで、あたためる</li><li>プッシャーやヘラで、押し出す</li><li class="face-only">眉間・あごの角栓と、白ニキビも</li><li>吸引器で、ゆっくり吸う</li><li>ピンセットで、つまんで抜く</li><li class="hair-only">ピンセットで、毛も抜ける（えらぶ画面で）</li><li class="cyst-only">部長の粉瘤を、あけて、しぼって、抜く</li><li>毛穴パックで、一気にとる</li><li>ウェットティッシュで、ふきとる</li><li>冷やしたコットンで、引きしめる</li></ol>
+    <div id="who" role="group" aria-label="お客さま"><span>お客さま</span><button type="button" data-w="boss">部長</button><button type="button" data-w="shin">新卒</button><button type="button" data-w="senpai">先輩</button><button type="button" data-w="senmu" class="smu">専務</button><button type="button" data-w="santa" class="snt">サンタ</button></div>
+    <div id="amt" role="group" aria-label="角栓の量"><span>角栓の量</span><button type="button" data-a="few">少なめ</button><button type="button" data-a="std">ふつう</button><button type="button" data-a="many">多い</button><button type="button" data-a="max">びっしり<small id="amtN"></small></button></div>
+    <button id="amtMore" type="button"><span>角栓の色・大きさ・皮脂の量などは「設定」で変えられます</span><i aria-hidden="true">›</i></button>
+    <p class="mnote" id="newsLatest"><span class="up">12/24 更新</span>極みのパック</p>
+    <button id="newsOpen" class="nlink" type="button">これまでの更新を見る</button>
+    <button id="holeT" type="button" role="switch" aria-checked="false"><span class="hl">抜いたあとの穴を目立たなくする</span><i aria-hidden="true"></i></button>
+    <button id="go" class="main">はじめる</button>
+    <nav class="tmenu face-only" aria-label="メニュー"><button type="button" id="howOpen">あそびかた</button><button type="button" id="newsBtn">更新</button><button type="button" data-album="title">アルバム</button><button type="button" data-koe="hanakakusen" data-koe-ctx="title">ご意見箱</button></nav>
+    <p class="note">1本指で押す・2本指でずらす・「顔をまわす」で横から見る。見た目の強さは、あとで変えられます</p>
+    <footer class="kd-credit"><span>DEVELOPED BY</span><a href="https://diaww.my.id/" target="_blank" rel="noopener noreferrer">DIAWW.DEV</a><span class="credit-dot" aria-hidden="true">·</span><a href="../docs/embed.html">FREE EMBED DOCS</a><span class="credit-dot" aria-hidden="true">&#183;</span><a href="../privacy.html">PRIVACY</a></footer>
+    <div class="trow"><button class="koeb" type="button" data-album="title">アルバム</button><button class="koeb" type="button" data-koe="hanakakusen" data-koe-ctx="title">ご意見箱</button></div>
+  </div>
+</div>
+<div id="howSh" aria-hidden="true"><div class="nsheet" role="dialog" aria-modal="true" aria-label="あそびかた"><div class="nhd"><p class="nh">あそびかた</p><button class="ncl" type="button" id="howX">閉じる</button></div><div class="nbd"><ol class="how2" id="howList"></ol><p class="nft">1本指で押す・2本指でずらす・「顔をまわす」で横から見る。見た目の強さは、あとで変えられます</p></div></div></div>
+<!-- えらぶ画面（2026-12-11、作者の希望：タイトルはすっきり。「はじめる」のあと、顔を見ながら お客さま・角栓の量・白ニキビ をえらぶ。#face1 の人だけ） -->
+<div id="pick" class="layer face-only">
+  <p id="pHint" class="pick2-only" hidden>指で顔をまわす・2本指で拡大</p><button type="button" id="pReset" class="pick2-only" hidden>もとの見え方</button>
+  <div class="pbox" id="pbox">
+    <div class="ptabs" role="tablist"><button type="button" data-p="who" role="tab">お客さま</button><button type="button" data-p="amt" role="tab">角栓の量</button><button type="button" data-p="acne" role="tab">白ニキビ</button><button type="button" class="hair-only" data-p="hair" role="tab">毛</button><button type="button" class="cyst-only" data-p="cyst" role="tab">粉瘤</button></div>
+    <div class="pbody">
+      <section data-p="who"><div class="pseg" id="who2"><button type="button" data-w="boss">部長</button><button type="button" data-w="shin">新卒</button><button type="button" data-w="senpai">先輩</button><button type="button" data-w="senmu" class="smu">専務</button><button type="button" data-w="santa" class="snt">サンタ</button></div><p class="psub">えらぶと、読みこみ直します</p></section>
+      <section data-p="amt"><div class="prow"><span>角栓の量</span><b id="amtV"></b></div><input id="amtS" type="range" min="0" max="300" step="1" aria-label="角栓の量"><div class="pends"><span>少ない</span><span>びっしり</span></div><p class="psub" id="amtW">多くすると、動きが重くなることがあります</p><p class="psub pick2-only" id="onlyN" hidden>白ニキビだけのあいだは、角栓は出ません</p><div class="plk pick2-only"><span class="pl">大きさ</span><input class="lkS" data-k="size" type="range" min="0" max="200" step="1" aria-label="角栓の大きさ"><b class="lkV" data-k="size"></b><div class="pe" style="--m:.5"><span>小さい</span><span>ふつう</span><span>特大</span></div></div><div class="plk pick2-only"><span class="pl">長さ</span><input class="lkS" data-k="len" type="range" min="0" max="130" step="1" aria-label="角栓の長さ"><b class="lkV" data-k="len"></b><div class="pe" style="--m:.3846"><span>短い</span><span>ふつう</span><span>長い</span></div></div><div class="prow2 pface"><div class="pseg2" id="faceP"><span>鼻のほかの場所</span><button type="button" data-face="1">あり</button><button type="button" data-face="0">なし</button></div></div><div class="pfat"><div class="prow pat"><span>角栓の場所（いくつでも）</span></div><div class="atchips fatch"><button type="button" data-fat="">おまかせ</button><button type="button" data-fat="mid">眉間</button><button type="button" data-fat="lipc">下くちびるのきわ</button><button type="button" data-fat="chin">あご</button><button type="button" class="face2-only" data-fat="chk">ほお</button><button type="button" class="face2-only" data-fat="fore">おでこ</button><button type="button" class="face2-only" data-fat="line">フェイスライン</button></div></div><button type="button" class="plink" id="pSet"><span>角栓の色・大きさ・皮脂の量などは「設定」で</span><i aria-hidden="true">›</i></button></section>
+      <section data-p="acne">
+        <div class="prow2"><div class="pseg2" id="acneP"><span>白ニキビ</span><button type="button" data-acne="1">あり</button><button type="button" data-acne="0">なし</button></div><div class="pseg2" id="bloodP"><span>血</span><button type="button" data-blood="1">あり</button><button type="button" data-blood="0">なし</button></div></div>
+        <button type="button" class="pick2-only" id="onlyP" aria-pressed="false"><b>白ニキビだけ</b><span>角栓を出さずに、白ニキビだけで遊ぶ</span></button>
+        <div class="acneOpt">
+          <div class="psl"><span class="pl">数</span><button type="button" class="nauto">おまかせ</button><input class="acnenS" type="range" min="1" max="100" step="1" aria-label="白ニキビの数"><b class="acnenV"></b></div>
+          <div class="prow pat"><span>置く場所（いくつでも）</span><small id="acnePl"></small></div>
+          <div class="atchips"><button type="button" data-at="">おまかせ</button><button type="button" data-at="chin">あご</button><button type="button" data-at="lip">下くちびるの下</button><button type="button" data-at="mid">眉間</button><button type="button" data-at="ala">小鼻のつけ根</button><button type="button" data-at="sub">鼻の下</button><button type="button" class="face2-only" data-at="chk">ほお</button><button type="button" class="face2-only" data-at="fore">おでこ</button><button type="button" class="face2-only" data-at="line">フェイスライン</button></div>
+        </div>
+      </section>
+      <section class="hair-only" data-p="hair"><div class="hrows"><div class="pseg2" data-hair="nose"><span>鼻毛</span><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div><div class="pseg2" data-hair="beard"><span>ひげ</span><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div><div class="pseg2" data-hair="stray"><span>眉のむだ毛</span><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div></div><p class="psub">ありにすると、ピンセットで毛先の近くをつまんで抜けます</p><p class="psub sant">サンタは、ひげと眉毛は抜けません</p></section>
+      <section class="cyst-only" data-p="cyst"><div class="cyB"><div class="prow2"><div class="pseg2" id="cystP"><span>粉瘤</span><button type="button" data-cyst="1">あり</button><button type="button" data-cyst="0">なし</button></div></div>
+        <div class="cyOpt"><div class="prow pat"><span>できている場所（いくつでも）</span></div><div class="cychips"><button type="button" data-cy="chkl">ほお（左）</button><button type="button" data-cy="chkr">ほお（右）</button><button type="button" data-cy="fore">おでこ</button><button type="button" data-cy="chin">あご</button></div></div>
+        <p class="psub">パンチで穴をあけて、しぼって、袋を抜きます</p><p class="psub">本物の粉瘤は、皮膚科へ。</p></div>
+        <div class="cyN"><p class="psub">粉瘤ができているのは、部長だけです</p><button type="button" id="cyBoss">部長をえらぶ<small>読みこみ直します</small></button></div></section>
+    </div>
+    <div class="pact"><button type="button" id="pBack">もどる</button><button type="button" id="pGo" class="main">この内容ではじめる</button></div>
+  </div>
+</div>
+<div id="result" class="layer">
+  <div class="rin">
+    <div class="oc-ad" data-game="hanakakusen" data-top hidden></div>
+    <div class="result-head"><span class="result-mark" aria-hidden="true">KD</span><span><small>SESSION COMPLETE</small><b>HASIL / RESULT</b></span><i>01</i></div>
+    <div class="cert-wrap"><canvas id="cert" width="1080" height="1080"></canvas></div>
+    
+    <div class="result-actions">
+    <button id="rShare" class="main">画像を保存・シェアする</button>
+    <button id="rX">Xで結果をポストする（文だけ）</button>
+    <button id="rAgain">もう一度</button>
+    <button id="rAns" type="button" hidden>のこりを見る</button>
+    <button id="rAlbum" type="button" data-album="result">アルバム（取った角栓を見返す）</button>
+    <button class="koeb" type="button" data-koe="hanakakusen" data-koe-ctx="result">ご意見箱（直してほしい所・感想）</button>
+    </div>
+    <footer class="kd-credit"><span>DEVELOPED BY</span><a href="https://diaww.my.id/" target="_blank" rel="noopener noreferrer">DIAWW.DEV</a><span class="credit-dot" aria-hidden="true">·</span><a href="../docs/embed.html">FREE EMBED DOCS</a><span class="credit-dot" aria-hidden="true">&#183;</span><a href="../privacy.html">PRIVACY</a></footer>
+    <button type="button" data-nt="result" hidden></button>
+  </div>
+</div>
+<!-- 取り残しの答え合わせ（2026-12-16、main.js の ANS）。結果画面の「のこりを見る」から。見るだけ（取れない） -->
+<div id="ans" class="layer" aria-hidden="true">
+  <div class="ahd"><b>のこり</b><span id="an_p"><i class="d0"></i><span>角栓</span><em id="anP">0</em></span><span id="an_a"><i class="d1"></i><span>白ニキビ</span><em id="anA">0</em></span><span id="an_h"><i class="d2"></i><span>毛</span><em id="anH">0</em></span></div>
+  <p class="ahint">なぞると回る　つまむと寄る</p>
+  <button id="ansFit" type="button">ぜんぶ見える所へ</button>
+  <button id="ansClose" type="button" class="main">結果にもどる</button>
+</div>
+<!-- 結果画面の広告（/ads/ads.js、オン・オフはそのファイルの ON）。CLAUDE.md「AdSense」 -->
+
+<!-- 確認用：本番以外で ?kekka を付けると、遊ばずに結果画面まで進む（広告の見え方の確かめ。?adtest&kekka） -->
+<script>if(!/(^|\.)oichikonnyaku\.com$/.test(location.hostname)&&/[?&]kekka\b/.test(location.search)){var kkT=setInterval(function(){var k=window.__k;if(!k||!k.ready)return;clearInterval(kkT);setTimeout(function(){k.finish();},1200);},200);}</script>
+<div id="news" aria-hidden="true"></div>
+<!-- 見返せるアルバム（2026-12-05、album.js）。ティッシュ・パックの見せ場の絵を、いちばん新しい12枚までスマホに残す。数字・日付は出さない -->
+<div id="album" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="albH"><div class="nsheet">
+  <div class="nhd"><h2 class="nh" id="albH">アルバム</h2><button id="albClose" class="ncl" type="button">閉じる</button></div>
+  <div class="nbd">
+    <p class="albN">ティッシュで拭いた所・はがしたパックの裏を、見せるたびに1枚ずつ残します。いちばん新しい12枚まで、このスマホの中だけ。</p>
+    <p class="albN albPv">シークレット・プライベートのタブで遊んでいると、タブを閉じたときに消えます。</p>
+    <p id="albEmpty" class="albE" hidden>まだありません。ティッシュで拭く・パックをはがすと、ここに残ります。</p>
+    <p id="albNg" class="albE" hidden>このブラウザでは、アルバムを残せませんでした。</p>
+    <div id="albGrid"></div>
+    <button id="albAll" class="albX" type="button" hidden>ぜんぶ消す</button>
+  </div>
+  <div id="albView" hidden><img id="albBig" alt=""><p id="albCap"></p>
+    <div class="albRow"><button id="albPrev" type="button" aria-label="新しいほうへ">‹</button><button id="albBack" type="button">もどる</button><button id="albNext" type="button" aria-label="古いほうへ">›</button></div>
+    <button id="albDel" class="albX" type="button">この1枚を消す</button></div>
+</div></div>
+<div id="busy" class="on" role="status" aria-live="polite"><div class="kd-load-orbit" aria-hidden="true"><b>KD</b></div><strong class="kd-load-name">KOMEDOIN</strong><div class="kd-load-track" aria-hidden="true"><span></span></div><p class="kd-load-copy">MEMUAT SIMULASI 3D / LOADING 3D SIMULATION<small>Menyiapkan wajah, pori, dan alat perawatan&#8230;</small></p><div class="bslow"><small>Masih memuat / Still loading</small><button type="button" class="reloadLite">Muat ulang ringan / Retry in light mode</button></div></div>
+<div id="fail"><span class="k-js">うまく読みこめませんでした</span><span class="k-gl">いま、この端末で3Dの画面を出せない状態です</span><small class="k-gl">ブラウザを閉じて、開き直してみてください</small><small id="failMsg"></small><small class="k-js">読みこみ直してみてください</small><div class="frow"><button type="button" class="reload">読みこみ直す</button><button type="button" class="reloadLite">軽くして読みこみ直す</button></div></div>
+<div id="ctxdead">画面が消えてしまいました<small>スマホのメモリが足りなくなったのかもしれません</small><div class="frow"><button type="button" class="reloadLite">軽くして読みこみ直す</button><button type="button" class="reload">読みこみ直す</button></div></div>
+<div id="inapp" hidden role="dialog" aria-modal="true" aria-labelledby="inappH"><div class="iabox">
+  <p class="iak" id="inappK">アプリの中で開いています</p>
+  <h2 id="inappH">Safari や Chrome で開くと、<br>軽く・安定して遊べます</h2>
+  <ul class="iawhy"><li><b>重くなる・止まる</b><span>動きが重い・止まる・ずれる、が起きやすくなります</span></li><li><b>画像を保存しにくい</b><span>結果の画像の保存・シェアが、うまくいかないことがあります</span></li></ul>
+  <ol class="iastep"><li>画面のはしのメニュー（…）を押す</li><li>「ブラウザで開く」を押す</li></ol>
+  <button id="inappCopy" class="iamain" type="button">リンクをコピー</button>
+  <p class="iap iacp" id="inappCp" hidden>コピーしました。Safari や Chrome のアドレス欄に貼りつけてください</p>
+  <p class="iap iasm">不具合の報告は、Safari や Chrome で試してからお願いします</p>
+  <button id="inappClose" class="iastay" type="button">このまま遊ぶ（重くなることがあります）</button>
+</div></div>
+<script>/* アプリ内ブラウザの案内（head の INAPP がわかったときだけ。メイクシミュレーターを写した）
+   ページを開くたびに出す。ただし、同じタブで「このまま遊ぶ」を押したあとは出さない（sessionStorage の kakusen_inapp_stay） */
+(function(){try{var a=window.INAPP,box=document.getElementById('inapp');if(!a||!box)return;var stay='';try{stay=sessionStorage.getItem('kakusen_inapp_stay')||'';}catch(e){}
+  var tr=function(n,p){try{var o={game_id:'hanakakusen',inapp:a};for(var k in p)o[k]=p[k];window.track&&window.track(n,o);}catch(e){}};
+  tr('inapp_open',{shown:stay?0:1});
+  if(a==='x')document.getElementById('inappK').textContent='Xのアプリの中で開いています';
+  if(!stay)box.hidden=false;
+  var cp=document.getElementById('inappCopy'),msg=document.getElementById('inappCp'),url='https://oichikonnyaku.com/hanakakusen/';
+  var fb=function(ok,ng){try{var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-99px;top:0;opacity:0';document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():ng();}catch(e){ng();}};
+  cp.addEventListener('click',function(){var ok=function(){cp.textContent='コピーしました';msg.hidden=false;tr('inapp_copy',{ok:1});},ng=function(){cp.textContent='コピーできませんでした';tr('inapp_copy',{ok:0});};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){fb(ok,ng);});else fb(ok,ng);}catch(e){ng();}});
+  document.getElementById('inappClose').addEventListener('click',function(){box.hidden=true;try{sessionStorage.setItem('kakusen_inapp_stay','1');}catch(e){}tr('inapp_close',{});});
+  ['pointerdown','pointermove','pointerup','touchstart','touchmove','wheel'].forEach(function(ev){box.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});
+}catch(e){}})();
+</script>
+<!-- プレイ中の広告：スマホは下の帯（adbar.js）、パソコンは左右（adrail.js）。本番は head の ADBAR_OK・ADRAIL_OK のときだけ、本番以外は ?adplay（見本）のときだけ読む -->
+<script>try{var adbP=/(^|\.)oichikonnyaku\.com$/.test(location.hostname),adbW=!/android|iphone|ipad|ipod|blackberry|windows phone|mobile/i.test(navigator.userAgent)&&matchMedia('(hover:hover) and (pointer:fine)').matches,
+  adbF=(adbP?window.ADRAIL_OK:/[?&]adplay=rail\b/.test(location.search))&&adbW?'./adrail.js?v=3':(adbP?window.ADBAR_OK&&!adbW:/[?&]adplay\b/.test(location.search))?'./adbar.js?v=3':'';
+  if(adbF){var adbS=document.createElement('script');adbS.src=adbF;document.body.appendChild(adbS);}}catch(e){}</script>
+<script type="module" src="./main.js?v=149" onerror="window.HK_FAIL&&HK_FAIL('load','main.js')"></script>
+<script type="module" src="./news.js?v=86"></script>
+<script src="/koe/koe.js?v=3" defer></script>
+<script src="/shirase/shirase.js?v=4" defer></script>
+<script>
+/* ページそのものの拡大（2026-12-04 夜、ご意見箱「画面が勝手に拡大されて戻せない」から。送られた画面の大きさが 246×287 で、約1.6倍に拡大されていた）。
+   iPhone の Safari は user-scalable=no を見ないので、2本指（gesturestart・2本の指の touchmove）とダブルタップ（CSS の touch-action:manipulation、dblclick）を止める。
+   顔の2本指の操作（ずらす・寄り引き）は pointer のできごとで動いているので、これを止めても変わらない。
+   それでも拡大されたら（ブラウザの「拡大」の設定など）、見えている所の上に「画面の拡大をもどす」を出す。押すと viewport を一度 maximum-scale=1 にして、もとの倍率にもどす */
+(function(){try{
+  var stop=function(e){try{e.preventDefault();}catch(x){}};
+  document.addEventListener('gesturestart',stop,{passive:false});document.addEventListener('gesturechange',stop,{passive:false});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)stop(e);},{passive:false});
+  document.addEventListener('dblclick',stop,{passive:false});
+  var meta=document.querySelector('meta[name=viewport]'),base=meta&&meta.getAttribute('content'),b=document.getElementById('zoomFix'),vv=window.visualViewport;
+  if(!vv||!b||!meta)return;var shown=0;
+  var tr=function(n,s){try{window.track&&window.track(n,{game_id:'hanakakusen',scale:Math.round(s*100)/100});}catch(x){}};
+  var pos=function(){var s=vv.scale||1;if(s>1.03){if(!shown){shown=1;b.hidden=false;tr('zoom_seen',s);}b.style.transform='translate('+(vv.offsetLeft+vv.width/2)+'px,'+(vv.offsetTop+12)+'px) scale('+(1/s)+') translateX(-50%)';}
+    else if(shown){shown=0;b.hidden=true;}};
+  vv.addEventListener('resize',pos);vv.addEventListener('scroll',pos);pos();
+  b.addEventListener('click',function(e){e.stopPropagation();var s=vv.scale||1;meta.setAttribute('content',base+',minimum-scale=1,maximum-scale=1');try{window.scrollTo(0,0);}catch(x){}setTimeout(function(){meta.setAttribute('content',base);pos();},600);tr('zoom_fix',s);});
+}catch(e){}})();
+</script>
+<!-- COPY-GUARD:START 本家以外のドメインで開かれたときだけ、画面の下に小さく本家への案内を出す。ゲームは止めない（CLAUDE.md「コピー対策」）。python3 tools/copy_guard.py で入れる -->
+<script>
+(function () {
+  try {
+    var h = String(location.hostname || '').toLowerCase();
+    if (!h) return; // ファイルを直接開いたとき
+    var ok =
+      /(^|\.)oichikonnyaku\.com$/.test(h) ||                      // 本家（www も）
+      /(^|\.)oichikonnyaku(-site)?\.pages\.dev$/.test(h) ||        // Cloudflare の確認用URL（試作の枝）
+      /oichikonnyaku/.test(h) && /\.translate\.goog$/.test(h) ||   // Google 翻訳を通して開いたとき
+      h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' ||
+      /\.(localhost|test)$/.test(h) ||                                // 手元のサーバー
+      /^(10|127)\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(h) || // 同じWi-Fiのスマホで手元を見るとき
+      /claude|anthropic/.test(h);                                     // チャットの確認用の画面
+    if (ok) return;
+    var show = function () {
+      try {
+        if (document.getElementById('oc-honke') || !document.body) return;
+        var a = document.createElement('a');
+        a.id = 'oc-honke';
+        a.href = 'https://oichikonnyaku.com/';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'このゲームの本家は oichikonnyaku.com です';
+        a.style.cssText = 'position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 12px;border-radius:999px;background:#3A332F;color:#E6E4E0;font:700 12px/1.4 sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;';
+        document.body.appendChild(a);
+      } catch (e) {}
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+    else show();
+  } catch (e) {}
+})();
+</script>
+<!-- COPY-GUARD:END -->
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3e94f">
+  <title>Dokumentasi Embed Gratis | KOMEDOIN</title>
+  <style>
+    :root{color-scheme:light;--ink:#11110f;--paper:#f4f0df;--yellow:#f3e94f;--blue:#54d8e8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+    a{color:inherit}
+    .wrap{width:min(920px,calc(100% - 28px));margin:0 auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:900;text-decoration:none;letter-spacing:-.04em}
+    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border:3px solid var(--ink);background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font-size:13px}
+    .home{padding:8px 10px;border:2px solid var(--ink);background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font-size:12px;font-weight:900;text-decoration:none;text-transform:uppercase}
+    .hero{margin:18px 0 14px;padding:clamp(18px,4vw,34px);border:3px solid var(--ink);background:var(--yellow);box-shadow:7px 7px 0 var(--ink)}
+    .eyebrow{margin:0 0 8px;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(30px,6vw,54px);line-height:.98;letter-spacing:-.06em;text-transform:uppercase}
+    .hero p{max-width:66ch;margin:14px 0 0;font-weight:700}
+    .langs{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+    .langs button{min-height:42px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:900 12px Arial,Helvetica,sans-serif;text-transform:uppercase;cursor:pointer}
+    .langs button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--blue)}
+    article{margin:0 0 28px;padding:clamp(16px,3.5vw,28px);border:3px solid var(--ink);background:#fffdf3;box-shadow:6px 6px 0 var(--ink)}
+    article[hidden]{display:none}
+    h2{margin:26px 0 8px;font-size:clamp(20px,3vw,27px);line-height:1.1;letter-spacing:-.035em}
+    h2:first-child{margin-top:0}
+    h3{margin:20px 0 6px;font-size:16px}
+    p{max-width:78ch;margin:8px 0}
+    ul,ol{padding-left:22px}
+    li{margin:5px 0}
+    .callout{margin:16px 0;padding:12px 14px;border:2px solid var(--ink);border-left-width:8px;background:var(--blue);font-weight:800}
+    .codebox{position:relative;margin:12px 0 18px}
+    pre{max-width:100%;margin:0;overflow:auto;padding:16px;border:3px solid var(--ink);background:#171714;color:#f7f3df;box-shadow:4px 4px 0 var(--yellow);font:12px/1.55 Consolas,Monaco,monospace;white-space:pre}
+    .copy{min-height:40px;margin-top:8px;padding:0 12px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font:900 11px Arial,Helvetica,sans-serif;text-transform:uppercase;cursor:pointer}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;margin:12px 0}
+    th,td{padding:9px;border:2px solid var(--ink);text-align:left;vertical-align:top}
+    th{background:var(--yellow);font-size:12px;text-transform:uppercase}
+    .small{font-size:13px;opacity:.78}
+    .foot{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:22px 0 32px;font-size:11px;font-weight:800;letter-spacing:.07em;text-align:center;text-transform:uppercase}
+    .foot a{font-weight:900;text-underline-offset:3px}
+    @media(max-width:520px){.top{align-items:flex-start}.home{font-size:10px}.hero{margin-top:10px}.langs button{flex:1}.foot{line-height:1.5}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KD</span><span>KOMEDOIN<br><small>3D PORE CARE SIM</small></span></a>
+      <a class="home" href="../index.html">KOMEDOIN ↗</a>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">KOMEDOIN / EMBED GUIDE</p>
+      <h1>Free to embed.<br>Ready to play.</h1>
+      <p data-doc-intro="id">Pasang simulasi perawatan komedo 3D KOMEDOIN di situs, blog, atau halaman kelas lewat iframe. Gratis, tanpa API key, akun developer, atau SDK.</p>
+      <p data-doc-intro="en" hidden>Embed the KOMEDOIN 3D pore-care game on your website, blog, or classroom page. Free to use, with no API key, developer account, or SDK.</p>
+      <p data-doc-intro="ja" hidden>KOMEDOIN の 3D 毛穴ケアゲームを iframe でサイト、ブログ、授業ページに埋め込めます。API キーや SDK は不要です。</p>
+    </section>
+    <nav class="langs" aria-label="Pilih bahasa dokumentasi">
+      <button type="button" data-doc-lang="id" aria-pressed="true">Bahasa Indonesia</button>
+      <button type="button" data-doc-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-doc-lang="ja" aria-pressed="false">日本語</button>
+    </nav>
+
+    <article data-doc="id">
+      <h2>Dokumentasi embed gratis</h2>
+      <p>Sematkan game langsung ke halaman web dengan iframe. Pengunjung bisa bermain di desktop dan ponsel tanpa meninggalkan halamanmu.</p>
+      <div class="callout">Gratis dipakai dan disematkan. Tidak perlu API key, paket berbayar, atau JavaScript tambahan.</div>
+      <h2>1. Salin kode ini</h2>
+      <p>Contoh ini membuka game dalam Bahasa Indonesia. Tinggi bingkai menyesuaikan layar dan tetap menyediakan ruang untuk kontrol game.</p>
+      <div class="codebox"><pre><code id="code-id"></code></pre><button class="copy" type="button" data-copy="code-id">Salin kode</button></div><p class="small">URL game di contoh ini dibuat otomatis dari domain tempat dokumentasi ini dibuka.</p>
+      <h2>2. Pilih bahasa game</h2>
+      <div class="table-wrap"><table><thead><tr><th>Bahasa</th><th>Bagian URL</th><th>Contoh</th></tr></thead><tbody><tr><td>Indonesia</td><td><code>?lang=id</code></td><td><code>.../komedoin/?lang=id</code></td></tr><tr><td>English</td><td><code>?lang=en</code></td><td><code>.../komedoin/?lang=en</code></td></tr><tr><td>日本語</td><td><code>?lang=ja</code></td><td><code>.../komedoin/?lang=ja</code></td></tr></tbody></table></div>
+      <p>Ubah `src` jika alamat publik game-mu berbeda dari contoh di atas. Jangan menambahkan atribut <code>sandbox</code>; pembatasan itu dapat mematikan modul, penyimpanan preferensi, atau WebGL.</p>
+      <h2>3. Ukuran dan kontrol</h2>
+      <ul><li>Lebar <code>100%</code> mengikuti kolom halaman.</li><li>Tinggi 540–860 piksel cocok untuk kebanyakan desktop dan ponsel; ubah batasnya sesuai tata letak situsmu.</li><li>Desktop: klik dan geser untuk memutar wajah, roda mouse untuk zoom.</li><li>Ponsel: sentuh dan geser untuk memutar, cubit untuk zoom.</li><li><code>allowfullscreen</code> mengizinkan game menggunakan layar penuh jika browser mendukungnya.</li></ul>
+      <h2>Pemecahan masalah</h2>
+      <ul><li>Jika iframe kosong, pastikan URL game publik benar dan dapat dibuka langsung.</li><li>Server game harus mengizinkan halamanmu melalui kebijakan <code>Content-Security-Policy: frame-ancestors</code>. Header <code>X-Frame-Options: DENY</code> akan mencegah embed.</li><li>Untuk hasil terbaik, pasang halamanmu dan game melalui HTTPS.</li></ul>
+      <p class="small">Kredit DIAWW.DEV tertaut di dalam game. Silakan sesuaikan ukuran iframe; jangan mengubah alamat game ke salinan yang tidak resmi.</p>
+    <h2>Kirim masukan ke Discord</h2><p>Buat webhook di pengaturan channel Discord, lalu deploy folder ini ke Cloudflare Pages. Di Settings, buka Variables and Secrets dan tambahkan <code>DISCORD_WEBHOOK_URL</code> sebagai secret berisi URL webhook. Deploy ulang setelah disimpan. URL webhook hanya dipakai oleh Pages Function di server; jangan masukkan ke HTML atau JavaScript publik.</p></article>
+
+    <article data-doc="en" hidden>
+      <h2>Free embed documentation</h2>
+      <p>Embed the KOMEDOIN 3D pore-care game on a website, blog, or classroom page with an iframe. Visitors can play on desktop and mobile without leaving your page.</p>
+      <div class="callout">Free to use and embed. No API key, paid plan, developer account, or extra JavaScript SDK is needed.</div>
+      <h2>1. Copy this snippet</h2>
+      <p>This example opens the game in English. The frame is responsive and leaves enough room for the game controls.</p>
+      <div class="codebox"><pre><code id="code-en"></code></pre><button class="copy" type="button" data-copy="code-en">Copy code</button></div><p class="small">The game URL in this snippet is generated from the domain serving this documentation.</p>
+      <h2>2. Choose the game language</h2>
+      <div class="table-wrap"><table><thead><tr><th>Language</th><th>URL part</th><th>Example</th></tr></thead><tbody><tr><td>Bahasa Indonesia</td><td><code>?lang=id</code></td><td><code>.../komedoin/?lang=id</code></td></tr><tr><td>English</td><td><code>?lang=en</code></td><td><code>.../komedoin/?lang=en</code></td></tr><tr><td>日本語</td><td><code>?lang=ja</code></td><td><code>.../komedoin/?lang=ja</code></td></tr></tbody></table></div>
+      <p>Change <code>src</code> if the public game URL differs from the example. Do not add a <code>sandbox</code> attribute; it can block modules, saved preferences, or WebGL.</p>
+      <h2>3. Sizing and controls</h2>
+      <ul><li>The <code>100%</code> width follows the width of your page column.</li><li>A 540–860 pixel height works well on most desktops and phones. Adjust it to fit your layout.</li><li>Desktop: click and drag to rotate the face; use the mouse wheel to zoom.</li><li>Mobile: drag to rotate and pinch to zoom.</li><li><code>allowfullscreen</code> lets players use fullscreen when supported by their browser.</li></ul>
+      <h2>Troubleshooting</h2>
+      <ul><li>If the iframe is blank, check that the public game URL is correct and loads directly.</li><li>The game host must allow your site through its <code>Content-Security-Policy: frame-ancestors</code> policy. An <code>X-Frame-Options: DENY</code> header blocks embedding.</li><li>For best results, serve both your page and the game over HTTPS.</li></ul>
+      <p class="small">The game includes a link crediting DIAWW.DEV. You may adjust the iframe size; please keep the game URL pointed to the official version.</p>
+    <h2>Send feedback to Discord</h2><p>Create a webhook in your Discord channel settings, then deploy this folder to Cloudflare Pages. Open Variables and Secrets in Settings and add <code>DISCORD_WEBHOOK_URL</code> as a secret containing the webhook URL. Redeploy after saving. The URL is used only by the server-side Pages Function; never put it in public HTML or JavaScript.</p></article>
+
+    <article data-doc="ja" hidden>
+      <h2>無料埋め込みガイド</h2>
+      <p>iframe を使って、KOMEDOIN の 3D 毛穴ケアゲームをウェブサイト、ブログ、授業ページに埋め込めます。デスクトップとスマートフォンで遊べます。</p>
+      <div class="callout">無料で利用・埋め込みできます。API キー、有料プラン、追加 SDK は不要です。</div>
+      <h2>1. コードをコピー</h2>
+      <p>下の例は日本語でゲームを開きます。画面幅に合わせて広がり、操作に必要な高さを保ちます。</p>
+      <div class="codebox"><pre><code id="code-ja"></code></pre><button class="copy" type="button" data-copy="code-ja">コードをコピー</button></div><p class="small">このコードのゲーム URL は、このドキュメントを開いたドメインから自動生成されます。</p>
+      <h2>2. ゲームの言語</h2>
+      <div class="table-wrap"><table><thead><tr><th>言語</th><th>URL</th><th>例</th></tr></thead><tbody><tr><td>インドネシア語</td><td><code>?lang=id</code></td><td><code>.../komedoin/?lang=id</code></td></tr><tr><td>English</td><td><code>?lang=en</code></td><td><code>.../komedoin/?lang=en</code></td></tr><tr><td>日本語</td><td><code>?lang=ja</code></td><td><code>.../komedoin/?lang=ja</code></td></tr></tbody></table></div>
+      <p>公開先の URL が例と異なる場合は <code>src</code> を変更してください。<code>sandbox</code> 属性を追加すると、モジュール、設定保存、WebGL が動かなくなることがあります。</p>
+      <h2>3. サイズと操作</h2>
+      <ul><li>幅 <code>100%</code> はページのカラム幅に合わせます。</li><li>高さ 540〜860 ピクセルが目安です。ページのレイアウトに合わせて調整できます。</li><li>デスクトップ：ドラッグで顔を回転し、マウスホイールで拡大・縮小します。</li><li>スマートフォン：ドラッグで回転し、ピンチで拡大・縮小します。</li><li><code>allowfullscreen</code> はブラウザーが対応している場合に全画面表示を許可します。</li></ul>
+      <h2>表示されない場合</h2>
+      <ul><li>公開 URL が正しく、直接開けることを確認してください。</li><li>ゲーム側の <code>Content-Security-Policy: frame-ancestors</code> で埋め込み元を許可してください。<code>X-Frame-Options: DENY</code> があると表示できません。</li><li>ゲームと埋め込み先の両方を HTTPS で公開してください。</li></ul>
+      <p class="small">ゲーム内に DIAWW.DEV へのリンクがあります。iframe のサイズは自由に調整できます。ゲーム URL は公式版のままにしてください。</p>
+    <h2>Discord へご意見を送信</h2><p>Discord のチャンネル設定で webhook を作成し、このフォルダーを Cloudflare Pages にデプロイします。Settings の Variables and Secrets に <code>DISCORD_WEBHOOK_URL</code> を secret として登録してから再デプロイしてください。Webhook URL はサーバー側の Pages Function だけが使用します。公開 HTML や JavaScript に書かないでください。</p></article>
+    <footer class="foot"><span>DEVELOPED BY</span><a href="https://diaww.my.id/" target="_blank" rel="noopener noreferrer">DIAWW.DEV</a><span aria-hidden="true">·</span><a href="../index.html">KOMEDOIN</a></footer>
+  </div>
+  <script>
+    const gameBase=new URL('../index.html',window.location.href);
+    gameBase.search='';gameBase.hash='';
+    const gameTitles={id:'KOMEDOIN - simulasi perawatan komedo 3D',en:'KOMEDOIN - 3D pore care game',ja:'KOMEDOIN - 3D pore care game'};
+    for(const lang of ['id','en','ja']){
+      const gameURL=new URL(gameBase.href);gameURL.searchParams.set('lang',lang);
+      const code=document.getElementById('code-'+lang);
+      if(code)code.textContent=`<div style="width:100%;height:min(82vh,860px);min-height:540px">
+  <iframe
+    src="${gameURL.href}"
+    title="${gameTitles[lang]}"
+    loading="lazy"
+    allow="fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+    style="display:block;width:100%;height:100%;border:0;background:#f4f0df">
+  </iframe>
+</div>`;
+    }
+    const langButtons=[...document.querySelectorAll('[data-doc-lang]')];
+    const docs=[...document.querySelectorAll('[data-doc]')];
+    langButtons.forEach(button=>button.addEventListener('click',()=>{
+      const lang=button.dataset.docLang;
+      langButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      docs.forEach(doc=>{doc.hidden=doc.dataset.doc!==lang;});
+      document.querySelectorAll('[data-doc-intro]').forEach(intro=>{intro.hidden=intro.dataset.docIntro!==lang;});
+      document.documentElement.lang=lang;
+    }));
+    document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+      const code=document.getElementById(button.dataset.copy)?.textContent||'';
+      try{await navigator.clipboard.writeText(code);}
+      catch{const area=document.createElement('textarea');area.value=code;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();}
+      const original=button.textContent;button.textContent=button.closest('[data-copy="code-id"]')?'Tersalin!':button.closest('[data-copy="code-ja"]')?'コピーしました':'Copied!';setTimeout(()=>button.textContent=original,1500);
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大市こんにゃく</title>
+<meta name="description" content="スマホで遊べるゲームなどを趣味で作っています。リンクを開けばすぐ遊べます。">
+<link rel="canonical" href="https://oichikonnyaku.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="大市こんにゃく">
+<meta property="og:title" content="大市こんにゃく">
+<meta property="og:description" content="スマホで遊べるゲームなどを趣味で作っています。リンクを開けばすぐ遊べます。">
+<meta property="og:url" content="https://oichikonnyaku.com/">
+<meta property="og:image" content="https://oichikonnyaku.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@oichi_konnyaku">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<!-- Google アナリティクス（GA4） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RX99BESFSZ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RX99BESFSZ');
+window.track = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
+</script>
+<!-- Google AdSense（審査用のコード。自動広告はオフなので、これだけでは広告は出ない。CLAUDE.md「AdSense」） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9429923786540488" crossorigin="anonymous"></script>
+<!-- 言語の切りかえ（日本語・English・한국어・繁體中文）。html の lang を描く前に決めるので、ここで先に読む。読めなければ日本語のまま -->
+<script src="/i18n/site.js?v=16"></script>
+<script src="/shirase/shirase.js?v=4" defer></script>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: スマホ縦が基準。固定ヘッダー（左にサイト名、右にナビ）＋3画面をハッシュで切り替え。一覧は2列カード、PCで4列 */
+:root{
+  --bg:#FFFFFF;        /* 白地（2026-11-12〜。前は灰に少し茶をまぜた #E6E4E0） */
+  --card:#FFFFFF;      /* カード面 */
+  --surface:#F6F5F3;   /* 囲み（配信OK・あそびかた・ひとこと） */
+  --thumb:#F1EFEC;     /* サムネの地 */
+  --ink:#3A332F;       /* こげ茶寄りの墨 */
+  --muted:#7A716B;
+  --line:#E4E0DB;
+  --accent:#8A6A52;    /* 焙じ茶色 */
+  --on-accent:#F7F3EE;
+  --f-display:"Dela Gothic One","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.nb{display:inline-block}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ヘッダー */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:960px;margin:0 auto;padding-inline:16px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-family:var(--f-display);font-size:clamp(.82rem,3.9vw,1.1rem);letter-spacing:.02em;white-space:nowrap;text-decoration:none;line-height:1.2;min-width:0}
+.nav{display:flex;flex-shrink:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--muted)}
+.nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent);text-underline-offset:6px}
+
+main{max-width:960px;margin:0 auto;padding-inline:16px;padding-block:22px 56px}
+.view{display:grid;gap:20px}
+
+/* 一覧 */
+.motto{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.15rem,5.2vw,1.6rem);line-height:1.5;text-align:center;text-wrap:balance}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.sort{display:flex;gap:6px;flex-wrap:wrap}
+.sort button{appearance:none;-webkit-appearance:none;margin:0;font:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:.82rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sort button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rank{color:var(--accent);font-weight:700}
+.count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.card{display:grid;grid-template-rows:auto 1fr;height:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;transition:transform .1s}
+a.card:active{transform:scale(.98)}
+@media (hover:hover){a.card:hover{transform:translateY(-2px)}}
+.thumb{aspect-ratio:1/1;max-width:100%;background:var(--thumb);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.card-body{padding:8px 10px 10px;display:grid;gap:2px;align-content:start;min-width:0}
+.card-title{font-weight:700;font-size:.92rem;line-height:1.4}
+.card-meta{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;column-gap:8px}
+.card-meta .pv{white-space:nowrap}
+.card.soon{background:transparent;border:1.5px dashed var(--line)}
+@media (max-width:639px){.wide-only{display:none}}
+/* 広告の枠（/ads/ads.js。オフのあいだは hidden のまま＝何も出ない）。一覧の中の枠は1行ぜんぶを使う */
+.grid>li.oc-ad{grid-column:1/-1}
+.card.soon .thumb{background:transparent;border-bottom:1.5px dashed var(--line);color:var(--muted);font-size:.8rem;font-weight:700}
+.card.soon .card-title{color:var(--muted)}
+
+.notice{margin:0;padding:12px 14px;border-radius:8px;background:var(--surface);border:1.5px solid var(--line);font-size:.86rem;display:flex;gap:10px;align-items:flex-start}
+.notice b{flex-shrink:0;display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-size:.74rem}
+
+/* 詳細 */
+.back{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700;text-decoration:none;color:var(--muted)}
+.detail{display:grid;gap:20px;align-items:start}
+@media (min-width:760px){.detail{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
+.detail .thumb{border:1px solid var(--line);border-radius:8px}
+.detail-body{display:grid;gap:14px;min-width:0}
+.detail h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,7vw,2.2rem);line-height:1.3;text-wrap:balance}
+.detail p{margin:0;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:.76rem;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:0 8px;color:var(--muted)}
+.howto{padding:12px 14px;background:var(--surface);border-radius:8px;font-size:.9rem}
+.howto b{display:block;font-size:.74rem;letter-spacing:.1em;color:var(--muted)}
+.actions{display:grid;gap:10px}
+@media (min-width:480px){.actions{grid-template-columns:auto auto;justify-content:start}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;text-decoration:none;font-family:var(--f-display);font-size:1.05rem;letter-spacing:.04em;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn-play{background:var(--accent);color:var(--on-accent);border:1.5px solid var(--ink)}
+.btn-sub{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-size:.92rem;min-height:48px}
+
+/* プロフィール */
+.prof{display:grid;gap:26px;max-width:640px;width:100%;margin:0 auto}
+.prof-head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.avatar{width:96px;height:96px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:var(--thumb);overflow:hidden;display:grid;place-items:center;font-size:.7rem;color:var(--muted);text-align:center;line-height:1.3}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.prof-name{display:grid;gap:4px;min-width:0}
+.prof-name h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.25rem,6vw,1.6rem);line-height:1.3}
+.prof-name .sub{font-size:.8rem;color:var(--muted)}
+.follow{justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:700;text-decoration:none}
+.quote{margin:0;padding:18px 18px 18px 20px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.quote small{display:block;font-size:.74rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.quote p{margin:2px 0 0;font-family:var(--f-display);font-size:clamp(1.05rem,4.8vw,1.3rem);line-height:1.55;text-wrap:balance}
+.bio{margin:0;display:grid;gap:12px}
+.bio p{margin:0;line-height:1.75}
+.sec-title{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:1.1rem}
+.qa{margin:0;display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.qa div{padding:14px 2px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.qa dt{font-weight:700;display:flex;gap:8px}
+.qa dt::before{content:"Q";font-family:var(--f-display);color:var(--accent)}
+.qa dd{margin:0;padding-left:1.35em;font-size:.92rem;color:var(--muted)}
+.qa dd strong{color:var(--ink)}
+.made{font-size:.86rem;color:var(--muted);text-align:center;margin:0}
+.made b{font-family:var(--f-display);font-weight:400;font-size:1.3rem;color:var(--ink);margin:0 2px;font-variant-numeric:tabular-nums}
+
+.foot{max-width:960px;margin:0 auto;padding-inline:16px;padding-block:18px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:5px;text-decoration-color:var(--line)}
+
+@media (prefers-reduced-motion: reduce){.card,.btn{transition:none}}
+
+/* ===== 犬の世界観（2026-11-12〜）：白地に寝そべる犬を大きく。書体は Zen Kaku の細字、字間を広く、枠のない下線のボタン ===== */
+:root{--f-display:var(--f-body)}
+.brand{font-weight:500;font-size:clamp(.78rem,3.6vw,.95rem);letter-spacing:.14em}
+.nav a{font-weight:500;letter-spacing:.1em}
+.bar{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 下へスクロールするとヘッダーを隠し、上へ少し戻すと出す（2026-11-15、作者の「スクロールしても上の部分が付いてくるのが邪魔」から） */
+.bar{transition:transform .28s ease}
+.bar.hide{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)))}
+@media (prefers-reduced-motion: reduce){.bar{transition:none}}
+main{padding-top:0}
+#vGames{gap:18px}
+.hero{position:relative;margin:0 -16px;overflow:hidden;padding:clamp(26px,9vw,64px) 0 0}
+.dogwrap{position:relative;width:142%;margin-left:-1%}
+.hero .dog{display:block;width:100%;max-width:none;height:auto;mix-blend-mode:multiply;transform-origin:50% 92%;animation:breathe 4.2s ease-in-out infinite;-webkit-user-select:none;user-select:none;pointer-events:none;-webkit-touch-callout:none}
+@media (min-width:640px){.hero{margin:0}.dogwrap{width:100%;margin:0 auto}}
+/* ドットで描く犬（/dog.js）が動いているあいだ、読みこむまでの少しのあいだは、画像のほうを隠す */
+html.dogwait .hero .dog,.dogwrap.dots .dog{visibility:hidden;animation:none}
+.dogwrap.dots{margin-bottom:14px}
+/* お腹をなでる（説明は出さない隠し要素） */
+.belly{position:absolute;left:36%;top:25%;width:35%;height:46%;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.dogwrap.rub{animation:tickle .16s linear infinite}
+.dogwrap.kick{animation:kick .32s ease-out}
+.dogwrap.sleepy .dog{animation-duration:7.5s}
+@keyframes tickle{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1px,0) rotate(-.35deg)}75%{transform:translate(1px,-1px) rotate(.3deg)}}
+@keyframes kick{0%{transform:none}30%{transform:skewX(-1.6deg) translateY(-3px)}60%{transform:skewX(.8deg)}100%{transform:none}}
+.voice{position:absolute;left:15%;top:-16px;margin:0;font-size:clamp(.72rem,3.2vw,.9rem);font-weight:300;letter-spacing:.3em;color:var(--muted);pointer-events:none;opacity:0;white-space:nowrap}
+.voice.on{animation:voice 2.2s ease-out forwards}
+@keyframes voice{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}45%{transform:scale(1.004,1.018)}}
+.motto{font-family:var(--f-body);font-weight:300;font-size:clamp(.95rem,4.2vw,1.15rem);letter-spacing:.42em;text-indent:.42em;margin:6px 0 0}
+.hero-sub{margin:10px 0 0;text-align:center;font-size:.7rem;letter-spacing:.3em;text-indent:.3em;color:var(--muted)}
+.listhead{border-top:1px solid var(--line);padding-top:8px;margin-top:14px}
+.sort{gap:2px}
+.sort button{border:0;border-radius:0;padding:0 10px;font-weight:500;letter-spacing:.08em;background:transparent!important;color:var(--muted)}
+.sort button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--accent);text-underline-offset:7px}
+.sort button:first-child{padding-left:0}
+.count{letter-spacing:.08em}
+.grid{gap:22px 12px}
+@media (min-width:640px){.grid{gap:32px 18px}}
+.card{border:0;background:transparent;border-radius:0;overflow:visible}
+.thumb{border:0;border-radius:4px}
+.card-body{padding:9px 1px 0}
+.card-title{font-weight:500;font-size:.88rem;letter-spacing:.02em}
+.card.soon{border:0}
+.card.soon .thumb{border:1px dashed var(--line);border-radius:4px}
+.detail h1,.prof-name h1,.sec-title{font-weight:500;letter-spacing:.06em}
+.quote p{font-weight:500}
+.made b{font-weight:300;font-size:1.6rem}
+.btn{font-weight:500;letter-spacing:.14em;font-size:.98rem}
+.btn-play{border:0}
+.btn-sub{border:1px solid var(--line)}
+.qa{border-top:1px solid var(--line)}
+.qa dt::before{font-weight:500}
+.prof-dog{margin:14px -16px 0;overflow:hidden;height:min(78vw,420px)}
+.prof-dog img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:multiply}
+@media (min-width:640px){.prof-dog{margin:0;height:420px}.prof-dog img{object-fit:contain}}
+.prof-head{grid-template-columns:minmax(0,1fr);text-align:left}
+.prof-head .avatar{display:none}
+.follow{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion: reduce){.hero .dog{animation:none}.dogwrap.rub,.dogwrap.kick{animation:none}}
+
+/* ===== 「大市こんにゃく」の看板（2026-11-14 試作）：新作を1つ大きく → 作品（種類のラベルと絞り込み）→ 大市こんにゃくについて ===== */
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:22px;scroll-margin-top:72px}
+.sechead h2{margin:0;font-weight:400;font-size:.8rem;letter-spacing:.32em;color:var(--ink)}
+.sechead .count,.sechead .date{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.feat{display:grid;gap:12px}
+.feat .sechead{margin-top:18px}
+.feat-img{display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--thumb)}
+.feat-img svg{display:block;width:100%;height:100%}
+.feat-body{display:grid;gap:6px}
+.feat-title{margin:0;font-weight:500;font-size:clamp(1.25rem,5.6vw,1.6rem);letter-spacing:.08em;line-height:1.45}
+.feat-title a{text-decoration:none}
+.feat-desc{margin:0;font-size:.86rem;color:var(--muted);line-height:1.8}
+.feat-meta{font-size:.72rem;color:var(--muted);letter-spacing:.08em;display:flex;gap:10px;flex-wrap:wrap}
+.feat-go{display:flex;gap:18px;margin-top:2px}
+.feat-go a{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;letter-spacing:.14em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--line)}
+.feat-go a.play{text-decoration-color:var(--accent)}
+@media (min-width:640px){.feat-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}}
+.types{display:flex;gap:2px;flex-wrap:wrap;margin-top:-6px}
+.types button{appearance:none;-webkit-appearance:none;margin:0;font:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--muted);font-size:.82rem;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.types button:first-child{padding-left:0}
+.types button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--accent);text-underline-offset:7px}
+.listhead{border-top:0;padding-top:0;margin-top:-10px}
+.types:not([hidden]) + .listhead{margin-top:-18px}
+.card-type{font-size:.68rem;letter-spacing:.12em;color:var(--accent)}
+.me{display:grid;gap:4px}
+.nums{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nums div{display:grid;gap:0}
+.nums dt{font-size:.72rem;letter-spacing:.16em;color:var(--muted)}
+.nums dd{margin:0;font-size:.82rem;color:var(--muted)}
+.nums b{font-weight:300;font-size:1.7rem;letter-spacing:.02em;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums}
+.me-links{display:flex;gap:18px;flex-wrap:wrap}
+.me-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;letter-spacing:.1em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:var(--line)}
+.en p{margin:0;font-size:.88rem;line-height:1.75;color:var(--muted)}
+.notice{padding:0;background:transparent;border:0;border-radius:0;font-size:.8rem;color:var(--muted);gap:12px;line-height:1.7}
+.notice b{min-height:0;padding:0;background:transparent;color:var(--accent);font-weight:500;letter-spacing:.12em;font-size:.76rem;line-height:1.7}
+/* ヘッダーに「お問い合わせ」を足した（2026-11-24）。狭い画面では字間と余白を詰めて、サイト名とリンク3つを1行に収める */
+@media (max-width:400px){.bar-in{gap:4px;padding-inline:12px}.brand{letter-spacing:.04em;font-size:.74rem}.nav a{padding:0 5px;letter-spacing:.02em;font-size:.76rem}}
+
+/* ===== 言語の切りかえ（2026-11-25〜、public/i18n/site.js）===== */
+.bar-r{display:flex;align-items:center;flex-shrink:0;min-width:0}
+.lang{appearance:none;-webkit-appearance:none;margin:0 0 0 2px;font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;padding:0 4px;border:0;background:transparent;color:var(--ink);font-size:.72rem;font-weight:500;letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang span{display:inline-block;padding:2px 5px 1px;border:1px solid var(--line);border-radius:3px;line-height:1.4}
+/* 押すと選べることが分かるように、右に小さな下向きの印（線で描く。2026-11-25、作者の希望） */
+.lang span::after{content:"";display:inline-block;width:4px;height:4px;margin:0 1px 2px 5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);vertical-align:middle;opacity:.75}
+.lang[aria-expanded="true"] span::after{transform:translateY(2px) rotate(-135deg)}
+.lang[aria-expanded="true"] span{border-color:var(--ink)}
+.langmenu{position:absolute;right:max(10px,calc((100% - 960px)/2 + 10px));top:calc(100% + 2px);z-index:6;display:grid;min-width:168px;padding:6px 0;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(58,51,47,.12)}
+.langmenu button{appearance:none;-webkit-appearance:none;margin:0;font:inherit;display:flex;align-items:center;min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--muted);font-size:.9rem;letter-spacing:.06em;text-align:left;cursor:pointer}
+.langmenu button[aria-checked="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--accent);text-underline-offset:7px}
+.langmenu button:lang(ko){font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.langmenu button:lang(zh-Hant){font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.card-lang{font-size:.68rem;letter-spacing:.06em;color:var(--accent)}
+.langnote{margin:-8px 0 0;font-size:.78rem;line-height:1.7;color:var(--muted)}
+.gamelang{margin:0;font-size:.82rem;color:var(--accent)}
+.card-title{overflow-wrap:anywhere}
+/* 日本語でないとき：本文の字（韓国語・繁體中文は Zen Kaku に字がないので、その言語の字から先に） */
+html.l-ko{--f-body:"Zen Kaku Gothic New","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+html.l-zh{--f-body:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html.xl .motto{letter-spacing:.2em;text-indent:.2em}
+html.xl .sechead h2{letter-spacing:.2em}
+html.xl .en{display:none}
+@media (max-width:400px){.lang{min-width:32px;padding:0 2px;margin-left:0}.lang span{padding:2px 4px 1px}}
+/* 幅340px以下（日本語の「プロフィール」「お問い合わせ」が長い）は、ナビの余白をさらに詰めてサイト名と重ならないように */
+@media (max-width:340px){.bar-in{padding-inline:8px;gap:2px}.brand{letter-spacing:0}.nav a{padding:0 2px;letter-spacing:0}.lang{min-width:28px;padding:0}.lang span{padding:2px 3px 1px;letter-spacing:0}.lang span::after{margin-left:3px}}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">大市こんにゃく</a>
+    <div class="bar-r">
+      <nav class="nav" aria-label="サイト内">
+        <a href="#works" data-nav="games">作品</a>
+        <a href="#about" data-nav="about">プロフィール</a>
+        <a href="/press/">お問い合わせ</a>
+      </nav>
+      <button class="lang" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / 言語"><span>JA</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="vGames" aria-label="ホーム">
+    <div class="hero">
+      <div class="dogwrap" id="dogwrap">
+        <img class="dog" src="/dog-lying.webp?v=2" width="1149" height="414" alt="あおむけで寝そべる白い犬" decoding="async" fetchpriority="high" draggable="false">
+        <script>/* /dog.js が動き出すまで画像を隠す（3秒で必ず見せる） */(function(h){if(window.IntersectionObserver){h.add('dogwait');setTimeout(function(){h.remove('dogwait')},3000)}})(document.documentElement.classList)</script>
+        <div class="belly" id="belly" aria-hidden="true"></div>
+        <p class="voice" id="voice" aria-hidden="true"></p>
+      </div>
+      <p class="motto">ゆっくりしていってね</p>
+    </div>
+
+    <p class="nt-home" hidden><span></span><br><button type="button" data-nt="home" hidden></button></p>
+
+    <section class="feat" id="feat" aria-label="新作" hidden></section>
+    <div class="oc-ad" id="adFeat" data-game="home" hidden></div>
+
+    <div class="sechead" id="works">
+      <h2>作品</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="types" id="types" role="group" aria-label="種類" hidden></div>
+    <p class="langnote" id="langNote" hidden></p>
+    <div class="listhead">
+      <div class="sort" id="sort" role="group" aria-label="並び替え">
+        <button type="button" data-sort="new" aria-pressed="true">新しい順</button>
+        <button type="button" data-sort="all" aria-pressed="false" hidden>人気順</button>
+        <button type="button" data-sort="week" aria-pressed="false" hidden>今週の人気</button>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <div class="oc-ad" id="adBottom" data-game="home" hidden></div>
+    <p class="notice"><b>配信OK</b><span>ゲーム実況・配信・動画投稿・スクショの共有は、連絡なしでご自由にどうぞ。</span></p>
+
+    <section class="me" aria-label="大市こんにゃくについて">
+      <div class="sechead"><h2>大市こんにゃく</h2></div>
+      <dl class="nums">
+        <div><dt>作った作品</dt><dd><b id="nWorks">0</b>本</dd></div>
+        <div id="nPlaysBox" hidden><dt>遊ばれた回数</dt><dd><b id="nPlays">0</b>回</dd></div>
+      </dl>
+      <div class="me-links">
+        <a href="#about">プロフィール</a>
+        <a href="/press/">お仕事のご依頼・取材</a>
+        <a id="follow2" href="https://x.com/oichi_konnyaku" target="_blank" rel="noopener">X @oichi_konnyaku</a>
+      </div>
+    </section>
+  </section>
+
+  <section class="view" id="vGame" hidden aria-label="ゲームの紹介">
+    <a class="back" href="#works">作品一覧へ</a>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section class="view" id="vAbout" hidden aria-label="プロフィール">
+    <div class="prof">
+      <figure class="prof-dog"><img src="/dog-sit.webp" width="900" height="1327" alt="こちらを見る白い犬" decoding="async"></figure>
+      <div class="prof-head">
+        <div class="avatar" id="avatar"></div>
+        <div class="prof-name">
+          <h1>大市こんにゃく</h1>
+                    <a class="follow" id="follow" href="https://x.com/oichi_konnyaku" target="_blank" rel="noopener">X @oichi_konnyaku</a>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        <small>ひとこと</small>
+        <p>Twitterフォローしてね</p>
+      </blockquote>
+
+      <div class="bio"><p>ブラウザゲーム作り始めました。</p><p>元・事業会社のWebディレクター／PM。</p><p>2002年生まれ。</p><p>血液型B型。</p><p>両利き(手も足も)。</p><p>アイドル、読書、アニメ、邦ロ、ボカロなどが好きです。</p><p>ご相談等はXのDM、またはメール（<a href="/cdn-cgi/l/email-protection#6a0905041e0b091e2a050309020301050404130b011f44090507"><span class="__cf_email__" data-cfemail="7f1c10110b1e1c0b3f10161c171614101111061e140a511c1012">[email&#160;protected]</span></a>）まで。どちらでも大丈夫です。</p></div>
+
+      <div class="me-links"><a href="/press/">お仕事のご依頼・取材</a></div>
+
+      <p class="made">これまでに作った作品<b id="madeCount">0</b>本</p>
+
+      <div>
+        <h2 class="sec-title">よくある質問</h2>
+        <dl class="qa">
+          <div><dt>遊ぶのにお金はかかりますか？</dt><dd>かかりません。<strong>全部無料</strong>で、登録もインストールもいりません。スマホでリンクを開けばそのまま遊べます。</dd></div>
+          <div><dt>実況や配信に使ってもいいですか？</dt><dd><strong>連絡なしでご自由にどうぞ。</strong>ゲーム実況、生配信、動画投稿、スクショの共有、どれも大歓迎です。収益化している配信や動画でもかまいません。概要欄などでゲーム名を紹介してもらえるとうれしいです。</dd></div>
+          <div><dt>ゲームを自分のサイトに載せてもいいですか？</dt><dd><strong>コピー・転載・埋めこみはお断りしています。</strong>作りかえて公開することもご遠慮ください。紹介記事やリンクは大歓迎です。<br><a href="/rules/" style="display:inline-flex;align-items:center;min-height:44px">作品の利用について</a></dd></div>
+          <div><dt>アクセス解析は使っていますか？</dt><dd>サイトの改善のため、Googleアナリティクスを使っています。Cookieを使って、ページの閲覧やゲームの遊ばれ方を匿名で集計しています。個人を特定する情報は集めていません。</dd></div>
+          <div><dt>新作はいつ出ますか？</dt><dd>できたときに X でお知らせします。気長に待ってもらえたらうれしいです。</dd></div>
+        </dl>
+      </div>
+
+      <div class="en" lang="en">
+        <h2 class="sec-title">English</h2>
+        <p>Oichi Konnyaku is a creator in Japan who makes small things you can play in your phone's browser. Everything is free, with no sign-up. Most works are in Japanese. New works are announced on X <a href="https://x.com/oichi_konnyaku" target="_blank" rel="noopener">@oichi_konnyaku</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>ゲーム実況・配信・動画投稿はご自由にどうぞ</span>
+  <span>アクセス解析にGoogleアナリティクスを使用しています</span>
+  <span><a href="/rules/">作品の利用について</a></span>
+  <span><a href="/privacy/">プライバシーポリシー</a></span>
+  <span data-oc-us hidden lang="en"><a href="/privacy/#us" data-oc-dns>Do Not Sell or Share My Personal Information</a></span>
+  <span>© 大市こんにゃく</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(() => {
+  /* ===== 作品データ：新作はここに1件足すだけで一覧・詳細・本数に反映 ===== */
+  const GAMES = [
+    {
+      id: 'remaster2',
+      title: '部長と峠5',
+      date: '2026.12.19',
+      desc: '部長がサンタクロースを乗せて、椅子1つで雪の峠を下ります。部長と峠の第5弾。「部長と峠2k2（ニケツ）」をリアルな見た目で作り直したもので、座り方は5つ（同じ向き・向かい合わせ・肩車・サボテン・飛行機）。振りまわすと、サンタが落ちます。新卒が座って、部長を乗せることもできます。ゴールするとタイムが世界ランキングに自動で載り、ほかの人の走りを見たり、いっしょに走ったりできます。',
+      howto: '指を置いたまま左右にずらすと曲がります。下にずらすと足でブレーキ。座り方はタイトルでえらべます。「練習」では好きな場所から走れます。右上の「セリフ」でふきだしのあり・なし、「音」で BGM・効果音の大きさを変えられます。乗る2人は「設定」で変えられます。',
+      tags: ['ハンドル', '世界ランキング', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/remaster2/',
+      art: 'remaster2'
+    },
+    {
+      id: 'odori2',
+      title: '面接中ですが、踊ります2',
+      date: '2026.12.12',
+      desc: '「面接中ですが、踊ります」を、リアルな人で作り直しました。100社目くらいの面接。上着は、忘れた。「では、志望動機をお聞かせください」。理性の糸を指で引っぱって切ったら、あとは30秒、面接室で自由に踊るだけです。バク転、逆立ち、机の上で自己PR。部長・課長・人事の3人はだんだん崩れていき、最後は手拍子をくれるかもしれません。最後に「面接評価シート」と判定が出ます。',
+      howto: '就活生の手・足・頭・腰を、指でつかんで動かします。2本の指で2か所いっぺんに動かせます。勢いよく放すと飛んだり回ったりします。はじめの心の声は、タップで先へ進めます。机の上の水や書類、すみの観葉植物は、ぶつかると飛んでいきます。',
+      tags: ['ドラッグ', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/odori2/',
+      art: 'odori2'
+    },
+    {
+      id: 'remaster',
+      title: '部長と峠4',
+      date: '2026.12.06',
+      desc: '部長と峠の第4弾。新卒のあなたは、ロープでつないだ部長といっしょに、デスクチェアで峠を下ります。会議は9時から。初代のコースをリアルな見た目で作り直したものと、新コース「冬の峠」（雪山ジャンプ、島で2回跳ぶ近道、林道と湖畔の分かれ道、退職坂）。タイムは世界ランキングに登録でき、ほかの人の走りを見たり、いっしょに走ったりできます。',
+      howto: '指を置いたまま左右にずらすと曲がります。下にずらすと足でブレーキ。タイトルでコース（初代・新コース）をえらび、「練習」では好きな場所から走れます。右上の「音」で BGM・効果音の大きさを変えられます。',
+      tags: ['ハンドル', '世界ランキング', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/remaster/',
+      art: 'remaster'
+    },
+    {
+      id: 'hanakakusen',
+      title: '鼻の角栓除去',
+      date: '2026.12.03',
+      desc: '部長・新卒・先輩・専務の鼻の角栓を、コメドプッシャーで押し出すゲームです。眉間・あごまわりの角栓や白ニキビもあり、針や消毒も使えます。部長には粉瘤もあり、袋ごと取って、縫って、ガーゼを当てるまでできます。白くてにゅるっと出る角栓や、毛まじりの角栓もあります。蒸しタオルであたためると、角栓がやわらかくなって出やすくなります。押し出した角栓は、ウェットティッシュでふきとります。見た目の強さは、控えめ〜リアルで選べます。仕上げると、まえ・あとの写真と、とれた角栓の本数を画像でシェアできます。',
+      howto: '「はじめる」のあと、顔を見ながらお客さま・角栓の量・白ニキビをえらび、蒸しタオルをのせ、少しあたためてから「タオルをとる」。毛穴に1本指を当てて、そのまま待つと押しこんで、角栓が出てきます。右上の「持ちかえる」でウェットティッシュにすると、指でなぞってふきとれます。2本指でなぞると画面が動きます（つまむと寄り引き）。終わったら「仕上げる」を2回押します。',
+      tags: ['押し出す', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/hanakakusen/',
+      art: 'hanakakusen'
+    },
+    {
+      id: 'facemake',
+      title: 'メイクシミュレーター',
+      date: '2026.12.01',
+      desc: 'お客さまの顔ぜんぶにメイクをするゲームです。ファンデ、コンシーラー、チーク、シェーディング、ハイライト、リップ、アイシャドウ、アイライナー、まつげ、眉、ピアスまで。お客さまの顔の形・目の形・肌も、つまみで細かく変えられます。仕上げるとお客さまが鏡を見ます。ビフォーアフターの写真でシェアでき、みんなのメイクに出すこともできます。',
+      howto: 'はじめにお客さま（先輩・新卒・部長）をえらび、顔の形・目の形・肌などを整えます。上のタブでベース・アイ・チーク・リップなどをえらび、「型」はワンタップで、「手動」は道具と色をえらんで1本指でなぞって塗ります。2本指でなぞると画面が動きます（つまむと寄り引き）。丸い矢印で1つ戻す・進む。終わったら「仕上げる」。',
+      tags: ['メイク', '顔ぜんぶ', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/facemake/',
+      art: 'facemake'
+    },
+    {
+      id: 'eyemake',
+      title: 'アイメイクシミュレーター',
+      date: '2026.11.24',
+      desc: '先輩にアイメイクをするゲームです。アイシャドウは、ブラシ・色・ラメ・濃さを自由に組み合わせて、指でぼかすこともできます。アイライナー、ビューラー、マスカラ、束感、つけまつげまで。仕上げるとお客さまが目を開けて鏡を見ます。ビフォーアフターの写真でシェアできます。',
+      howto: 'はじめにお客さまの黒目と眉をえらびます。下の帯で道具をえらび、1本指でなぞって塗ります。粉の道具はパレットにふれて色をとり、ポンポンで量を調整します。右上の「閉じて／下を見て／開けて」で、お客さまにお願いできます。右下の「まつげ」で、ビューラー・マスカラ・束感・つけまに切りかわります。2本指でなぞると画面が動きます（つまむと寄り引き）。',
+      tags: ['メイク', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/eyemake/',
+      art: 'eyemake'
+    },
+    {
+      id: 'matsuge',
+      title: 'まつげサロンシミュレーター',
+      date: '2026.11.21',
+      desc: 'まつげサロンの施術者になって、まつエクとまつげパーマをするゲームです。まつげは一本ずつ生えていて、エクステも一本ずつつけます。束感を作って、仕上げるとお客さまが目を開けて鏡を見ます。ビフォーアフターの写真でシェアできます。まつエクも、まつパも、下まつげにできます。',
+      howto: 'はじめにメニュー（まつエク／まつげパーマ）とお客さまを選びます。1本指で道具を使い、2本指でなぞると画面が動きます（つまむと寄り引き）。まつエクは、まつげを選んでエクステを根元に置きます。右上の「下まつげ」に切りかえると、下まつげにもつけられます（まつパは、下まつげも巻けます）。まつげパーマは、ロッドにまつげを巻き上げて薬剤を塗ります。最後に束感で毛先をまとめます。',
+      tags: ['まつげ', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/matsuge/',
+      art: 'matsuge'
+    },
+    {
+      id: 'racing',
+      title: 'わんにゃん三輪車グランプリ',
+      date: '2026.11.21',
+      desc: '白いトイプードルが、小さな三輪車で公園のミニ道路を3周するレースです。ライバルは犬2匹と猫1匹。ペダルをこぐ足、カーブで浮く片輪、転んで起き上がるところまで、三輪車の動きをていねいに作りました。乗る子は4匹から選べます。',
+      howto: '押しているあいだペダルをこぎ、押したまま左右にずらすと曲がります。はなすと足をついて止まります。速いままカーブに入ると片輪が浮いて倒れます。横から思いきりぶつかると、相手を倒せます。「視点」で、うしろから・まえからを切りかえられます。パソコンでは矢印キーかWASDで遊べます。',
+      tags: ['レース', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/racing/',
+      art: 'racing'
+    },
+    {
+      id: 'mayuge',
+      title: '眉毛サロンシミュレーター',
+      date: '2026.11.20',
+      desc: '眉毛サロンの施術者になって、お客さまの眉を整えるゲームです。眉の毛は一本ずつ生えていて、一本ずつ抜けます。毛抜き・ワックス・コーム・ハサミが使えます。仕上げると、お客さまが目を開けて鏡を見ます。ビフォーアフターの写真でシェアできます。',
+      howto: '1本指で道具を使い、2本指でなぞると画面が動きます（つまむと寄り引き）。毛抜きは毛をつまんで引く、ワックスは塗ってからストリップを貼って剥がす、コームでとかしてハサミで切ります。施術中に左下の「目を開けてもらう」で、目を開けた顔を確かめられます。',
+      tags: ['眉毛', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/mayuge/',
+      art: 'mayuge'
+    },
+    {
+      id: 'wanwan',
+      title: 'わんわんおそうじロボ',
+      date: '2026.11.19',
+      desc: 'おそうじロボの上で、白いトイプードルが後ろ足で立っちしています。飼い主のスマホで撮りながら、倒れないように支えるゲームです。10秒をこえると、おそうじロボがその場で回りだします。何秒立っていられるかを競います。',
+      howto: '犬が傾いたら、傾いた方の画面（左か右）を押して踏ん張らせます。おそうじロボが回って犬が横やうしろを向いても、押すのは画面の左右のままです。パソコンでは左右キーでも遊べます。',
+      tags: ['立っち', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/wanwan/',
+      art: 'wanwan'
+    },
+    {
+      id: 'bowling',
+      title: '座布団おばちゃん雪上100万ボウリング',
+      date: '2026.11.18',
+      desc: '雪山のゲレンデを、座布団に乗ったおばあちゃんがすべり下ります。門をくぐるたびに人数がふえて、最後は100万本のボウリングのピンへ突っこみます。何本倒せるかのゲームです。',
+      howto: '画面にふれると、すべり出します。指を左右にずらして、人数がふえる門をくぐります。減る門はよけます。最後の急斜面（RUSH）でさらにふやして、ピンへ突っこみます。',
+      tags: ['すべる', '100万本', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/bowling/',
+      art: 'bowling'
+    },
+    {
+      id: 'kotoba',
+      title: 'この言葉、渡れる？',
+      date: '2026.11.16',
+      desc: '好きな言葉を入れると、それがそのままステージになるゲームです。ひらがな・カタカナ・漢字・記号・絵文字、55字まで。白い犬が赤鉛筆を字に引っかけて、最後の字まで渡ります。ほかの人が入れた「みんなの言葉」でも遊べます。',
+      howto: 'タイトルで好きな言葉を入れて、はじめます。画面のどこでも指でなぞると、鉛筆が回ります。鉛筆の先を字に引っかけて、体を右へ運びます。落ちたら1字目からやり直しです。',
+      tags: ['渡る', '好きな言葉', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/kotoba/',
+      art: 'kotoba'
+    },
+    {
+      id: 'moji',
+      title: 'あからんまで',
+      date: '2026.11.15',
+      desc: 'ひらがなの「あ」から「ん」までの46字を並べて、足場にしたゲームです。白い犬が赤鉛筆を字に引っかけて、次の字へ渡ります。後ろの行ほど字の間が広くなります。落ちたら、あ からやり直しです。',
+      howto: '画面のどこでも指でなぞると、鉛筆が回ります。鉛筆の先を字に引っかけて、体を右へ運びます。途中で閉じても、続きから遊べます。',
+      tags: ['渡る', '46字', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/moji/',
+      art: 'moji'
+    },
+    {
+      id: 'cmpx',
+      type: 'shindan',
+      title: 'CMPX（コンプレックス）診断',
+      date: '2026.11.14',
+      desc: '身長、学歴、資産、過去、交友関係……ソフトウェアのようにアップデートできたら？　24問の二択で、自分と大切な人、それぞれに何を求めているかを診断します。結果は256通りのバージョンのどれか。元のバージョンには戻せません。',
+      howto: '届いた通知に「アップデートする」か「今のバージョンを使い続ける」で答えます。前半の12問はあなた、後半の12問は大切な人について。選んでから「決定」を押すと進みます。1問40秒です。',
+      tags: ['二択24問', '256バージョン', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/cmpx/',
+      art: 'cmpx'
+    },
+    {
+      id: 'gum',
+      title: '頂上ガム',
+      date: '2026.11.12',
+      desc: '平成のスーパーやドンキの片隅にあった、あのガムの機械を作りました。100円を入れて、ハンドルで山を左右に振り、ガムを頂上まで運びます。てっぺんまで届けば大当り。100円はゲームの中だけで、お金はかかりません。',
+      howto: '画面のどこでも、指を左右にずらすと山が振れます。ガムが端までのぼりはじめたら、逆へ切り返して上の段へ。ハンドルは本物と同じように重めです。右上のボタンで、見る高さを変えられます。',
+      tags: ['懐かしい', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/gum/',
+      art: 'gum'
+    },
+    {
+      id: 'yuki',
+      title: '本気の雪だるま作り',
+      date: '2026.11.10',
+      desc: '雪国の庭に、雪が積もりました。雪玉を転がして育て、積んで、本気の雪だるまを作るゲームです。縁側の枝や炭、にんじん、バケツ、マフラーで飾ったり、指でけずって顔を彫ったり。できたら写真を撮れます。お題も時間制限もありません。',
+      howto: '画面の左側をなぞると歩き、右側をなぞると見回します。足もとの雪をさわると雪玉をにぎり、雪の上をさわると置きます。置いた雪玉に向かって歩くと転がり、転がすほど大きくなります。雪玉をさわると持ち上げ、持ったまま別の雪玉をさわるとのせます。縁側の物はさわると手に取れて、雪玉をさわるとつきます。',
+      tags: ['作る', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/yuki/',
+      art: 'yuki'
+    },
+    {
+      id: 'tenjo',
+      title: '天井のボール',
+      date: '2026.11.10',
+      desc: '体育館の天井に、ボールが挟まりました。体育館にあるものだけで取るゲームです。跳び箱、マット、パイプ椅子、長机、卓球台、ほうき、玉入れのカゴ。積んで登っても、何かを投げても、突いてもかまいません。取り方は決まっていません。',
+      howto: '画面の左側をなぞると歩き、右側をなぞると見回します。物にさわるとつかみ、置きたい場所をさわると置きます。持っている物を上にはらうと投げます。段差に向かって歩きつづけると、よじ登ります。床から投げても、ボールはびくともしません。',
+      tags: ['積む', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/tenjo/',
+      art: 'tenjo'
+    },
+    {
+      id: 'hanger',
+      title: 'ハンガー掛け',
+      date: '2026.11.09',
+      desc: 'なにもない部屋で、ハンガーを投げてハンガーラックに掛けるゲームです。掛かるたびに一歩さがって、だんだん遠くなります。同じ距離で3回落としたら終わり。何m先まで掛けられるか。掛かった瞬間は、横からのリプレイで見られます。',
+      howto: '指をおいて、上にはらって投げます。はらう速さが投げる強さです。まっすぐ、最後まで振り抜くと掛かりやすく、はらう線が曲がったり、途中でゆるめたりすると回転がかかります。',
+      tags: ['投げる', 'リアル', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/hanger/',
+      art: 'hanger'
+    },
+    {
+      id: 'seibi',
+      title: '校庭に絵を描く',
+      date: '2026.11.09',
+      desc: 'トンボで校庭に絵を描くゲームです。描いているあいだは、子どもの少しうしろからしか見えません。最後に上から見て、お題の絵とどれくらい合っているか（一致度）がわかります。時間無制限の「自由に描く」では、ブラシやラインカーも使えます。',
+      howto: '押しているあいだ歩き、指を左右にずらすと曲がり、上にずらすと走ります。右下のボタンでトンボを上げると、描かずに動けます（左右でその場で向きを変える、下にずらすとうしろへ）。お題で上から見られるのは3回までです。',
+      tags: ['絵を描く', '一致度', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/seibi/',
+      art: 'seibi'
+    },
+    {
+      id: 'hammer',
+      title: '肉まん人間ハンマー投げ',
+      date: '2026.11.07',
+      desc: '白くて果てのない空間で、肉まん人間の手を持ってぐるぐる回し、どこまで遠くに飛ばせるかを競うゲームです。速く回すほど足が浮き、体が横にのびていきます。白い線のあいだに落とせば記録、外れるとファウル。白い線のど真ん中に投げると、気持ちいいことが起きます。遠くに飛ばすと、もっとマッチョな投げる人が来て、最後は何億mも飛びます。',
+      howto: '肉まん人間が手前に来たときに、下にスワイプすると加速します。タイミングが合うほど速くなります。好きなところで上にスワイプすると、はなして投げます。左に来たあたりで投げると、光のほうへまっすぐ飛びます。',
+      tags: ['投げる', 'ど真ん中', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/hammer/',
+      art: 'hammer'
+    },
+    {
+      id: 'nikuman',
+      title: '肉まん人間',
+      date: '2026.11.06',
+      desc: '白くて果てのない空間で、肉まん人間たちの糸をよじ登り、とにかく上を目指すゲームです。糸は、手と足をつないでぶら下がった肉まん人間でできています。下からは別の肉まん人間が登ってきて、足をつかみ「たすけて」と言います。100mごとに階が変わり、糸、人間階段、人間タワー、胴上げと、登りかたも変わります。最後に、あなたの登りかたがわかります。',
+      howto: '一階は、上にはらって糸を登ります。下にはらうと足の人を振り落とし、タップで引き上げたり、目の前の頭をかじって握力を戻したりできます。二階からは、押して駆けのぼる、指を左右にずらして塔を支える、「しょい」でタップして投げてもらうなど、階ごとに操作が変わります。',
+      tags: ['登る', '診断つき', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/nikuman/',
+      art: 'nikuman'
+    },
+    {
+      id: 'kao',
+      title: 'みんな同じ顔',
+      date: '2026.11.05',
+      desc: '世界中の人の顔を、みんなでぜんぶ同じ顔にするゲームです。街を歩いて、すれちがう人に顔を貼っていきます。連射で一気に、スコープで遠くの人まで、顔ばくだんでまとめて。高いところに上れば、上から見下ろして撃てます。遊んだ人みんなの人数を合わせて数えていて、残りは約83億人。商店街、満員電車、夏祭り、水族館など13の街があります。最後は、自分の顔も。',
+      howto: '画面をなぞると見回し、そのまま上にずらすと歩きます。人をタップすると顔を貼れます。「撃つ」は長押しで連射、押したままずらすと向きを変えながら撃てます。飽きたら右上の「自分に貼って終わる」で、集合写真が撮れます。',
+      tags: ['みんなで遊ぶ', '時間制限なし', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/kao/',
+      art: 'kao'
+    },
+    {
+      id: 'kumiame',
+      title: '組み飴シミュレーター',
+      date: '2026.11.03',
+      desc: '好きな絵が入った飴を作れるゲームです。飴を煮て、引いて白くし、飴の棒を並べて絵を組み、肌の飴で巻いて、転がして細く伸ばし、切る。組み飴職人の仕事をひととおり再現しました。どの工程の出来も、最後の切り口の絵に出ます。うまくできたかは、切るまでわかりません。色は自分でつくれて、目などの細かいところは部品にして組めます。',
+      howto: 'つまみを回して火加減を決め、145℃くらいで火を消します。飴は下へ引っぱって白くし、指でなぞって飴の棒を並べます。巻くときは指で円をえがき、伸ばすときは指を上下に。最後は上から下へはらって10個切ります。',
+      tags: ['飴づくり', '絵を描く', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/kumiame/',
+      art: 'kumiame'
+    },
+    {
+      id: 'board',
+      title: '部長と峠3k8',
+      date: '2026.10.30',
+      desc: '部長と峠、3作目。部長が、板になりました。うつぶせの部長の背中に立って、スケボーで峠を下ります。スタートからゴールまでずっとハーフパイプ。壁をのぼって真上に跳んだり、レールやパイプのふちでグラインドしたり、高い足場から特大ドロップしたり。空中ではらうと部長がくるっと回ります。点はタイム点と技の加点を足した総合点で、全国ランキングに登録できます。ランキングの人の走りを見たり、ゴーストといっしょに走ったりもできます。',
+      howto: '指を置いたまま左右にずらすと曲がります。下にずらすと足でブレーキ。上にはらうとオーリー、空中で左右・下・上にはらうと技が出ます。最初の1回は練習から始まります。',
+      tags: ['スケボー', '1プレイ1分', '全国ランキング'],
+      url: 'https://oichikonnyaku.com/board/',
+      art: 'board'
+    },
+    {
+      id: 'abc',
+      title: 'ABCスープ配膳シミュレーター',
+      date: '2026.10.28',
+      desc: '給食当番は、あなたひとり。列の子に「なんか文字入れてよ」と頼まれて、ABCスープをおたまですくい、お椀の中で文字を並べて渡します。入れる言葉は自分で決めます。英字のほか、ひらがな・漢字・数字・記号、絵文字もパスタの型抜きになって入ります。文字は沈んだり、くっついたり、くるっと回ったり。時間制限はなく、1杯の一本勝負です。',
+      howto: '食缶で指を止めるとおたまが沈み、はなすとすくいます。お椀の上で指を止めると注ぎます。お椀の中の文字は、おたまのふちで押して並べます。左下のボタンで、はしに持ちかえられます。',
+      tags: ['すくう', '時間制限なし', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/abc/',
+      art: 'abc'
+    },
+    {
+      id: 'futari',
+      title: '部長と峠2k2',
+      date: '2026.10.23',
+      desc: '部長と峠の、1年後。椅子は1つだけ。部長をあなたの上に乗せて、デスクチェアで峠を下ります。乗り方は、同じ向き、向かい合わせ、肩車、サボテン、飛行機の5つ。曲がるたびに部長は揺れて、振り落とされると椅子の脚にしがみついて引きずられます。開通前の新道の橋、急降下ヘアピン3連、最後の直線には黄色い車。タイムは1000分の1秒まで、全国ランキングに登録できます。ランキングの人の走りを見たり、ゴーストといっしょに走ったりもできます。',
+      howto: '指を置いたまま左右にずらすと曲がります。下にずらすと足でブレーキ。速く下るコツは、自分で見つけてください。',
+      tags: ['ハンドル', '1プレイ1分', '全国ランキング'],
+      url: 'https://oichikonnyaku.com/futari/',
+      art: 'futari'
+    },
+    {
+      id: 'touge',
+      title: '部長と峠',
+      date: '2026.10.19',
+      desc: '新卒のあなたは、ロープでつないだ部長といっしょに、デスクチェアで峠を下ります。麓の会議は9時から。ヘアピン、対向車の軽トラ、下り40%の「退職坂」。部長はガードレールにぶつかると吹っ飛び、ロープで引きずられ、ときどき前に回りこんできます。最高時速150km。タイムは全国ランキングに登録できて、自己ベストの走りはゴーストになって一緒に走ります。',
+      howto: '指を置いたまま左右にずらすと曲がります。下にずらすと足でブレーキ。何回か下ると、近道が見つかるかもしれません。',
+      tags: ['ハンドル', '1プレイ1分', '全国ランキング'],
+      url: 'https://oichikonnyaku.com/touge/',
+      art: 'touge'
+    },
+    {
+      id: 'rental',
+      title: '閉店後のレンタルビデオ店で運命の1本に出会った件',
+      date: '2026.10.18',
+      desc: '閉店後のレンタルビデオ店で、店員のあなたが今夜観る1本を選ぶゲームです。電気を消した店内を歩いて棚の前に立ち、真っ暗で題名の見えない背表紙をなでて、指を止めたところの1本を抜きます。棚に並ぶのは、邦画も洋画も、ドラマもアニメも4万本以上（どれも日本で観られる作品）。最後は「貸出票」が出ます。観たら、次に開いたときに返却のハンコを押せます。',
+      howto: '画面を指でなぞると店内を歩けます。棚の前に立ったら「棚を見る」。背表紙を指でなでて、はなしたところの1本を抜きます。ピンと来なかったら棚に戻してもう一度。',
+      tags: ['なでる', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/rental/',
+      art: 'rental'
+    },
+    {
+      id: 'sekai',
+      title: '全世界12万駅 靴とばし',
+      date: '2026.10.17',
+      desc: '「全国9000駅 靴とばし」の世界版です。とある公園のブランコをこいで靴を蹴とばすと、貨物船やクジラや偏西風に運ばれて、全世界126,652駅のどこかに落ちます。まず149の国・地域から同じ確率のくじで1つ、その中の駅も同じ確率のくじで決まります。最後は「片道乗車券」が出ます。',
+      howto: 'ブランコに合わせて指を左右に動かすとこげます。前にふれているときに上へはらうと、靴が飛びます。「ちょっと蹴る」はスタートから80kmまで、「思いきり蹴る」は世界のどこかに落ちます。',
+      tags: ['スワイプ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/sekai/',
+      art: 'sekai'
+    },
+    {
+      id: 'kutsu',
+      title: '全国9000駅 靴とばし',
+      date: '2026.10.16',
+      desc: 'とある公園のブランコをこいで、靴を蹴とばすだけのゲームです。靴は飛行機にぶつかったり、台風に巻きこまれたり、カラスにくわえられたりしながら、全国9,008駅のどこかに落ちます。どの駅に落ちるかは、全部の駅が同じ確率のくじ。最後は「片道乗車券」と、その駅の明日の天気が出ます。休日、迎えに行ってみませんか。',
+      howto: 'ブランコに合わせて指を左右に動かすとこげます。前にふれているときに上へはらうと、靴が飛びます。「ちょっと蹴る」はスタートから80kmまで、「思いきり蹴る」は全国のどこかに落ちます。',
+      tags: ['スワイプ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/kutsu/',
+      art: 'kutsu'
+    },
+    {
+      id: 'sekkyaku',
+      title: '接客中ですが、踊ります',
+      date: '2026.10.15',
+      desc: 'ランチのピーク、ファミレスのホールはひとり。呼び出しのピンポンは鳴りやまず、注文も配膳もレジも、ぜんぶ来た。エプロンのひもをほどいたら、あとは40秒、店内で自由に踊るだけです。料理を卓へ飛ばし、テーブルに乗り、配膳ロボットと揺れる。お客さんはだんだん崩れていき、最後は「お客様アンケート」と店長のハンコが出ます。5項目すべてSの「フルコース」は、かなりむずかしいです。',
+      howto: '店員の手・足・頭・腰を、指でつかんで動かします。2本の指で2か所いっぺんに動かせます。トレイを持つ右手を勢いよく放すと、料理が卓へ飛びます。失敗したら右上の「やり直す」ですぐ最初から遊べます。',
+      tags: ['ドラッグ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/sekkyaku/',
+      art: 'sekkyaku'
+    },
+    {
+      id: 'odori',
+      title: '面接中ですが、踊ります',
+      date: '2026.10.14',
+      desc: '50社目の面接。「では、志望動機をお聞かせください」。なんかもう、どうでもよくなってきた。理性の糸を指で引っぱって切ったら、あとは30秒、面接室で自由に踊るだけです。バク転、逆立ち、机の上で自己PR。面接官はだんだん崩れていき、最後は手拍子をくれるかもしれません。最後に「面接評価シート」と判定が出ます。',
+      howto: '就活生の手・足・頭・腰を、指でつかんで動かします。2本の指で2か所いっぺんに動かせます。勢いよく放すと飛んだり回ったりします。机の上の水や書類、すみの観葉植物は、ぶつかると飛んでいきます。',
+      tags: ['ドラッグ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/odori/',
+      art: 'odori'
+    },
+    {
+      id: 'owari',
+      title: '今日世界が終わるならどうしても推しに会いたい',
+      date: '2026.10.14',
+      desc: '今夜20時、巨大な隕石が地球に落ちる。推しは「最後の日も、いつも通りステージに立ちます」と言った。会場まで、あと1km。逃げまどう人、乗り捨てられた自転車、降ってくる隕石をよけながら、推しの缶バッジを集めて走ります。たまると全力ダッシュで、ゴールまでぜんぶぶっとばして駆けぬけます。間に合えば、推しがあなたの名前を呼んでくれます。',
+      howto: '押しているあいだ走り、押したまま指を左右にずらしてよけます。はなすとブレーキ。ぶつかると缶バッジを3個落とします。缶バッジを集めると全力ダッシュになり、ゴールまで止まりません。最初に練習があります。',
+      tags: ['長押し', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/owari/',
+      art: 'owari'
+    },
+    {
+      id: 'hagashi',
+      title: '剥がしまでの10秒',
+      date: '2026.10.13',
+      desc: '握手会で、推しに伝えたいこと。10秒で、ちゃんと言えますか。流れてくる言葉をタップして、剥がされる前に想いを伝えるゲームです。焦るほど「洗濯」「お世話になっております」「はじめまして」が混ざってきて、推しはそれを全力で受け止めてくれます。握手会、チェキ会、生誕祭の3回勝負。最後に「本日の握手レポ」と事故度が出ます。',
+      howto: '最初に推しを3人から選びます。下を流れる言葉をタップした順に、あなたのセリフになります。時間が来るとスタッフさんに剥がされて、推しが返事をくれます。後半は心臓の音が速くなり、スタッフさんの手が近づいてきます。',
+      tags: ['タップ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/hagashi/',
+      art: 'hagashi'
+    },
+    {
+      id: 'yasai',
+      title: 'やさいマシますか？',
+      date: '2026.10.13',
+      desc: 'ラーメンでひたひたの丼に、手袋の手で、もやしを無心で盛るだけのゲームです。しっとり重いもやしを、ザルからつかんで運び、山の上にそっと置く。上限はありません。どこまで高く盛れたか、重さと標高と称号が一枚の写真になります。',
+      howto: '盛りたいところを押すと、手がもやしを運んで、そこに置きます。押したまま動かすと手がついてきて、手が空になるとザルからつかみ直します。丁寧に置くほど高い山になり、急すぎるところに置くと崩れてカウンターにこぼれます。満足したら「提供する」で終わりです。',
+      tags: ['長押し', '上限なし', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/yasai/',
+      art: 'yasai'
+    },
+    {
+      id: 'nabe',
+      title: '鍋モノポリー',
+      date: '2026.10.13',
+      desc: '忘年会の鍋を、誰にも食べさせずにひとりで食べきってください。先輩、同期、後輩が、肩からぐいっと箸やお玉をのばしてきます。自分の箸で「カチン」とはじきながら、煮えた具を取り皿に取って、はふはふ食べる。食べている間は守れません。最後は、あなたの取り皿の戦利品と、鍋の独占率が発表されます。',
+      howto: 'ボタンはありません。画面に指を置いたまま動かすと、自分の箸がついてきます。相手の箸に当てるとはじけて、煮えた具に触れるとつまめます。つまんだまま取り皿で指をはなすと取り分け、取り皿をタップすると食べます。最初に練習があり、本番は60秒です。具はどんどん足され、後半は取り皿まで狙われます。',
+      tags: ['ドラッグ', '1プレイ60秒', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/nabe/',
+      art: 'nabe'
+    },
+    {
+      id: 'tenchi',
+      title: '天地創造',
+      date: '2026.10.12',
+      desc: 'あなたは神です。指で線を引くと、その線から大地が生まれ、海ができ、川が流れ、町ができて、文明がおこります。輪を描けば聖なる海、ジグザグなら山脈、点を打てば島。最後に、あなたの世界の名前と聖典の一節、学会の有力説が発表されます。',
+      howto: '最初に触れてから8秒以内なら、線は何本でも引けます。描き終えたら「これで世界をつくる」を押してください。世界ができていく途中で、一度だけどこかをタップすると雷が落ちます。',
+      tags: ['なぞる', '1プレイ30秒', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/tenchi/',
+      art: 'world'
+    },
+    {
+      id: 'keiojisan',
+      title: '競おじさん',
+      date: '2026.10.12',
+      desc: 'この会社では、社内の「残りひとつ」をおじさんたちが走って取り合います。給湯室のコーヒーの最初の1杯、差し入れのどら焼きの最後の1個、終電の最後の1席。誰が取るか、お茶っ葉を賭けて予想するゲームです。パドックで「昨日飲み会」「腕まくりしている」といった様子を見て、1人選んでください。実況の色が変わると、当たりが近いサインです。勝てば繁忙期に突入して、連チャンもあります。お茶っ葉はゲームの中だけのもので、お金は一切かかりません。',
+      howto: 'おじさんを1人選んで、「ちょっと」「がっつり」「全部」から賭ける量を選ぶと発走します。リーチで承認ハンコが出たら大チャンス。押して決裁をもらいましょう。17時の終業チャイムまで、全4レースです。',
+      tags: ['タップ', '1プレイ3分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/keiojisan/',
+      art: 'race'
+    },
+    {
+      id: 'gyoza',
+      title: '最後の餃子',
+      date: '2026.10.12',
+      desc: '大皿に、餃子がひとつだけ残っています。誰にも見られずに、最後のひとつを取ってください。見つかると「どうぞどうぞ」の譲り合いが始まり、もたもたしていると店員さんに下げられます。町中華、高級中華、恋人の家族との顔合わせの3軒勝負です。',
+      howto: '長押しで箸がのびます。誰かがこっちを見たら指をはなしてください。2軒目からは、左右スワイプで円卓を回して餃子を手前に持ってきます。速く回すと全員に見られます。',
+      tags: ['長押し', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/gyoza/',
+      art: 'gyoza'
+    },
+    {
+      id: 'kaibotan',
+      title: '開ボタンの人',
+      date: '2026.10.12',
+      desc: 'エレベーターの「開」ボタンの前に立って、走ってくる人を乗せてあげるゲームです。「すみませーん！」と走ってくる人、段ボールを抱えた人、「お先にどうぞ」と言う人、走ってきたのに階段へ行く人。乗らない人のために開けて待つと、中の人が咳払いを始めます。',
+      howto: '「開」を長押しすると扉が開いたまま、「閉」を押すとすぐ閉まります。乗せた人数、乗れなかった人数、待たせた時間で「徳」が決まります。全5フロアです。',
+      tags: ['2ボタン', '1プレイ30秒', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/kaibotan/',
+      art: 'elevator'
+    },
+    {
+      id: 'ojisan',
+      title: 'おじさん積み',
+      date: '2026.10.12',
+      desc: '台の上に、おじさんを積み上げるゲームです。真顔のおじさんたちが「失礼します」「大丈夫です」と声をかけ合いながら積み上がっていきます。作りがかなり雑なので、おじさんは滑りやすく、反発しやすいので注意です。8m以上積める確率は0.0001％です（開発者調べ）。おおらかな気持ちで遊んでください。',
+      howto: '指で左右に動かして、離すとおじさんが落ちます。直立、四つん這い、体育座りなど、ポーズは毎回ちがいます。3人落ちたら終わりです。',
+      tags: ['ドラッグ', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/ojisan/',
+      art: 'stack'
+    },
+    {
+      id: 'shazai',
+      title: '謝罪の角度選手権',
+      date: '2026.10.12',
+      desc: '部長のプリンを食べた。社長の盆栽を折った。状況にふさわしい角度で頭を下げてください。部長と謝罪評論家と近所のハトが採点します。',
+      howto: '画面を長押しすると頭が下がります。目標の角度で指を離してください。全3謝罪、90点満点。',
+      tags: ['長押し', '1プレイ1分', 'スマホ向け'],
+      url: 'https://oichikonnyaku.com/shazai/',
+      art: 'bow'
+    }
+  ];
+  /* 作品の種類。GAMES の各作品に type を書く（書かなければ game）。
+     2種類以上になったら、一覧の上に種類の絞り込みと、カードに種類のラベルが出る */
+  const TYPES = {
+    game:    { label: 'ゲーム', unit: '回プレイ', go: '遊ぶ' },
+    shindan: { label: '診断',   unit: '回診断',   go: '診断する' },
+    movie:   { label: '映像',   unit: '回再生',   go: '観る' },
+    music:   { label: '音楽',   unit: '回再生',   go: '聴く' },
+    note:    { label: '文章',   unit: '回',       go: '読む' }
+  };
+  const typeOf = g => TYPES[g.type] ? g.type : 'game';
+  /* 日本語でないときは、題名・説明・あそびかた・タグ・種類の名前を置きかえる（public/i18n/site.js。読めなければ日本語のまま） */
+  const L = window.OC_I18N && window.OC_I18N.lang !== 'ja' ? window.OC_I18N : null;
+  if (L) L.localize(GAMES, TYPES);
+  /* 試作の確認用：本番以外のドメインで ?demo を付けると、見本の「診断」を1つ足して絞り込みの見え方を確かめられる */
+  try {
+    if (/[?&]demo/.test(location.search) && !/(^|\.)oichikonnyaku\.com$/.test(location.hostname)) {
+      GAMES.unshift({ id: 'demo', type: 'shindan', title: '（見本）診断の作品', date: '2026.11.14', desc: '種類の絞り込みと、カードのラベルの見え方を確かめるための見本です。本番には出ません。', howto: '', tags: ['見本'], url: '#', art: 'kumiame' });
+    }
+  } catch (e) {}
+  const X_HANDLE = 'oichi_konnyaku';
+  const PROFILE_IMG = 'data:image/webp;base64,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'; /* プロフィール画像 */
+
+  const $ = id => document.getElementById(id);
+  $('follow').addEventListener('click', () => window.track && track('follow_click', { game_id: 'home_profile' }));
+  $('follow2').addEventListener('click', () => window.track && track('follow_click', { game_id: 'home_me' }));
+
+  if (PROFILE_IMG) {
+    const img = new Image(); img.src = PROFILE_IMG; img.alt = '大市こんにゃく';
+    $('avatar').textContent = ''; $('avatar').append(img);
+  }
+
+
+  /* お腹をなでる（隠し要素）：お腹の上を指で横になでると、くすぐったそうに揺れて、ときどき足がピクッ。
+     なで続けると声が出て、しばらく寝息がゆっくりになる。縦のスクロールはじゃましない（touch-action:pan-y）。
+     何が起きても一覧やゲームには影響しないように、全体を try で囲む */
+  try {
+    const wrap = $('dogwrap'), belly = $('belly'), voice = $('voice');
+    const VOICES = ['くぅ〜ん', 'ふへ', '……', 'くぅん'];
+    let down = false, lastX = 0, lastT = 0, rubbed = 0, stopT = 0, kickAt = 0, voiceAt = 0, total = 0, tracked = false, sleepT = 0, taps = 0, tapAt = 0;
+    const kick = () => {
+      wrap.classList.remove('rub', 'kick'); void wrap.offsetWidth; wrap.classList.add('kick');
+      setTimeout(() => wrap.classList.remove('kick'), 340);
+    };
+    const say = () => {
+      const now = performance.now();
+      if (now - voiceAt < 1600) return;
+      voiceAt = now;
+      voice.textContent = VOICES[Math.floor(Math.random() * VOICES.length)];
+      voice.classList.remove('on'); void voice.offsetWidth; voice.classList.add('on');
+    };
+    const stop = () => {
+      down = false; wrap.classList.remove('rub');
+      if (total > 900) {
+        wrap.classList.add('sleepy'); clearTimeout(sleepT);
+        sleepT = setTimeout(() => wrap.classList.remove('sleepy'), 12000);
+      }
+    };
+    belly.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; lastT = performance.now(); rubbed = 0; });
+    belly.addEventListener('pointermove', e => {
+      if (!down && e.pointerType !== 'mouse') return;
+      if (e.pointerType === 'mouse' && !down) { lastX = lastX || e.clientX; }
+      const dx = Math.abs(e.clientX - lastX); lastX = e.clientX;
+      if (dx < 1 || dx > 80) return;
+      rubbed += dx; total += dx;
+      if (!wrap.classList.contains('kick')) wrap.classList.add('rub');
+      clearTimeout(stopT); stopT = setTimeout(() => wrap.classList.remove('rub'), 180);
+      if (rubbed - kickAt > 260) { kickAt = rubbed; kick(); }
+      if (total > 60) say();
+      if (!tracked && total > 300) { tracked = true; window.track && track('dog_rub', {}); }
+    });
+    /* タップでもピクッ。2回目のタップ（3秒以内）で鳴く（2026-11-14、作者の希望：1〜2タップで鳴くくらいのゆるさで） */
+    belly.addEventListener('pointerup', e => {
+      if (rubbed < 6) {
+        kick();
+        const now = performance.now();
+        taps = now - tapAt < 3000 ? taps + 1 : 1; tapAt = now;
+        if (taps >= 2) say();
+      }
+      stop();
+    });
+    belly.addEventListener('pointercancel', stop);
+    belly.addEventListener('pointerleave', () => { if (!down) { lastX = 0; wrap.classList.remove('rub'); } else stop(); });
+    belly.addEventListener('contextmenu', e => e.preventDefault());
+  } catch (e) {}
+
+  /* 作品サムネイル（ゲーム画面と同じ配色） */
+  function artSvg(kind) {
+    if (kind === 'odori2') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="面接室で、就活生が面接官の前で手足をひろげて宙を舞っているところ"><image href="/odori2/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'remaster2') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="デスクチェアに座った部長が、サンタクロースを頭の上に持ち上げて雪の峠を下っているところ"><image href="/remaster2/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'remaster') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="デスクチェアで峠を下る新卒と、ロープでつながった部長"><image href="/remaster/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'hanakakusen') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="鼻の毛穴にコメドプッシャーを当てて、角栓を押し出しているところ"><image href="/hanakakusen/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'facemake') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ベースからリップまでメイクした先輩の顔"><image href="/facemake/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'eyemake') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ピンクのアイシャドウと跳ね上げのライン、つけまつげで仕上げた目"><image href="/eyemake/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'matsuge') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="閉じた目に寄って、ツイーザーでまつげを分けてエクステをつけているところ"><image href="/matsuge/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'racing') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="公園の道で、白い犬と猫と2匹の犬が三輪車を並べてこいでいる"><image href="/racing/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'mayuge') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="目を閉じた顔の眉に寄って、毛抜きで一本つまんで引いているところ"><image href="/mayuge/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'osake') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="炭酸水の入ったタンブラーにカシスを注ぎ、雲のように沈んでいくところ"><image href="/osake/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'wanwan') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="部屋の床で、丸いおそうじロボの上に後ろ足で立つ白いトイプードル"><image href="/wanwan/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'bowling') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="雪山のゲレンデで、赤い座布団に正座する、朱のはんてんのおばあちゃん"><image href="/bowling/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'kotoba') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="方眼紙に並んだ明朝の言葉。白い犬が赤鉛筆を字に引っかけて、次の字へ渡っている"><image href="/kotoba/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'moji') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="方眼紙に並んだ明朝のひらがな。白い犬が赤鉛筆を字に引っかけて、次の字へ渡っている"><image href="/moji/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'cmpx') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="黒地に点で描いた、顔のない人の胸から上。今のあなた、アップデート12件"><image href="/cmpx/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'gum') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="黄緑の台の中に、段になった岩山。頂上までガムを運ぶ機械"><image href="/gum/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'yuki') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="雪国の庭に立つ3段の雪だるま。バケツの帽子、にんじんの鼻、赤いマフラー、枝の腕"><image href="/yuki/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'tenjo') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="体育館で、積んだ跳び箱の上に立ち、天井に挟まったボールへ玉入れのカゴをのばしている"><image href="/tenjo/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'hanger') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="なにもない部屋のハンガーラックに、木のハンガーが7本掛かっている"><image href="/hanger/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'seibi') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="上から見た校庭に、トンボとラインカーで描いた大きなねこの顔"><image href="/seibi/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'hammer') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="肉まん人間の手を持って、ぐるぐる回している肉まん人間"><image href="/hammer/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'nikuman') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="手と足をつないでぶら下がる肉まん人間。はるか下に、見上げる人たち"><image href="/nikuman/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'kao') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="商店街で記念撮影する人たち。服はばらばらで、顔はみんな同じ"><image href="/kao/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'kumiame') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="木の板の上に、切り口に茶トラの猫の顔が入った組み飴がひとつ"><image href="/kumiame/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'board') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ハーフパイプのふちを越えて跳ぶ部下と、その足もとで板になってくるっと回る部長"><image href="/board/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'abc') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ABCスープのお椀に、NEKOとねこの顔の形のパスタが浮かんでいる"><image href="/abc/thumb.webp?v=2" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'futari') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="デスクチェアで峠を下る新卒と、その頭の上で飛行機のポーズをとる部長"><image href="/futari/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'touge') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="デスクチェアで急な坂を下る新卒と、ロープで引きずられて宙に浮く部長"><image href="/touge/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'rental') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="暗い棚から1本だけ抜き出されたビデオ"><image href="/rental/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'sekai') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="世界地図の上を、靴が船やクジラに運ばれていくところ"><image href="/sekai/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'kutsu') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="日本地図の駅のどこかへ、靴が飛んでいくところ"><image href="/kutsu/thumb.webp?v=2" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'sekkyaku') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ファミレスで、店員がトレイを持ったまま踊り出したところ"><image href="/sekkyaku/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'odori') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="面接中の就活生が、面接官の机に向かって宙を舞っているところ"><image href="/odori/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'owari') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="真っ赤な空の下、推しの最後のライブ会場へ走っていくところ"><image href="/owari/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'hagashi') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="握手会で推しが返事をくれたところに、スタッフさんの手が入ってくる"><image href="/hagashi/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'yasai') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ラーメンの丼に山盛りにしたもやし"><image href="/yasai/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'nabe') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="鍋にのびてくる3人の箸とお玉を、自分の箸ではじくところ"><image href="/nabe/thumb.webp" width="200" height="200"/></svg>`;
+    }
+    if (kind === 'bow') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="お辞儀する人と角度メーター">
+        <rect width="200" height="200" fill="#E3E8EE"/>
+        <rect y="150" width="200" height="50" fill="#B7C1CD"/>
+        <line x1="0" y1="150" x2="200" y2="150" stroke="#1B2440" stroke-width="2.5"/>
+        <path d="M70 92 A44 44 0 0 1 114 136" fill="none" stroke="#4F5A72" stroke-width="2" stroke-dasharray="3 5"/>
+        <path d="M70 92 L70 136 L106 105 Z" fill="#F2B705" opacity=".7"/>
+        <g stroke="#1B2440" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M70 148 L70 134" stroke-width="10"/>
+          <path d="M70 134 L70 120" stroke-width="10"/>
+          <path d="M70 120 L104 92" stroke-width="11"/>
+          <path d="M98 97 L110 132" stroke-width="8"/>
+        </g>
+        <circle cx="117" cy="81" r="12" fill="#1B2440"/>
+        <text x="86" y="78" font-family="Dela Gothic One, sans-serif" font-size="12" fill="#1B2440">45°</text>
+        <g stroke="#8A93A7" stroke-linecap="round" fill="none">
+          <path d="M164 148 L164 104" stroke-width="10"/>
+          <path d="M164 104 L164 76" stroke-width="11"/>
+          <path d="M164 76 L159 112" stroke-width="8"/>
+        </g>
+        <circle cx="164" cy="58" r="12" fill="#8A93A7"/>
+        <g font-family="Dela Gothic One, sans-serif" text-anchor="middle">
+          <rect x="16" y="14" width="34" height="28" rx="3" fill="#FFFFFF" stroke="#1B2440" stroke-width="2"/>
+          <text x="33" y="34" font-size="15" fill="#C8202A">9.5</text>
+          <rect x="56" y="14" width="34" height="28" rx="3" fill="#FFFFFF" stroke="#1B2440" stroke-width="2"/>
+          <text x="73" y="34" font-size="15" fill="#C8202A">10</text>
+          <rect x="96" y="14" width="34" height="28" rx="3" fill="#FFFFFF" stroke="#1B2440" stroke-width="2"/>
+          <text x="113" y="34" font-size="15" fill="#C8202A">7</text>
+        </g>
+      </svg>`;
+    }
+    if (kind === 'world') {
+      return `<svg  role="img" aria-label="指で引いた線からできた大陸の地図" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#E9E2D4"/>
+<g fill="none" stroke="#8A6A52"><path d="M38,62 C30,44 52,30 70,40 C86,49 92,66 108,64 C126,62 128,40 148,38 C168,36 176,56 166,72 C156,88 132,86 124,100 C116,116 140,128 150,142 C160,158 146,174 126,170 C106,166 98,146 82,140 C62,132 44,150 32,138 C20,126 34,110 48,104 C64,96 70,84 58,76 C50,70 42,72 38,62 Z" stroke-width="20" opacity=".12"/><path d="M38,62 C30,44 52,30 70,40 C86,49 92,66 108,64 C126,62 128,40 148,38 C168,36 176,56 166,72 C156,88 132,86 124,100 C116,116 140,128 150,142 C160,158 146,174 126,170 C106,166 98,146 82,140 C62,132 44,150 32,138 C20,126 34,110 48,104 C64,96 70,84 58,76 C50,70 42,72 38,62 Z" stroke-width="10" opacity=".2"/>
+<path d="M152,110 c7,-5 16,0 14,7 c-2,7 -14,7 -16,1 c-1,-3 0,-6 2,-8 Z" stroke-width="14" opacity=".15"/></g>
+<path d="M38,62 C30,44 52,30 70,40 C86,49 92,66 108,64 C126,62 128,40 148,38 C168,36 176,56 166,72 C156,88 132,86 124,100 C116,116 140,128 150,142 C160,158 146,174 126,170 C106,166 98,146 82,140 C62,132 44,150 32,138 C20,126 34,110 48,104 C64,96 70,84 58,76 C50,70 42,72 38,62 Z" fill="#B0B286" stroke="#3A332F" stroke-width="1.6"/><path d="M152,110 c7,-5 16,0 14,7 c-2,7 -14,7 -16,1 c-1,-3 0,-6 2,-8 Z" fill="#B0B286" stroke="#3A332F" stroke-width="1.4"/>
+<ellipse cx="112" cy="148" rx="8" ry="5" fill="#D6D6CC" stroke="#3A332F" stroke-width="1.2"/>
+<path d="M150,58 C146,70 136,74 130,84" fill="none" stroke="#7E8F96" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M100,62 L140,92 M70,134 L104,146 M120,150 L132,160" stroke="#3A332F" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M139,53 L144,46 L149,53" fill="none" stroke="#3A332F" stroke-width="1.4" stroke-linejoin="round"/><path d="M149,59 L154,52 L159,59" fill="none" stroke="#3A332F" stroke-width="1.4" stroke-linejoin="round"/><path d="M58,50 L63,43 L68,50" fill="none" stroke="#3A332F" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="62" r="5.3" fill="#FAF8F4"/><circle cx="100" cy="62" r="4" fill="#3A332F"/><circle cx="140" cy="92" r="4.3" fill="#FAF8F4"/><circle cx="140" cy="92" r="3" fill="#3A332F"/><circle cx="70" cy="134" r="4.3" fill="#FAF8F4"/><circle cx="70" cy="134" r="3" fill="#3A332F"/><circle cx="132" cy="160" r="4.3" fill="#FAF8F4"/><circle cx="132" cy="160" r="3" fill="#3A332F"/>
+<g transform="translate(160,150)" stroke="#3A332F" stroke-width="1.6"><path d="M-5,0 L5,0 M0,-5 L0,5 M-3.5,-3.5 L3.5,3.5 M-3.5,3.5 L3.5,-3.5"/></g>
+<rect x="6" y="6" width="188" height="188" fill="none" stroke="#3A332F" stroke-width="1"/>
+</svg>`;
+    }
+    if (kind === 'stack') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="台の上に積み上がったスーツのおじさんたち"><rect width="200" height="200" fill="#EDEBE7"/><g transform="translate(20,6) scale(0.533)"><rect x="45" y="300" width="210" height="80" fill="#CFC6BB" stroke="#3A332F" stroke-width="2.5"/><line x1="51" y1="312" x2="249" y2="312" stroke="#3A332F" stroke-width="1.5"/><g transform="translate(119,280)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-90)"><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6A52" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" stroke-width="2.5"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/><path d="M-15,18 C-19,32 -19,44 -18,53" stroke-width="3"/><path d="M15,18 C19,32 20,44 18,53" stroke-width="3"/><path d="M-7,62 L-8,84" stroke-width="3"/><path d="M7,63 L8,84" stroke-width="3"/><path d="M-13,86 L-5,85" stroke-width="4"/><path d="M5,85 L13,86" stroke-width="4"/></g></g><g transform="translate(145,172)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6A52" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" stroke-width="2.5"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/><path d="M-15,18 C-19,32 -19,44 -18,53" stroke-width="3"/><path d="M15,18 C19,32 20,44 18,53" stroke-width="3"/><path d="M-7,62 L-8,84" stroke-width="3"/><path d="M7,63 L8,84" stroke-width="3"/><path d="M-13,86 L-5,85" stroke-width="4"/><path d="M5,85 L13,86" stroke-width="4"/></g><g transform="translate(150,59) rotate(6)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6A52" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" stroke-width="2.5"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/><path d="M-15,18 C-22,4 -24,-12 -21,-28" stroke-width="3"/><path d="M15,18 C22,4 25,-12 22,-28" stroke-width="3"/><path d="M-7,62 L-9,84" stroke-width="3"/><path d="M7,63 L9,84" stroke-width="3"/><path d="M-14,86 L-6,85" stroke-width="4"/><path d="M6,85 L14,86" stroke-width="4"/></g></g></svg>`;
+    }
+    if (kind === 'race') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="ゴールに向かって走ってくるスーツのおじさんたち">
+<rect width="200" height="200" fill="#C9C4AF"/><rect width="200" height="52" fill="#ECE8E1"/>
+<rect x="30" y="22" width="30" height="30" fill="#C6BFB4"/><rect x="142" y="18" width="32" height="34" fill="#C6BFB4"/>
+<rect x="62" y="6" width="76" height="46" fill="#D5CEC4" stroke="#3A332F" stroke-width="1.5"/><rect x="66" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="75" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="84" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="93" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="102" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="111" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="120" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="129" y="10" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="66" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="75" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="84" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="93" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="102" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="111" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="120" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="129" y="18" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="66" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="75" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="84" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="93" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="102" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="111" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="120" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/><rect x="129" y="26" width="5" height="4" fill="rgba(58,51,47,.28)"/>
+<path d="M64,52 L136,52 L230,200 L-30,200 Z" fill="#D6C4AB"/><path d="M47.08,78.64 L152.92,78.64" stroke="#CDB89D" stroke-width="1.2"/><path d="M28.28,108.24000000000001 L171.72,108.24000000000001" stroke="#CDB89D" stroke-width="1.2"/><path d="M7.600000000000001,140.8 L192.4,140.8" stroke="#CDB89D" stroke-width="1.2"/><path d="M-14.959999999999994,176.32 L214.95999999999998,176.32" stroke="#CDB89D" stroke-width="1.2"/><path d="M80.5,52 L28.0,200" stroke="rgba(250,248,244,.55)" stroke-width="1"/><path d="M93.5,52 L76.0,200" stroke="rgba(250,248,244,.55)" stroke-width="1"/><path d="M106.5,52 L124.0,200" stroke="rgba(250,248,244,.55)" stroke-width="1"/><path d="M119.5,52 L172.0,200" stroke="rgba(250,248,244,.55)" stroke-width="1"/><path d="M64,52 L-30,200" stroke="#FAF8F4" stroke-width="2.5"/><path d="M136,52 L230,200" stroke="#FAF8F4" stroke-width="2.5"/>
+<g stroke="#3A332F" stroke-width=".8"><rect x="80" y="44" width="5" height="8" fill="#9E978E"/><rect x="89" y="44" width="5" height="8" fill="#9E978E"/><rect x="98" y="44" width="5" height="8" fill="#9E978E"/><rect x="107" y="44" width="5" height="8" fill="#9E978E"/><rect x="116" y="44" width="5" height="8" fill="#9E978E"/></g>
+<path d="M-10,186 L210,186" stroke="#FAF8F4" stroke-width="4"/>
+<path d="M188,186 L188,118" stroke="#3A332F" stroke-width="2.5"/><circle cx="188" cy="110" r="10" fill="#FAF8F4" stroke="#3A332F" stroke-width="1.8"/>
+<text x="188" y="113" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="6.5" fill="#B5574A">ゴール</text>
+<g transform="translate(128,92) scale(0.3) translate(0,-86)" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-4.4,81.0 M7,63 L4.4,84" fill="none" stroke-width="3"/><path d="M-9.4,83.0 L-1.4000000000000004,83.0 M1.4000000000000004,86 L9.4,86" fill="none" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#9C8A7A" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#FAF8F4" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><rect x="-8" y="40" width="16" height="12" fill="#D6B44A" stroke-width="1.4"/><text x="0" y="50" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#3A332F" stroke="none">5</text><path d="M-15,18 C-21,30 -16.8,42 -12.120000000000001,52 M15,18 C21,30 16.8,42 12.120000000000001,52" fill="none" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#FAF8F4" stroke-width="2.5"/><path d="M-14,-1 C-15,-7 -13,-12 -10,-13 L-9,-6 C-11,-5 -13,-3 -14,-1 Z M15,0 C16,-6 14,-11 11,-12 L10,-5 C12,-4 14,-2 15,0 Z" fill="#A9A29A" stroke-width="1.4"/><path d="M-2,-22 C2,-27 7,-25 8,-21" fill="none" stroke-width="1.6"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" fill="none" stroke-width="2.5"/><path d="M-3,8.5 L3,9" fill="none" stroke-width="1.5"/></g><rect x="114.0" y="43.4" width="28" height="15" rx="4" fill="#D6B44A" stroke="#3A332F" stroke-width="1.5"/><text x="128" y="54.9" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#3A332F">嘱託</text><g transform="translate(74,100) scale(0.33) translate(0,-86)" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-12.2,84 M7,63 L12.2,80.5" fill="none" stroke-width="3"/><path d="M-17.2,86 L-9.2,86 M9.2,82.5 L17.2,82.5" fill="none" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#7E7468" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#FAF8F4" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><rect x="-8" y="40" width="16" height="12" fill="#B5574A" stroke-width="1.4"/><text x="0" y="50" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4" stroke="none">3</text><path d="M-15,18 C-21,30 -25.9,42 -24.86,52 M15,18 C21,30 25.9,42 24.86,52" fill="none" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#FAF8F4" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><circle cx="-6" cy="-.5" r="4.2" fill="none" stroke-width="1.3"/><circle cx="6.5" cy=".5" r="4.2" fill="none" stroke-width="1.3"/><path d="M-1.8,-.5 L2.3,0" stroke-width="1.2"/><path d="M-3,8.5 L3,9" fill="none" stroke-width="1.5"/></g><rect x="60.0" y="48.04" width="28" height="15" rx="4" fill="#B5574A" stroke="#3A332F" stroke-width="1.5"/><text x="74" y="59.54" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4">経理</text><g transform="translate(46,150) scale(0.5) translate(0,-86)" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-3.1999999999999993,80.0 M7,63 L3.1999999999999993,84" fill="none" stroke-width="3"/><path d="M-8.2,82.0 L-0.1999999999999993,82.0 M0.1999999999999993,86 L8.2,86" fill="none" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#6B5646" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#FAF8F4" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><rect x="-8" y="40" width="16" height="12" fill="#FAF8F4" stroke-width="1.4"/><text x="0" y="50" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#3A332F" stroke="none">1</text><path d="M-15,18 C-21,30 -15.399999999999999,42 -10.16,52 M15,18 C21,30 15.399999999999999,42 10.16,52" fill="none" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#FAF8F4" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" fill="none" stroke-width="2.5"/><path d="M-3,8.5 L3,9" fill="none" stroke-width="1.5"/></g><rect x="32.0" y="79.0" width="28" height="15" rx="4" fill="#FAF8F4" stroke="#3A332F" stroke-width="1.5"/><text x="46" y="90.5" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#3A332F">課長</text><g transform="translate(150,134) scale(0.46) translate(0,-86)" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-11.0,84 M7,63 L11.0,81.5" fill="none" stroke-width="3"/><path d="M-16.0,86 L-8.0,86 M8.0,83.5 L16.0,83.5" fill="none" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6F5E" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#FAF8F4" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><rect x="-8" y="40" width="16" height="12" fill="#4F6E8C" stroke-width="1.4"/><text x="0" y="50" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4" stroke="none">4</text><path d="M-15,18 C-21,30 -24.5,42 -22.9,52 M15,18 C21,30 24.5,42 22.9,52" fill="none" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#FAF8F4" stroke-width="2.5"/><path d="M-14,-5 C-14,-19 -6,-24 1,-23 C9,-23 15,-17 15,-5 C11,-11 5,-14 0,-12 C-5,-14 -10,-11 -14,-5 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-3,8.5 L3,9" fill="none" stroke-width="1.5"/></g><rect x="136.0" y="67.47999999999999" width="28" height="15" rx="4" fill="#4F6E8C" stroke="#3A332F" stroke-width="1.5"/><text x="150" y="78.97999999999999" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4">係長</text><g transform="translate(102,178) scale(0.62) translate(0,-86)" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-2.5999999999999996,79.5 M7,63 L2.5999999999999996,84" fill="none" stroke-width="3"/><path d="M-7.6,81.5 L0.40000000000000036,81.5 M-0.40000000000000036,86 L7.6,86" fill="none" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#4E4540" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#FAF8F4" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><rect x="-8" y="40" width="16" height="12" fill="#3A332F" stroke-width="1.4"/><text x="0" y="50" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4" stroke="none">2</text><path d="M-15,18 C-21,30 -14.7,42 -9.180000000000001,52 M15,18 C21,30 14.7,42 9.180000000000001,52" fill="none" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#FAF8F4" stroke-width="2.5"/><path d="M-14,-5 C-14,-19 -6,-24 1,-23 C9,-23 15,-17 15,-5 C11,-11 5,-14 0,-12 C-5,-14 -10,-11 -14,-5 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" fill="none" stroke-width="2.5"/><path d="M-3,8.5 L3,9" fill="none" stroke-width="1.5"/></g><rect x="88.0" y="93.56" width="28" height="15" rx="4" fill="#3A332F" stroke="#B5574A" stroke-width="2.5"/><text x="102" y="105.06" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="10" fill="#FAF8F4">部長</text><path d="M102,91.56 L97,83.56 L107,83.56 Z" fill="#B5574A"/>
+</svg>`;
+    }
+    if (kind === 'gyoza') {
+      return `<svg viewBox="0 150 360 360" role="img" aria-label="円卓の最後の餃子に箸をのばす手と、こちらを見る人">
+<rect x="0" y="0" width="360" height="640" fill="#E6E4E0"/><rect x="21" y="62" width="18" height="32" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="30" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">餃</text><text x="30" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">子</text><rect x="81" y="62" width="18" height="54" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="90" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ら</text><text x="90" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ー</text><text x="90" y="97" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">め</text><text x="90" y="108" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ん</text><rect x="141" y="62" width="18" height="32" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="150" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">炒</text><text x="150" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">飯</text><rect x="201" y="62" width="18" height="54" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="210" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">レ</text><text x="210" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">バ</text><text x="210" y="97" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ニ</text><text x="210" y="108" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ラ</text><rect x="261" y="62" width="18" height="54" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="270" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">瓶</text><text x="270" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ビ</text><text x="270" y="97" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ー</text><text x="270" y="108" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">ル</text><rect x="321" y="62" width="18" height="43" fill="#FAF8F4" stroke="rgba(58,51,47,.35)"/><text x="330" y="75" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">天</text><text x="330" y="86" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">津</text><text x="330" y="97" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="10" fill="rgba(58,51,47,.6)">飯</text>
+<g stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M10,345 L12,268 Q18,246 62,243 Q106,246 112,268 L114,345 Z" fill="#6B5646" stroke-width="2.5"/><path d="M49,245 L62,272 L75,245 Z" fill="#FAF8F4" stroke-width="2.5"/><ellipse cx="62" cy="205" rx="34" ry="40" fill="#F1DCC6" stroke-width="2.5"/><path d="M27,201 Q24,158 62,160 Q100,158 97,201 Q86,177 54,178 Q34,183 27,201 Z" fill="#3A332F" stroke-width="2.5"/><path d="M45,208 Q50,212 55,208" fill="none" stroke-width="2.2"/><path d="M44,196 L56,196" stroke-width="2.2"/><path d="M69,208 Q74,212 79,208" fill="none" stroke-width="2.2"/><path d="M68,196 L80,196" stroke-width="2.2"/><ellipse cx="62" cy="226" rx="4" ry="1.6" fill="#3A332F" stroke="none"/></g><g stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M128,345 L130,268 Q136,246 180,243 Q224,246 230,268 L232,345 Z" fill="#7E7468" stroke-width="2.5"/><path d="M167,245 L180,272 L193,245 Z" fill="#FAF8F4" stroke-width="2.5"/><ellipse cx="180" cy="205" rx="34" ry="40" fill="#F1DCC6" stroke-width="2.5"/><path d="M145,195 Q144,158 180,159 Q216,158 215,195 L210,181 L150,181 Z" fill="#3A332F" stroke-width="2.5"/><circle cx="168" cy="207" r="7" fill="#fff" stroke-width="2.2"/><circle cx="168" cy="208" r="3.3" fill="#3A332F" stroke="none"/><path d="M162,192 L174,191" stroke-width="2.2"/><circle cx="192" cy="207" r="7" fill="#fff" stroke-width="2.2"/><circle cx="192" cy="208" r="3.3" fill="#3A332F" stroke="none"/><path d="M186,192 L198,191" stroke-width="2.2"/><ellipse cx="180" cy="226" rx="3" ry="4" fill="none" stroke-width="2.2"/><text x="224" y="169" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="16" fill="#8A6A52" stroke="none">じっ</text></g><g stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M246,345 L248,268 Q254,246 298,243 Q342,246 348,268 L350,345 Z" fill="#9A7B62" stroke-width="2.5"/><path d="M285,245 L298,272 L311,245 Z" fill="#FAF8F4" stroke-width="2.5"/><ellipse cx="298" cy="205" rx="34" ry="40" fill="#F1DCC6" stroke-width="2.5"/><path d="M257,225 Q251,153 298,159 Q345,153 339,225 L329,225 Q331,187 310,183 L267,184 Q265,205 267,225 Z" fill="#3A332F" stroke-width="2.5"/><path d="M281,208 Q286,212 291,208" fill="none" stroke-width="2.2"/><path d="M280,196 L292,196" stroke-width="2.2"/><path d="M305,208 Q310,212 315,208" fill="none" stroke-width="2.2"/><path d="M304,196 L316,196" stroke-width="2.2"/><ellipse cx="298" cy="226" rx="4" ry="1.6" fill="#3A332F" stroke="none"/></g>
+<ellipse cx="180" cy="470" rx="205" ry="140" fill="#CDBBA6" stroke="#3A332F" stroke-width="2.5"/><ellipse cx="62" cy="372" rx="30" ry="11" fill="#FAF8F4" stroke="#3A332F" stroke-width="2"/><ellipse cx="180" cy="352" rx="30" ry="11" fill="#FAF8F4" stroke="#3A332F" stroke-width="2"/><ellipse cx="298" cy="372" rx="30" ry="11" fill="#FAF8F4" stroke="#3A332F" stroke-width="2"/>
+<ellipse cx="180" cy="440" rx="66" ry="27" fill="#FAF8F4" stroke="#3A332F" stroke-width="2.5"/>
+<ellipse cx="180" cy="440" rx="52" ry="20" fill="none" stroke="rgba(58,51,47,.2)" stroke-width="1.5"/>
+<g stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="180" cy="442" rx="40" ry="11" fill="rgba(176,122,69,.35)" stroke="none"/><path d="M152,441 Q180,410 208,441 Q180,449 152,441 Z" fill="#EBDCC0" stroke-width="2"/><path d="M157,442 Q180,449 203,442 Q180,445 157,442 Z" fill="#C08A52" stroke="none"/><path d="M162,433.0 Q165,438.0 167,433.0" fill="none" stroke-width="1.5"/><path d="M170,429.5 Q173,434.5 175,429.5" fill="none" stroke-width="1.5"/><path d="M178,426.0 Q181,431.0 183,426.0" fill="none" stroke-width="1.5"/><path d="M186,429.5 Q189,434.5 191,429.5" fill="none" stroke-width="1.5"/><path d="M194,433.0 Q197,438.0 199,433.0" fill="none" stroke-width="1.5"/></g><path d="M169,418 q4,-6 0,-12 q-4,-6 0,-12 q4,-6 0,-12" fill="none" stroke="rgba(58,51,47,.4)" stroke-width="2" stroke-linecap="round"/><path d="M180,418 q4,-6 0,-12 q-4,-6 0,-12 q4,-6 0,-12" fill="none" stroke="rgba(58,51,47,.4)" stroke-width="2" stroke-linecap="round"/><path d="M191,418 q4,-6 0,-12 q-4,-6 0,-12 q4,-6 0,-12" fill="none" stroke="rgba(58,51,47,.4)" stroke-width="2" stroke-linecap="round"/><path d="M262,720 L197,457" stroke="#3A332F" stroke-width="8" stroke-linecap="round"/><path d="M262,720 L197,457" stroke="#B08A63" stroke-width="4.5" stroke-linecap="round"/><path d="M296,720 L209,461" stroke="#3A332F" stroke-width="8" stroke-linecap="round"/><path d="M296,720 L209,461" stroke="#B08A63" stroke-width="4.5" stroke-linecap="round"/>
+</svg>`;
+    }
+    if (kind === 'elevator') {
+      return `<svg viewBox="0 0 200 200" role="img" aria-label="エレベーターの開ボタンを押す人と、走ってくる人"><g transform="translate(1,-20) scale(0.66)">
+<rect width="300" height="360" fill="#EDEBE7"/>
+<rect y="262" width="300" height="98" fill="#DAD4CC"/>
+<rect y="260" width="300" height="3" fill="#3A332F"/>
+<rect x="70" y="122" width="160" height="140" fill="#7C7068"/>
+<rect x="70" y="232" width="160" height="30" fill="#665B54"/>
+<line x1="76" y1="204" x2="224" y2="204" stroke="#F4F1EC" stroke-opacity=".35" stroke-width="2.5"/>
+<rect x="204" y="160" width="10" height="38" fill="#ABA197" stroke="#3A332F" stroke-width="1.5"/>
+<circle cx="209" cy="186" r="2.6" fill="#F4F1EC"/><circle cx="209" cy="193" r="2.6" fill="#3A332F"/>
+<g transform="translate(108,179.51999999999998) scale(0.68)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-8,84" stroke-width="3"/><path d="M7,63 L8,84" stroke-width="3"/><path d="M-13,86 L-5,86" stroke-width="4"/><path d="M5,86 L13,86" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#6E625A" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-15,18 C-19,32 -19,44 -18,53" stroke-width="3"/><path d="M15,18 C19,32 20,44 18,53" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-17,7 C-19,-12 -10,-25 1,-24 C12,-24 19,-13 17,7 L11,7 C12,-3 9,-12 3,-14 C-3,-10 -9,-8 -12,-2 L-11,7 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/></g>
+<g transform="translate(140,179.51999999999998) scale(0.68)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-8,84" stroke-width="3"/><path d="M7,63 L8,84" stroke-width="3"/><path d="M-13,86 L-5,86" stroke-width="4"/><path d="M5,86 L13,86" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6A52" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-15,18 C-19,32 -19,44 -18,53" stroke-width="3"/><path d="M15,18 C19,32 20,44 18,53" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" stroke-width="2.5"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/></g>
+<g transform="translate(170,187.48000000000002) scale(0.82)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-8,84" stroke-width="3"/><path d="M7,63 L8,84" stroke-width="3"/><path d="M-13,86 L-5,86" stroke-width="4"/><path d="M5,86 L13,86" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#8A6A52" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-15,18 C-19,32 -19,44 -18,53" stroke-width="3"/><path d="M15,18 C25,24 33,27 43,24" stroke-width="3"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-5 C-14,-19 -6,-24 1,-23 C9,-23 15,-17 15,-5 C11,-11 5,-14 0,-12 C-5,-14 -10,-11 -14,-5 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-3,8.5 L3,9" stroke-width="1.5"/></g>
+<rect x="70" y="122" width="12" height="140" fill="#C7BEB3" stroke="#3A332F" stroke-width="2"/>
+<rect x="218" y="122" width="12" height="140" fill="#C7BEB3" stroke="#3A332F" stroke-width="2"/>
+<rect x="58" y="110" width="12" height="152" fill="#ABA197" stroke="#3A332F" stroke-width="2"/>
+<rect x="230" y="110" width="12" height="152" fill="#ABA197" stroke="#3A332F" stroke-width="2"/>
+<rect x="58" y="110" width="184" height="12" fill="#ABA197" stroke="#3A332F" stroke-width="2"/>
+<rect x="70" y="122" width="160" height="140" fill="none" stroke="#3A332F" stroke-width="2.5"/>
+<rect x="110" y="68" width="80" height="28" rx="4" fill="#3A332F"/>
+<text x="150" y="88" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="900" font-size="17" fill="#F4F1EC">▲ 5F</text>
+<g transform="translate(258,239.7) scale(1.05)" fill="none" stroke="#3A332F" stroke-linecap="round" stroke-linejoin="round"><path d="M-7,62 L-17,82" stroke-width="3"/><path d="M7,63 L15,80" stroke-width="3"/><path d="M-22,84 L-14,84" stroke-width="4"/><path d="M12,82 L20,82" stroke-width="4"/><path d="M-15,14 C-17,30 -16,50 -14,62 L14,63 C16,48 17,30 14,14 C6,11 -6,11 -15,14 Z" fill="#A38568" stroke-width="2.5"/><path d="M-5,13 L0,26 L5,13" fill="#F4F1EC" stroke-width="2"/><path d="M0,18 L-2.5,30 L0,37 L2.5,30 Z" fill="#3A332F" stroke-width="1.5"/><path d="M-15,18 C-22,28 -26,34 -30,40" stroke-width="3"/><path d="M15,18 C24,8 27,-4 25,-14" stroke-width="3"/><circle cx="25" cy="-17" r="3.4" fill="#F4F1EC" stroke-width="1.5"/><path d="M-14,-2 C-15,-18 -5,-24 2,-23 C12,-22 16,-12 15,-1 C14,8 6,13 -1,12 C-9,11 -13,6 -14,-2 Z" fill="#F4F1EC" stroke-width="2.5"/><path d="M-14,-6 C-13,-20 0,-25 10,-20 C14,-17 16,-11 15,-6 C10,-12 2,-14 -4,-12 C-8,-11 -12,-9 -14,-6 Z" fill="#3A332F" stroke-width="1.5"/><circle cx="-6" cy="-1" r="1.7" fill="#3A332F" stroke="none"/><circle cx="6.5" cy="0" r="1.7" fill="#3A332F" stroke="none"/><path d="M-6,5 C-3,3 3,3 6.5,5" stroke-width="2.5"/><ellipse cx="0.5" cy="9.5" rx="2.2" ry="3" fill="#3A332F" stroke="none"/></g>
+<rect x="184" y="174" width="110" height="28" rx="6" fill="#F4F1EC" stroke="#3A332F" stroke-width="1.5"/>
+<path d="M250,201 L256,210 L262,201" fill="#F4F1EC" stroke="#3A332F" stroke-width="1.5"/>
+<rect x="249" y="199" width="14" height="3" fill="#F4F1EC"/>
+<text x="239" y="193" text-anchor="middle" font-family="'Noto Sans CJK JP',sans-serif" font-weight="700" font-size="13" fill="#3A332F">すみませーん！</text>
+</g></svg>`;
+    }
+    return '';
+  }
+
+  const newestFirst = [...GAMES].sort((a, b) => b.date.localeCompare(a.date));
+
+  /* 一覧（並び替え：新しい順／人気順／今週の人気）
+     数字は /popular.json（GitHub Actions が GA4 から1日1回つくる。tools/popular.py）。
+     all＝公開からの表示回数、week＝直近7日の表示回数（各ゲームのページ /<id>/ の PV）。
+     読めないとき・数字がないときは「新しい順」だけ出し、PV も出さない */
+  const grid = $('grid');
+  let POP = null;
+  let sortKey = 'new';
+  let typeKey = 'all';
+  const typesUsed = Object.keys(TYPES).filter(t => GAMES.some(g => typeOf(g) === t));
+  const multiType = typesUsed.length >= 2;
+  const num = v => (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+  /* 数はプレイ回数（game_start の回数、play_all／play_week）。なければ PV（all／week） */
+  const dataOf = key => POP && (POP['play_' + key] || POP[key]);
+  const PLAY = key => !!(POP && POP['play_' + key]);
+  function orderOf(key) {
+    const base = typeKey === 'all' ? newestFirst : newestFirst.filter(g => typeOf(g) === typeKey);
+    if (key === 'new' || !dataOf(key)) return base;
+    const n = dataOf(key);
+    return [...base].sort((a, b) => num(n[b.id]) - num(n[a.id])); /* 同じ数なら新しい順 */
+  }
+  /* 8,735回プレイ／210.3万回プレイ（PV しかないときは「PV」） */
+  function fmtPV(v, play, g) {
+    if (L) return L.count(v, play, typeOf(g));
+    const u = play ? TYPES[typeOf(g)].unit : ' PV';
+    if (v >= 10000) { const m = Math.floor(v / 1000) / 10; return (m % 1 ? m.toFixed(1) : String(m)) + '万' + u; }
+    return v.toLocaleString('ja-JP') + u;
+  }
+  /* 広告の枠（2026-12-16〜。CLAUDE.md「AdSense」）：オン・オフは /ads/ads.js の ON だけ。オフのあいだは枠が hidden のまま＝見た目は前と同じ。
+     枠の前のもの（カード・新作など）が画面に近づいたら OCAd.fill で1回だけ読む。一覧は AD_EVERY 枚ごとに1つ（スマホ 6＝3行、広い画面 8＝2行） */
+  /* ホームの広告（新作の下・一覧のあいだ・一覧の下・作品の紹介画面）を出すか。2026-12-22 から、広告の配信の制限がとけるまで止めている（作者の OK）。
+     ゲームの結果画面の広告（ads.js）には関係ない。もどすときは、カードのあいだを避けた置き方に作り直してから true に（CLAUDE.md「AdSense」） */
+  const HOME_ADS = false;
+  const AD_EVERY = matchMedia('(min-width:640px)').matches ? 8 : 6;
+  const adQ = [];
+  let adIO = null;
+  function adGo(el) { if (window.OCAd) { try { OCAd.fill(el); } catch (e) {} } else adQ.push(el); }
+  function adWant(el) {
+    if (!HOME_ADS || !el || el.getAttribute('data-done')) return;
+    const near = el.previousElementSibling || el.parentNode;   /* 枠そのものは hidden で見えないので、前のものを見張る */
+    if (el.__near === near) return;
+    if (el.__near && adIO) { adIO.unobserve(el.__near); el.__near.__ad = null; }   /* 並べなおしで前のカードが消えたら、見張りなおす */
+    el.__near = near;
+    if (!near || !('IntersectionObserver' in window)) { adGo(el); return; }
+    if (!adIO) adIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      adIO.unobserve(e.target);
+      const a = e.target.__ad; e.target.__ad = null;
+      if (a) adGo(a);
+    }), { rootMargin: '300px 0px' });
+    near.__ad = el; adIO.observe(near);
+  }
+  document.addEventListener('DOMContentLoaded', () => { while (adQ.length) adGo(adQ.shift()); });
+  function renderList() {
+    /* 一度読んだ広告の枠は動かさない（iframe を動かすと読みこみ直しになるため）。カードだけ入れかえて、枠のあいだに並べなおす */
+    const ads = [...grid.children].filter(x => x.classList.contains('oc-ad'));
+    [...grid.children].forEach(x => { if (!x.classList.contains('oc-ad')) x.remove(); });
+    let ak = 0, anchor = ads[0] || null;
+    const put = li => grid.insertBefore(li, anchor);
+    const list = orderOf(sortKey);
+    list.forEach((g, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="card" href="#game-${g.id}"><div class="thumb">${artSvg(g.art)}</div><div class="card-body"><span class="card-title"></span><span class="card-meta"></span></div></a>`;
+      li.querySelector('.card-title').textContent = g.title;
+      const meta = li.querySelector('.card-meta');
+      const add = (cls, s) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = s; meta.append(e); };
+      if (multiType) { const t = document.createElement('span'); t.className = 'card-type'; t.textContent = TYPES[typeOf(g)].label; li.querySelector('.card-body').prepend(t); }
+      if (sortKey !== 'new' && i < 10) add('rank', L ? L.msg('rank', i + 1) : (i + 1) + '位');
+      add('', g.date);
+      /* PV：今週の人気のときは直近7日、それ以外は公開から */
+      const pvKey = sortKey === 'week' ? 'week' : 'all';
+      const d = dataOf(pvKey);
+      const v = d ? num(d[g.id]) : 0;
+      if (v) add('pv', (pvKey === 'week' ? (L ? L.msg('week') : '今週 ') : '') + fmtPV(v, PLAY(pvKey), g));
+      /* 日本語でないとき：ゲームが対応している言語（English・한국어 など） */
+      const bl = L ? L.badge(g.id) : '';
+      if (bl) { const e = document.createElement('span'); e.className = 'card-lang'; e.textContent = bl; li.querySelector('.card-body').append(e); }
+      li.querySelector('a').addEventListener('click', () => window.track && track('select_game', { game_id: g.id, from: 'list', sort: sortKey }));
+      put(li);
+      /* AD_EVERY 枚ごとに広告の枠（いちばん下の枠のすぐ上にはならべない） */
+      if ((i + 1) % AD_EVERY === 0 && list.length - (i + 1) >= 2) {
+        let a = ads[ak];
+        if (!a) { a = document.createElement('li'); a.className = 'oc-ad'; a.dataset.game = 'home'; a.hidden = true; put(a); ads.push(a); }
+        ak++; anchor = ads[ak] || null;
+        adWant(a);
+      }
+    });
+    ads.slice(ak).forEach(a => a.remove());   /* 絞りこんで作品が減ったときの、あまった枠 */
+    anchor = null;
+    /* 2列でも4列でも行が埋まるように「仕込み中」を足す（種類で絞っていないときだけ） */
+    const fill = typeKey === 'all' ? (4 - (list.length % 4)) % 4 : 0;
+    for (let i = 0; i < fill; i++) {
+      const li = document.createElement('li');
+      li.innerHTML = `<div class="card soon"><div class="thumb">仕込み中</div><div class="card-body"><span class="card-title">次の作品</span><span class="card-meta">X でお知らせ</span></div></div>`;
+      if (i > 0) li.setAttribute('aria-hidden', 'true');
+      /* スマホ（2列）では行を埋める分だけ表示 */
+      if (i >= (2 - (list.length % 2)) % 2) li.className = 'wide-only';
+      put(li);
+    }
+    $('count').textContent = L ? L.msg('works', list.length) : `${list.length}本`;
+  }
+  /* 種類の絞り込み（2種類以上のときだけ出す） */
+  if (multiType) {
+    const box = $('types');
+    [['all', 'すべて'], ...typesUsed.map(t => [t, TYPES[t].label])].forEach(([k, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.type = k; b.textContent = label;
+      b.setAttribute('aria-pressed', String(k === typeKey));
+      b.addEventListener('click', () => {
+        if (k === typeKey) return;
+        typeKey = k;
+        box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        renderList();
+        window.track && track('type_change', { type: typeKey });
+      });
+      box.append(b);
+    });
+    box.hidden = false;
+  }
+
+  /* 新作：いちばん新しい作品を1つ大きく */
+  function firstSentence(t) { const i = t.indexOf('。'); return i > 0 ? t.slice(0, i + 1) : t; }
+  function renderFeat() {
+    const g = newestFirst[0], box = $('feat');
+    if (!g) return;
+    const T = TYPES[typeOf(g)];
+    box.innerHTML = `<div class="sechead"><h2>新作</h2><span class="date"></span></div>
+      <div class="feat-in">
+        <a class="feat-img" href="#game-${g.id}">${artSvg(g.art).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</a>
+        <div class="feat-body">
+          <span class="card-type"></span>
+          <h3 class="feat-title"><a href="#game-${g.id}"></a></h3>
+          <p class="feat-desc"></p>
+          <div class="feat-go"><a class="play" target="_blank" rel="noopener"></a><a href="#game-${g.id}">くわしく</a></div>
+        </div>
+      </div>`;
+    box.querySelector('.date').textContent = g.date;
+    box.querySelector('.card-type').textContent = T.label;
+    box.querySelector('.feat-title a').textContent = g.title;
+    box.querySelector('.feat-desc').textContent = firstSentence(g.desc);
+    const play = box.querySelector('.play');
+    play.textContent = T.go; play.href = g.url;
+    play.addEventListener('click', () => window.track && track('play_click', { game_id: g.id, from: 'feat' }));
+    box.querySelectorAll('a[href^="#game-"]').forEach(a => a.addEventListener('click', () => window.track && track('select_game', { game_id: g.id, from: 'feat' })));
+    box.hidden = false;
+    adWant($('adFeat'));
+  }
+  renderFeat();
+  if (L) { const n = L.msg('note'); if (n) { $('langNote').textContent = n; $('langNote').hidden = false; } }
+  /* 遊ばれた回数の合計（一覧にある作品のプレイ回数を足す） */
+  function renderTotal() {
+    const d = POP && POP.play_all;
+    if (!d) return;
+    const sum = GAMES.reduce((a, g) => a + num(d[g.id]), 0);
+    if (!sum) return;
+    $('nPlays').textContent = L ? L.total(sum) : sum >= 10000 ? (Math.floor(sum / 1000) / 10).toLocaleString('ja-JP') + '万' : sum.toLocaleString('ja-JP');
+    $('nPlaysBox').hidden = false;
+  }
+  const sortBtns = [...document.querySelectorAll('#sort button')];
+  sortBtns.forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.sort === sortKey) return;
+    sortKey = btn.dataset.sort;
+    sortBtns.forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    renderList();
+    window.track && track('sort_change', { sort: sortKey });
+  }));
+  renderList();
+  adWant($('adBottom'));
+  /* 人気の数字を読む。失敗しても一覧はそのまま（新しい順） */
+  try {
+    fetch('/popular.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || typeof d !== 'object') return;
+      const ok = k => d[k] && typeof d[k] === 'object' && Object.keys(d[k]).length > 0;
+      POP = d;
+      sortBtns.forEach(b => { if (b.dataset.sort !== 'new' && ok(b.dataset.sort)) b.hidden = false; });
+      renderList(); /* PV を出す */
+      renderTotal();
+    }).catch(() => {});
+  } catch (e) {}
+  $('madeCount').textContent = GAMES.length;
+  $('nWorks').textContent = GAMES.length;
+
+  /* 詳細 */
+  function renderDetail(g) {
+    const d = $('detail');
+    d.innerHTML = `<div class="thumb">${artSvg(g.art)}</div>
+      <div class="detail-body">
+        <div class="oc-ad" hidden></div>
+        <span class="card-meta"></span>
+        <h1></h1>
+        <p class="desc"></p>
+        <p class="howto"><b>あそびかた</b><span class="how"></span></p>
+        <ul class="tags"></ul>
+        <div class="actions">
+          <a class="btn btn-play" target="_blank" rel="noopener"></a>
+          <a class="btn btn-sub share" target="_blank" rel="noopener">X でシェア</a>
+        </div>
+        <p class="notice"><b>配信OK</b><span>実況・配信・動画投稿、連絡なしでご自由にどうぞ。</span></p>
+      </div>`;
+    d.querySelector('.card-meta').textContent = L ? L.msg('released', g.date) : `${g.date} 公開`;
+    d.querySelector('h1').textContent = g.title;
+    /* 日本語でないとき：この作品が遊べる言語のひとこと */
+    const gn = L ? L.gameNote(g.id) : '';
+    if (gn) { const p = document.createElement('p'); p.className = 'gamelang'; p.textContent = gn; d.querySelector('h1').after(p); }
+    d.querySelector('.desc').textContent = g.desc;
+    d.querySelector('.how').textContent = g.howto;
+    if (!g.howto) d.querySelector('.howto').hidden = true;
+    d.querySelector('.btn-play').textContent = TYPES[typeOf(g)].go;
+    const tags = d.querySelector('.tags');
+    g.tags.forEach(t => { const li = document.createElement('li'); li.textContent = t; tags.append(li); });
+    d.querySelector('.btn-play').href = g.url;
+    d.querySelector('.btn-play').onclick = () => window.track && track('play_click', { game_id: g.id });
+    const text = (L ? L.msg('share', g.title, typeOf(g) === 'game') : typeOf(g) === 'game' ? `「${g.title}」で遊んだ` : `「${g.title}」`) + `\n${g.url}\n@${X_HANDLE}`;
+    d.querySelector('.share').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+    /* 広告の枠はサムネイルのすぐ下・公開日とタイトルの上（作者の判断：下までスクロールせずに見えるように。「遊ぶ」からは離れている。広い画面では右の列のいちばん上）。非商用のデータを使う作品は ads.js の SKIP で出ない */
+    const ad = d.querySelector('.oc-ad'); ad.dataset.game = g.id; adWant(ad);
+  }
+
+  /* 画面切り替え（#games / #about / #game-ID） */
+  function route() {
+    const h = location.hash.replace('#', '');
+    let view = 'games';
+    if (h === 'about') view = 'about';
+    else if (h.startsWith('game-')) {
+      const g = GAMES.find(x => 'game-' + x.id === h);
+      if (g) { renderDetail(g); view = 'game'; }
+    }
+    const base = '大市こんにゃく';
+    const sep = L ? ' | ' : '｜';
+    document.title = view === 'about' ? (L ? L.msg('profile') : 'プロフィール') + sep + base
+      : view === 'game' ? GAMES.find(x => 'game-' + x.id === h).title + sep + base : base;
+    $('vGames').hidden = view !== 'games';
+    $('vGame').hidden = view !== 'game';
+    $('vAbout').hidden = view !== 'about';
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      const on = a.dataset.nav === (view === 'game' ? 'games' : view);
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    });
+    if (h === 'works') { requestAnimationFrame(() => $('works').scrollIntoView()); }
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+<script>
+/* ヘッダーの出し入れ：下へ読み進めると隠れ、上へ少し戻すと出る。ページの上のほうではいつも出す。失敗しても今までどおり付いてくるだけ */
+(function(){try{
+  var bar=document.querySelector('.bar');if(!bar)return;
+  var last=Math.max(0,window.scrollY||0),acc=0;
+  window.addEventListener('scroll',function(){
+    var y=Math.max(0,window.scrollY||0),d=y-last;last=y;
+    if(y<90){bar.classList.remove('hide');acc=0;return;}
+    if(d===0)return;
+    if((d>0)!==(acc>0))acc=0;
+    acc+=d;
+    if(acc>16)bar.classList.add('hide');
+    else if(acc<-28)bar.classList.remove('hide');
+  },{passive:true});
+  bar.addEventListener('focusin',function(){bar.classList.remove('hide');});
+}catch(e){}})();
+</script>
+<script src="/dog.js?v=1" defer onerror="document.documentElement.classList.remove('dogwait')"></script>
+<!-- 広告の枠（/ads/ads.js、オン・オフはそのファイルの ON）。CLAUDE.md「AdSense」 -->
+<script src="/ads/ads.js?v=11" defer></script>
+<!-- COPY-GUARD:START 本家以外のドメインで開かれたときだけ、画面の下に小さく本家への案内を出す。ゲームは止めない（CLAUDE.md「コピー対策」）。python3 tools/copy_guard.py で入れる -->
+<script>
+(function () {
+  try {
+    var h = String(location.hostname || '').toLowerCase();
+    if (!h) return; // ファイルを直接開いたとき
+    var ok =
+      /(^|\.)oichikonnyaku\.com$/.test(h) ||                      // 本家（www も）
+      /(^|\.)oichikonnyaku(-site)?\.pages\.dev$/.test(h) ||        // Cloudflare の確認用URL（試作の枝）
+      /oichikonnyaku/.test(h) && /\.translate\.goog$/.test(h) ||   // Google 翻訳を通して開いたとき
+      h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' ||
+      /\.(localhost|test)$/.test(h) ||                                // 手元のサーバー
+      /^(10|127)\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(h) || // 同じWi-Fiのスマホで手元を見るとき
+      /claude|anthropic/.test(h);                                     // チャットの確認用の画面
+    if (ok) return;
+    var show = function () {
+      try {
+        if (document.getElementById('oc-honke') || !document.body) return;
+        var a = document.createElement('a');
+        a.id = 'oc-honke';
+        a.href = 'https://oichikonnyaku.com/';
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'このゲームの本家は oichikonnyaku.com です';
+        a.style.cssText = 'position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 12px;border-radius:999px;background:#3A332F;color:#E6E4E0;font:700 12px/1.4 sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92;';
+        document.body.appendChild(a);
+      } catch (e) {}
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+    else show();
+  } catch (e) {}
+})();
+</script>
+<!-- COPY-GUARD:END -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"31340a036adb4bc2acf4a887d91cb68e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
